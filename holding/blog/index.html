@@ -439,7 +439,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         border: 0;
         border-radius: 0;
         box-shadow: none;
-      }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }</style><style>
+      }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }  /* post artwork: start (build_post.py) */
+  /* An essay's head: text, then its artwork across the full width. */
+  @media (min-width: 1001px) {
+    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+  }
+  .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  .posthero img { display:block; width:100%; height:auto; }
+  /* Cards lead with the post's artwork, bled to the card's edges. */
+  .mcard__art { display:block; aspect-ratio:1200 / 627; background:#121113; overflow:hidden;
+    margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-m);
+    border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; }
+  .mcard__art img { display:block; width:100%; height:100%; object-fit:cover; }
+  /* post artwork: end */
+</style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
     transition:opacity var(--dur, .28s) var(--ease-out, ease),
                transform var(--dur, .28s) var(--ease-out, ease);
@@ -1066,6 +1079,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
            role="group" aria-label="Filter posts by category"><button class="tagpill tagpill--on" data-cat="all" type="button">All</button><a class="tagpill" data-cat="search-systems" href="/blog/category/search-systems/">Search Systems</a><span class="catrail__s" aria-hidden="true"></span><a class="tagpill tagpill--out" href="/blog/category/product-updates/">Product Updates <span aria-hidden="true">&#8594;</span></a></div>
       <ul class="postgrid" data-postgrid>
         <li class="mcard" data-cats="search-systems">
+          <span class="mcard__art" aria-hidden="true"><img src="/brand/og/og-blog-three-waves-of-seo-1200x627.webp" width="1200" height="627" alt="" loading="lazy" decoding="async"></span>
           <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
           <h2 class="mcard__t"><a href="/blog/three-waves-of-seo/">Structural clarity is the new ranking factor.</a></h2>
           <p class="mcard__d">First we optimized for the algorithm. Then we learned to write for users. The third wave is structural, because search engines and AI systems now read your whole site as a system.</p>
@@ -1077,6 +1091,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard" data-cats="search-systems">
+          <span class="mcard__art" aria-hidden="true"><img src="/brand/og/og-blog-search-operating-model-1200x627.webp" width="1200" height="627" alt="" loading="lazy" decoding="async"></span>
           <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
           <h2 class="mcard__t"><a href="/blog/search-operating-model/">Search has changed. Its operating model should too.</a></h2>
           <p class="mcard__d">Search teams have more evidence than ever. The hard part is turning it into decisions that can be explained, delivered and measured.</p>

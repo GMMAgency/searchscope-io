@@ -222,6 +222,62 @@ def word_count(body):
 
 # ----------------------------------------------------------------- the slots
 
+def scene_figure(scene):
+    """A product update's header picture: the scene, framed by the ticks."""
+    return (
+        '      <figure class="uhero reveal">\n'
+        '        <div class="ticked">\n'
+        '          <span class="ticks" aria-hidden="true">\n'
+        '            <span class="ticks__c ticks__tl"></span><span class="ticks__c ticks__tr"></span>\n'
+        '            <span class="ticks__c ticks__br"></span><span class="ticks__c ticks__bl"></span>\n'
+        '          </span>\n'
+        '          %s\n'
+        '        </div>\n'
+        '      </figure>' % scene)
+
+
+def art_figure(slug):
+    """An essay's header picture: its artwork (build_og.py), full width under
+    the title. The same image is the OG card, the blog card and the LinkedIn
+    post. Its words repeat the H1 right above it, so it's decorative here."""
+    src = "/brand/og/og-blog-%s-" % slug
+    return (
+        '      <figure class="posthero reveal" style="--reveal-delay:240ms">\n'
+        '        <img src="%s1200x627.webp" srcset="%s1200x627.webp 1200w, %s2400x1254.webp 2400w"'
+        ' sizes="(min-width: 1280px) 1200px, 100vw" width="1200" height="627" alt=""'
+        ' fetchpriority="high" decoding="async">\n'
+        '      </figure>' % (src, src, src))
+
+
+# Kept between markers and replaced whole on every build, so a change here
+# reaches every page the next time the scripts run.
+ART_CSS_START = "/* post artwork: start (build_post.py) */"
+ART_CSS_END = "/* post artwork: end */"
+ART_CSS = ART_CSS_START + """
+  /* An essay's head: text, then its artwork across the full width. */
+  @media (min-width: 1001px) {
+    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+  }
+  .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  .posthero img { display:block; width:100%; height:auto; }
+  /* Cards lead with the post's artwork, bled to the card's edges. */
+  .mcard__art { display:block; aspect-ratio:1200 / 627; background:#121113; overflow:hidden;
+    margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-m);
+    border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; }
+  .mcard__art img { display:block; width:100%; height:100%; object-fit:cover; }
+  """ + ART_CSS_END
+
+
+def ensure_art_css(page):
+    pattern = re.escape(ART_CSS_START) + r".*?" + re.escape(ART_CSS_END)
+    if re.search(pattern, page, re.S):
+        return re.sub(pattern, lambda m: ART_CSS, page, count=1, flags=re.S)
+    i = page.find("</style>")
+    if i < 0:
+        raise SystemExit("no <style> block to add the artwork CSS to")
+    return page[:i] + "  " + ART_CSS + "\n" + page[i:]
+
+
 def build(slug):
     meta, body = read_post(slug)
     prose, headings = render(body)
@@ -239,9 +295,16 @@ def build(slug):
             raise SystemExit("%s must start with the .uscene div" % scene_path)
         if 'aria-label="' not in scene.split(">", 1)[0] + ">":
             raise SystemExit("%s needs an aria-label: it is the picture's alt text" % scene_path)
-    elif template is SIBLING:
-        raise SystemExit("%s is a new post and needs a hero picture at %s"
+    # Essays wear their artwork as the hero. Product updates keep a product
+    # sketch: from scripts/scenes/<slug>.html when there is one, otherwise the
+    # one already in the page.
+    essay = meta["category"] != "Product Updates"
+    if not essay and scene is None and template is SIBLING:
+        raise SystemExit("%s is a new product update and needs a hero picture at %s"
                          % (slug, os.path.relpath(scene_path, ROOT)))
+    art = os.path.join(ROOT, "holding", "brand", "og", "og-blog-%s-2400x1254.webp" % slug)
+    if essay and not os.path.exists(art):
+        print("note: no artwork yet; run  python3 scripts/build_og.py %s" % slug)
 
     minutes = max(1, round(words / WORDS_PER_MINUTE))
     url = "%s/blog/%s/" % (SITE, slug)
@@ -361,8 +424,11 @@ def build(slug):
             return groups[0] + body
         return groups[0] + body + "".join(groups[1:])
 
-    if scene is not None:
-        slots.append((r'<div class="uscene" role="img".*?\n          </div>', scene))
+    if essay or scene is not None:
+        slots.append((r'<div class="posthead__grid(?: posthead__grid--art)?">',
+                      '<div class="posthead__grid%s">' % (" posthead__grid--art" if essay else "")))
+        slots.append((r'      <figure class="(?:uhero|posthero)[^"]*"[^>]*>.*?</figure>',
+                      art_figure(slug) if essay else scene_figure(scene)))
 
     for pattern, body in slots:
         if body is None:  # the date is built from two parts
@@ -377,6 +443,8 @@ def build(slug):
                               page, count=1, flags=re.S)
         if n != 1:
             raise SystemExit("slot matched %d times, wanted 1: %s" % (n, pattern[:70]))
+
+    page = ensure_art_css(page)
 
     out_dir = os.path.join(ROOT, "holding", "blog", slug)
     os.makedirs(out_dir, exist_ok=True)

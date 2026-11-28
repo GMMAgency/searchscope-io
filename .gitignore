@@ -31,3 +31,7 @@ holding/NOTE.md
 docs/
 .netlify/
 __pycache__/
+
+# LinkedIn uploads made by scripts/build_og.py --feed. Big PNGs that can be
+# rebuilt any time, so they stay local.
+social/

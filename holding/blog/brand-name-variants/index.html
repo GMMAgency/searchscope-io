@@ -439,7 +439,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         border: 0;
         border-radius: 0;
         box-shadow: none;
-      }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }</style><style>
+      }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }  /* post artwork: start (build_post.py) */
+  /* An essay's head: text, then its artwork across the full width. */
+  @media (min-width: 1001px) {
+    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+  }
+  .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  .posthero img { display:block; width:100%; height:auto; }
+  /* Cards lead with the post's artwork, bled to the card's edges. */
+  .mcard__art { display:block; aspect-ratio:1200 / 627; background:#121113; overflow:hidden;
+    margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-m);
+    border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; }
+  .mcard__art img { display:block; width:100%; height:100%; object-fit:cover; }
+  /* post artwork: end */
+</style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
     transition:opacity var(--dur, .28s) var(--ease-out, ease),
                transform var(--dur, .28s) var(--ease-out, ease);
@@ -1201,6 +1214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="more__h reveal">More posts</h2>
       <ul class="moregrid">
 <li class="mcard reveal" style="--reveal-delay:60ms">
+          <span class="mcard__art" aria-hidden="true"><img src="/brand/og/og-blog-page-experience-1200x627.webp" width="1200" height="627" alt="" loading="lazy" decoding="async"></span>
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/page-experience/">Page Experience</a></h2>
           <p class="mcard__d">See which technical issues matter, whether Google has indexed the page, and how it performs. Page Experience brings the checks together without making you join the dots across three tools.</p>
@@ -1211,6 +1225,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <time datetime="2026-09-02">September 2, 2026</time>
           </p>
         </li>        <li class="mcard reveal" style="--reveal-delay:130ms">
+          <span class="mcard__art" aria-hidden="true"><img src="/brand/og/og-blog-all-six-ai-engines-1200x627.webp" width="1200" height="627" alt="" loading="lazy" decoding="async"></span>
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/all-six-ai-engines/">All six AI engines, live</a></h2>
           <p class="mcard__d">ChatGPT, Perplexity, Google AI Overviews, Google AI Mode, Claude and Gemini now run side by side. The differences between them are often more useful than the combined score.</p>
@@ -1221,6 +1236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <time datetime="2026-08-20">August 20, 2026</time>
           </p>
         </li>        <li class="mcard reveal" style="--reveal-delay:200ms">
+          <span class="mcard__art" aria-hidden="true"><img src="/brand/og/og-blog-content-planner-1200x627.webp" width="1200" height="627" alt="" loading="lazy" decoding="async"></span>
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/content-planner/">The Content Planner</a></h2>
           <p class="mcard__d">The Content Planner builds an SEO and PR plan from the data already in Searchscope, then sends approved pieces into Content Studio with the context intact.</p>
