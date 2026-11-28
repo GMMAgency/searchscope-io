@@ -6,15 +6,24 @@
     <atom:link href="https://searchscope.io/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Writing on search systems, algorithm updates, AI search and search data.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 14 Oct 2026 09:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 20:06:06 +0000</lastBuildDate>
     <item>
-      <title>See why AI used another source instead of yours</title>
-      <link>https://searchscope.io/blog/machine-intelligence-ai-answers/</link>
-      <guid isPermaLink="true">https://searchscope.io/blog/machine-intelligence-ai-answers/</guid>
-      <description>Machine Intelligence is now available in AI Answers for every Searchscope user. Open any tracked question to see your closest page, what stops it being quoted, and the sources each AI engine used instead.</description>
-      <pubDate>Wed, 14 Oct 2026 09:00:00 +0000</pubDate>
+      <title>Structural clarity is the new ranking factor.</title>
+      <link>https://searchscope.io/blog/three-waves-of-seo/</link>
+      <guid isPermaLink="true">https://searchscope.io/blog/three-waves-of-seo/</guid>
+      <description>First we optimized for the algorithm. Then we learned to write for users. The third wave is structural, because search engines and AI systems now read your whole site as a system.</description>
+      <pubDate>Fri, 27 Nov 2026 09:00:00 +0000</pubDate>
       <author>noreply@searchscope.io (Ray Olaibi)</author>
-      <category>Product Updates</category>
+      <category>Search Systems</category>
+    </item>
+    <item>
+      <title>Search has changed. Its operating model should too.</title>
+      <link>https://searchscope.io/blog/search-operating-model/</link>
+      <guid isPermaLink="true">https://searchscope.io/blog/search-operating-model/</guid>
+      <description>Search teams have more evidence than ever. The hard part is turning it into decisions that can be explained, delivered and measured.</description>
+      <pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate>
+      <author>noreply@searchscope.io (Ray Olaibi)</author>
+      <category>Search Systems</category>
     </item>
     <item>
       <title>Page Experience</title>
@@ -96,51 +105,6 @@
       <pubDate>Wed, 29 Jul 2026 09:00:00 +0000</pubDate>
       <author>noreply@searchscope.io (Ray Olaibi)</author>
       <category>Product Updates</category>
-    </item>
-    <item>
-      <title>SEO is now an operating system</title>
-      <link>https://searchscope.io/blog/seo-is-now-an-operating-system/</link>
-      <guid isPermaLink="true">https://searchscope.io/blog/seo-is-now-an-operating-system/</guid>
-      <description>SEO still gets managed like a sequence of projects, even though search changes every week. The better model is continuous: read what changed, decide what matters, then act while the signal is still useful.</description>
-      <pubDate>Sat, 20 Jun 2026 09:00:00 +0000</pubDate>
-      <author>noreply@searchscope.io (Ray Olaibi)</author>
-      <category>Search Systems</category>
-    </item>
-    <item>
-      <title>What AI Overviews change about visibility</title>
-      <link>https://searchscope.io/blog/what-ai-overviews-change-about-visibility/</link>
-      <guid isPermaLink="true">https://searchscope.io/blog/what-ai-overviews-change-about-visibility/</guid>
-      <description>Rankings still matter, but they no longer tell you enough on their own. AI Overviews can take the click above you, or cite you when you don&#x27;t rank in the traditional results at all.</description>
-      <pubDate>Fri, 12 Jun 2026 09:00:00 +0000</pubDate>
-      <author>noreply@searchscope.io (Ray Olaibi)</author>
-      <category>AI Search</category>
-    </item>
-    <item>
-      <title>Cannibalization is a data problem</title>
-      <link>https://searchscope.io/blog/cannibalization-is-a-data-problem/</link>
-      <guid isPermaLink="true">https://searchscope.io/blog/cannibalization-is-a-data-problem/</guid>
-      <description>Cannibalization isn&#x27;t something you should diagnose because two pages look similar. The useful signal is in query-by-page search data, where multiple URLs are competing for the same intent.</description>
-      <pubDate>Thu, 04 Jun 2026 09:00:00 +0000</pubDate>
-      <author>noreply@searchscope.io (Ray Olaibi)</author>
-      <category>Search Data</category>
-    </item>
-    <item>
-      <title>Reading demand vs. your share</title>
-      <link>https://searchscope.io/blog/reading-demand-vs-your-share/</link>
-      <guid isPermaLink="true">https://searchscope.io/blog/reading-demand-vs-your-share/</guid>
-      <description>Rankings show where you sit. Demand against share shows where the commercial headroom is. High demand with low captured share is usually the part of the site worth looking at first.</description>
-      <pubDate>Fri, 22 May 2026 09:00:00 +0000</pubDate>
-      <author>noreply@searchscope.io (Ray Olaibi)</author>
-      <category>Search Data</category>
-    </item>
-    <item>
-      <title>The co-pilot model for search teams</title>
-      <link>https://searchscope.io/blog/the-co-pilot-model-for-search-teams/</link>
-      <guid isPermaLink="true">https://searchscope.io/blog/the-co-pilot-model-for-search-teams/</guid>
-      <description>AI is useful for the parts of search work that involve reading, checking and sorting at scale. The strategist should still own the judgment, priorities and decisions that follow.</description>
-      <pubDate>Sun, 10 May 2026 09:00:00 +0000</pubDate>
-      <author>noreply@searchscope.io (Ray Olaibi)</author>
-      <category>Agency</category>
     </item>
   </channel>
 </rss>

@@ -21,6 +21,7 @@ USAGE
 """
 import datetime as dt
 import html
+import json
 import os
 import re
 import subprocess
@@ -57,9 +58,11 @@ def load_all():
             "cat_slug": cat_slug(meta["category"]),
             "minutes": max(1, round(words / WORDS_PER_MINUTE)),
             "draft": str(meta.get("draft", "false")).lower() == "true",
+            # `pinned: true` puts a post first in every listing, whatever its date.
+            "pinned": str(meta.get("pinned", "false")).lower() == "true",
         })
     live = [p for p in posts if not p["draft"]]
-    return sorted(live, key=lambda p: p["date"], reverse=True)
+    return sorted(live, key=lambda p: (p["pinned"], p["date"]), reverse=True)
 
 
 def card(post, li):
@@ -108,8 +111,20 @@ def blog_index(posts):
     field_notes = [p for p in posts if p["category"] != UPDATES]
     cards = [card(p, '<li class="mcard" data-cats="%s">' % p["cat_slug"])
              for p in field_notes]
-    return [replace_grid(os.path.join(ROOT, "holding", "blog", "index.html"),
-                         "\n".join(cards))]
+    path, page = replace_grid(os.path.join(ROOT, "holding", "blog", "index.html"),
+                              "\n".join(cards))
+    # The Blog JSON-LD lists the same posts. It was hand-kept and went stale
+    # whenever a post was added or withdrawn.
+    items = ",".join(json.dumps({
+        "@type": "BlogPosting", "headline": p["title"],
+        "url": "%s/blog/%s/" % (SITE, p["slug"]), "datePublished": p["date"],
+        "author": {"@type": "Person", "name": p["author"]}},
+        ensure_ascii=False, separators=(",", ":")) for p in field_notes)
+    page, n = re.subn(r'"blogPost":\[.*?\]\}</script>',
+                      lambda m: '"blogPost":[%s]}</script>' % items, page, count=1)
+    if n != 1:
+        raise SystemExit("no blogPost JSON-LD in %s" % path)
+    return [(path, page)]
 
 
 def category_pages(posts):
@@ -154,15 +169,21 @@ def author_pages(posts):
 
 def more_posts(posts):
     """Every post page's own 'More posts' grid: the newest siblings in its
-    category. Rebuilt everywhere, because these cards carry other posts'
+    category, topped up with the newest other posts so it always shows three. Rebuilt everywhere, because these cards carry other posts'
     titles, descriptions and read times, and a copy edit anywhere leaves them
     stale on every other page."""
     out = []
     by_slug = {p["slug"]: p for p in posts}
     for slug in by_slug:
         me = by_slug[slug]
-        siblings = [p for p in posts
-                    if p["category"] == me["category"] and p["slug"] != slug][:RELATED]
+        others = [p for p in posts if p["slug"] != slug and not p["draft"]]
+        # Newest siblings in the same category first. A category with fewer
+        # than three posts used to leave the grid empty or short, so fill the
+        # rest with the newest essays (Field Notes), then anything else.
+        same = [p for p in others if p["category"] == me["category"]]
+        essays = [p for p in others if p not in same and p["category"] != UPDATES]
+        rest = [p for p in others if p not in same and p not in essays]
+        siblings = (same + essays + rest)[:RELATED]
         cards = [card(p, reveal_li(i)) for i, p in enumerate(siblings)]
         path = os.path.join(ROOT, "holding", "blog", slug, "index.html")
         out.append(replace_grid(path, "".join(cards).lstrip(), grid="moregrid"))

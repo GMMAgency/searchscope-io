@@ -39,7 +39,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIBLING = os.path.join(ROOT, "holding", "blog", "worksheets", "index.html")
+SIBLING = os.path.join(ROOT, "holding", "blog", "search-operating-model", "index.html")
 SITE = "https://searchscope.io"
 WORDS_PER_MINUTE = 200
 
@@ -141,6 +141,7 @@ def render(body):
 
     out, headings, bullets = [], [], []
     ordered = [False]
+    figs = [0]
 
     def flush():
         if bullets:
@@ -159,6 +160,13 @@ def render(body):
             flush()
             out.append("<pre><code>%s</code></pre>"
                        % html.escape(fences[int(fenced.group(1))], quote=True))
+        elif block.startswith("::figure "):
+            flush()
+            out.append(figure(block[len("::figure "):].strip(), figs))
+        elif block.startswith("### "):
+            flush()
+            sub = block[4:].strip()
+            out.append('<h3 id="%s">%s</h3>' % (slugify(sub), inline(sub)))
         elif block.startswith("## "):
             flush()
             heading = block[3:].strip()
@@ -179,6 +187,30 @@ def render(body):
             out.append("<p>%s</p>" % inline(" ".join(block.split("\n"))))
     flush()
     return "\n".join(out), headings
+
+
+def figure(visual_id, counter):
+    """A graphic published from visual-production into holding/visuals/<id>/.
+    Its manifest supplies the alt text, caption, label and both sizes, so the
+    figure in the post always matches what was reviewed. The phone version is
+    a separate layout, not a shrunk copy, so it is swapped in below 640px."""
+    path = os.path.join(ROOT, "holding", "visuals", visual_id, "visual.json")
+    if not os.path.exists(path):
+        raise SystemExit("figure %s: no %s (run npm run publish-visuals in visual-production)"
+                         % (visual_id, os.path.relpath(path, ROOT)))
+    with open(path, encoding="utf-8") as fh:
+        v = json.load(fh)
+    counter[0] += 1
+    n = counter[0]
+    label = ('<span class="pshot__demo">%s</span>' % html.escape(v["label"])) if v.get("label") else ""
+    return (
+        '<figure class="pshot pshot--visual" id="fig-%d">'
+        '<picture><source media="(max-width: 640px)" srcset="%s" width="%d" height="%d">'
+        '<img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture>'
+        '<figcaption class="pshot__cap"><span class="pshot__fig">Fig %d</span><p>%s</p>%s</figcaption>'
+        '</figure>'
+    ) % (n, v["srcMobile"], v["widthMobile"], v["heightMobile"], v["src"], v["width"], v["height"],
+         html.escape(v["alt"], quote=True), n, inline(v["caption"]), label)
 
 
 def word_count(body):
@@ -219,6 +251,7 @@ def build(slug):
     esc_desc = html.escape(desc, quote=True)
     date = meta["pubDate"]
 
+    cat_slug = re.sub(r"[^a-z0-9]+", "-", meta["category"].lower()).strip("-")
     a_slug = author_slug(meta["author"])
     a_link = author_linkedin(meta["author"])
     esc_author = html.escape(meta["author"], quote=True)
@@ -295,9 +328,18 @@ def build(slug):
         (r'<div class="rail__b" data-tocblock[^>]*>',
          '<div class="rail__b" data-tocblock%s>' % hide),
         (r'<ul class="toc" data-toc data-count="\d+">.*?</ul>', toc_ul_r),
-        (r'(<div class="prose">).*?(\n\s*</div>)',
-         "\n" + prose),
+        # The body ends at the </div> that closes the prose right before
+        # </article>. Stopping at the first line-start </div> instead ate the
+        # rail's contents block whenever the template's prose closed inline.
+        (r'(<div class="prose">).*?(</div>\s*</article>)',
+         "\n" + prose + "\n"),
         (r'<div class="share">.*?</div>', share),
+        # The breadcrumb's category, shown and in the BreadcrumbList. It was
+        # template furniture, so a new post inherited the sibling's category.
+        (r'(<nav class="crumbs[^"]*" aria-label="Breadcrumb">.*?<a href="/blog/category/)[a-z0-9-]+(/">)[^<]*(</a>)',
+         lambda m: "%s%s%s%s%s" % (m.group(1), cat_slug, m.group(2), html.escape(meta["category"]), m.group(3))),
+        (r'("position":3,"name":")[^"]*(","item":"https://searchscope\.io/blog/category/)[a-z0-9-]+(/")',
+         lambda m: "%s%s%s%s%s" % (m.group(1), j(meta["category"]), m.group(2), cat_slug, m.group(3))),
         # The byline, the rail's "Written by" name, and the LinkedIn icon
         # beside it. All three were template furniture until now, which is why
         # every page carried one author's name and the company's LinkedIn.
