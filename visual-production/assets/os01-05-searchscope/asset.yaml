@@ -1,0 +1,36 @@
+id: os01-05-searchscope
+articleId: OS01
+title: How Searchscope fits
+placement: OS01 · How Searchscope is approaching the problem
+family: system-illustration
+idea: The shared account is the ground; first-party evidence, wider intelligence, analysis, advice, delivery and measurement all carry the same topic.
+purpose: >-
+  Make the product architecture tangible: the actual product connects
+  first-party evidence, external intelligence, judgment, work and measurement
+  around shared account context.
+assetType: product-illustration
+claimStatus: live
+sampleData: true
+sources:
+  - label: Commercial office cleaning, an illustrative example
+    kind: illustrative
+    period: example dates
+    note: Reconstruction of current Searchscope UI (the 22 Nov look). Swap in approved captures before publishing.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: Searchscope connects analysis, interpretation, delivery and measurement around shared account context. Extending that intelligence into external systems is part of its longer-term direction.
+accessibility:
+  alt: >-
+    Search Console and a site crawl, plus Command Center, Competitive Landscape,
+    Demand and Trends, and AI and Brand Intelligence, feed one account for a topic.
+    From it, Content Decay flags the fall in clicks, the Strategic Advisor suggests
+    checking the site change first, Content Studio holds the brief and the Impact
+    Tracker records the applied change. Task boards, CRMs, data warehouses and APIs
+    sit apart as a direction of development, not live.
+  reducedMotion: not-applicable
+review:
+  status: approved
+  reviewedBy: Ray
+  date: "2026-11-28"
+  note: Approved for Article 01.

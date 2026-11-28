@@ -1,0 +1,45 @@
+/* OS01-01: one page, seven readings, in the site's idiom */
+.ln .ln__stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 304px minmax(0, 1fr); column-gap: 34px; padding: 18px 8px 6px; }
+.ln .bx-pill { font-size: 12.5px; gap: 9px; }
+.ln .ln__col { position: relative; z-index: 2; }
+.ln .ln__r { position: absolute; }
+.ln .ln__col--l .ln__r { right: 0; }
+.ln .ln__col--r .ln__r { left: 0; }
+.ln .ln__l { color: var(--ink); }
+.ln .ln__wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+.ln .ln__wires path { fill: none; stroke: var(--ink-faint); stroke-width: 1; }
+.ln .ln__wires rect { fill: var(--ink); }
+
+.ln .ln__page { position: relative; z-index: 2; }
+.ln .ln__nav { display: flex; align-items: center; gap: 9px; height: 34px; padding: 0 16px; border-bottom: 1px solid var(--hairline); }
+.ln .ln__nav b { width: 30px; height: 8px; border-radius: 2px; background: var(--ink); margin-right: auto; }
+.ln .ln__nav span { width: 24px; height: 4px; border-radius: 2px; background: var(--wire-2); }
+.ln .ln__body { display: flex; flex-direction: column; gap: 16px; padding: 22px 18px 22px; }
+.ln .ln__h1 { font: 600 23px/1.12 var(--display); letter-spacing: -0.025em; color: var(--ink); }
+.ln .ln__lines { display: flex; flex-direction: column; gap: 7px; }
+.ln .ln__lines i { display: block; height: 5px; border-radius: 3px; background: var(--wire); }
+.ln .ln__btn { width: 92px; height: 26px; border-radius: 999px; background: var(--ink); }
+.ln .ln__sectors { display: flex; gap: 6px; padding-top: 4px; }
+.ln .ln__sectors span { flex: 1; height: 30px; border: 1px solid var(--hairline); border-radius: 8px; }
+.ln .ln__sectors .is-gap { flex: 1.4; border-style: dashed; border-color: var(--dash); }
+.ln .ln__faq { display: flex; flex-direction: column; }
+.ln .ln__faq i { display: block; height: 30px; border-top: 1px solid var(--hairline); background: linear-gradient(var(--wire), var(--wire)) 0 50% / 70% 5px no-repeat; }
+.ln .ln__faq i:nth-child(2) { background-size: 56% 5px; }
+.ln .ln__faq i:nth-child(3) { background-size: 64% 5px; }
+
+/* Phone: the page, then the readings in order, no wires */
+@container (max-width: 600px) {
+  .ln { padding-top: 22px; }
+  .ln .ln__stage { grid-template-columns: minmax(0, 1fr); row-gap: 22px; padding: 8px 16px 0; }
+  .ln .ln__page { order: -1; }
+  /* no pins on a phone, so the readings run in order and drop their numbers */
+  .ln .ln__col { display: contents; }
+  .ln .ln__stage { row-gap: 6px; }
+  .ln .ln__page { margin-bottom: 16px; }
+  .ln .ln__r .bx-n { display: none; }
+  .ln .ln__r { position: static; }
+  .ln .ln__r .bx-pill { width: 100%; }
+  .ln .ln__r .bx-v { margin-left: auto; }
+  .ln .ln__wires { display: none; }
+  .ln .bx-foot { padding-right: 16px; }
+}

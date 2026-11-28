@@ -1,0 +1,142 @@
+/* ============================================================
+   Searchscope visual production : tokens
+   Source of truth: Instrument design system v1.4 (24 Nov 2026),
+   section 15 "Drop-in token sheet", plus section 04 (colour),
+   05 (type), 06 (space, motion), 08 (charts), 12 (social), 13 (video).
+   The system says to copy that sheet and set only the brand slots,
+   so this file is that sheet, scoped to a .vp-stage, plus the canvas
+   type scales a film or a 1080px social card needs.
+   Compositions never use raw hex: they use these variables.
+   ============================================================ */
+
+.vp-stage {
+  /* BRAND SLOTS (Searchscope: ink stance, no accent) */
+  --brand-name: 'searchscope';
+
+  /* TYPE : fixed (section 05). Marketing surfaces keep the v1.3 mono label layer. */
+  --font-display: 'Geist', 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+  --font-body: 'Inter', 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  /* DATA PALETTE : fixed. Bright = marks; -t = text on light (section 04) */
+  --emerald: #34d399; --emerald-t: #15937a;  /* rising, up, good */
+  --rose: #fb7185;    --rose-t: #e11d48;     /* falling, down, critical */
+  --amber: #fbbf24;   --amber-t: #b45309;    /* weak, warning */
+  --blue: #60a5fa;    --blue-t: #2563eb;     /* brand, second series */
+  --flat: #9aa0a6;    --flat-t: #6b7280;     /* flat, neutral */
+
+  /* NEUTRAL ANCHORS : fixed */
+  --ink-l: #16150f; --paper-l: #fbfbfb; --card-l: #ffffff; --inset-l: #f1f1f0;
+  --ink-d: #f4f1ec; --paper-d: #121113; --card-d: #1c1a1b; --inset-d: #232021;
+
+  /* SHAPE + MOTION : fixed (section 06) */
+  --radius-xs: 6px; --radius-s: 10px; --radius-m: 16px; --radius-l: 24px; --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms; --dur: 280ms; --dur-slow: 600ms;
+
+  /* Motifs (section 07) */
+  --tick-opacity: 0.34; --tick-stroke: 1.5px;
+  --grid-opacity: 0.05; --grid-cell: 30px;
+}
+
+/* LIGHT (default) */
+.vp-stage,
+.vp-stage[data-mode='light'] {
+  --bg: var(--paper-l);
+  --surface: var(--card-l);
+  --surface-2: var(--inset-l);
+  --border: rgba(22, 20, 15, 0.11);
+  --ink: var(--ink-l);
+  --dim: rgba(22, 20, 15, 0.62);
+  --faint: rgba(22, 20, 15, 0.42);
+  --accent: var(--ink-l);
+  --on-accent: #ffffff;
+  /* Semantic text colours: deep variants on light */
+  --rise-t: var(--emerald-t);
+  --fall-t: var(--rose-t);
+  --weak-t: var(--amber-t);
+  --series2-t: var(--blue-t);
+  --flat-t2: var(--flat-t);
+  /* Series ladder for charts: ink first, then blue, then three greys (section 08) */
+  --series-1: var(--ink-l);
+  --series-2: var(--blue);
+  --series-3: #8d8b85;
+  --series-4: #b3b1ab;
+  --series-5: #d2d0ca;
+  --gridline: rgba(22, 20, 15, 0.07);
+  color-scheme: light;
+}
+
+/* DARK */
+.vp-stage[data-mode='dark'] {
+  --bg: var(--paper-d);
+  --surface: var(--card-d);
+  --surface-2: var(--inset-d);
+  --border: #2e2b2c;
+  --ink: var(--ink-d);
+  --dim: rgba(244, 241, 236, 0.64);
+  --faint: rgba(244, 241, 236, 0.4);
+  --accent: var(--ink-d);
+  --on-accent: #16140f;
+  /* On dark the bright hues are legible as text (section 04) */
+  --rise-t: var(--emerald);
+  --fall-t: var(--rose);
+  --weak-t: var(--amber);
+  --series2-t: #7cb6fb;
+  --flat-t2: var(--flat);
+  --series-1: var(--ink-d);
+  --series-2: var(--blue);
+  --series-3: #8a8782;
+  --series-4: #605d59;
+  --series-5: #45423f;
+  --gridline: rgba(244, 241, 236, 0.07);
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Canvas type scales. The web uses the site's fluid clamp scale;
+   fixed canvases need fixed sizes that survive a phone screen.
+   Film: section 11 deck spec, pushed up so a 16:9 video still reads
+   when LinkedIn shows it ~400px wide. Social: section 12 (body at
+   least 30px at 1080 wide, hero numbers 260px and up).
+   ============================================================ */
+.vp-stage[data-scale='film'] {
+  --t-hero: 220px;      /* hero number */
+  --t-display: 108px;   /* title card */
+  --t-title: 60px;      /* slide/scene title, one line */
+  --t-lede: 36px;       /* Inter sentence */
+  --t-body: 28px;
+  --t-label: 21px;      /* mono uppercase label */
+  --t-axis: 19px;       /* mono chart axis */
+  --t-note: 18px;       /* source notes, status */
+  --margin-x: 112px;
+  --margin-y: 88px;
+  --stroke: 3px;        /* 2px at screen scale, scaled for 1080p */
+}
+.vp-stage[data-scale='social'] {
+  --t-hero: 260px;
+  --t-display: 92px;
+  --t-title: 64px;
+  --t-lede: 38px;
+  --t-body: 32px;
+  --t-label: 24px;
+  --t-axis: 22px;
+  --t-note: 21px;
+  --margin-x: 80px;
+  --margin-y: 80px;
+  --stroke: 3.5px;
+}
+.vp-stage[data-scale='web'] {
+  --t-hero: 96px;
+  --t-display: 44px;
+  --t-title: 28px;
+  --t-lede: 19px;
+  --t-body: 16px;
+  --t-label: 12px;
+  --t-axis: 11px;
+  --t-note: 11.5px;
+  --margin-x: 32px;
+  --margin-y: 28px;
+  --stroke: 2px;
+}

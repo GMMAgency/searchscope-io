@@ -1,0 +1,36 @@
+# OS04: From search signal to action.
+# Phase 1 builds the annotated chart slide only. The interactive story,
+# carousel and walkthrough video come in phase 2 from the same data.
+id: os04-signal-to-action
+articleId: OS04
+title: From search signal to action
+purpose: >-
+  Show how a stated rule turns a competitor's movement into a flag worth a
+  person's time, and how the same rule ignores a one-week spike.
+assetType: data-viz
+# Tracking competitor visibility is live (Competitive Landscape). The flag rule
+# and the handoff to a task board are concepts, so the asset says concept.
+claimStatus: concept
+sampleData: true
+sources:
+  - label: Fellside Gear and Northwind Outfitters, both fictional
+    kind: illustrative
+    period: 20 example weeks
+    note: Invented for explanation. No client data.
+  - label: Rival visibility share on tracked keywords
+    kind: third-party
+    period: weekly
+variants:
+  - preset: social-portrait
+    mode: light
+scenes: []
+caption: A rule decides what counts as a signal. Illustrative data from fictional companies.
+accessibility:
+  alt: >-
+    Line chart of a rival's visibility share in three topic clusters over 20
+    weeks. In trail running shoes it rises from about 12% to 20% and stays more
+    than 5 points above its 8-week baseline for 3 weeks, so it is flagged. In
+    hiking boots a one-week spike is not flagged. Rain jackets stays flat.
+  reducedMotion: not-applicable
+review:
+  status: draft

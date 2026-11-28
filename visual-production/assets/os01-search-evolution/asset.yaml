@@ -1,0 +1,93 @@
+# OS01: Search is evolving. Search operations should evolve with it.
+# One commercial topic followed across six signals on one shared timeline,
+# then read together, then followed through the operating cycle.
+id: os01-search-evolution
+articleId: OS01
+title: Search is evolving
+purpose: >-
+  Show that reading one topic now takes several kinds of signal, and that the
+  value is in reading them together on one timeline, then acting on what they show.
+assetType: motion
+# Every capability shown is in the product today except the task-board handoff,
+# which is marked as a concept on the scene that shows it.
+claimStatus: live
+sampleData: true
+sources:
+  - label: Northwind Outfitters, a fictional demo account
+    kind: illustrative
+    period: an example year, monthly
+    note: Every figure is invented for explanation. No client data.
+  - label: Clicks and average position
+    kind: measured
+    period: monthly
+  - label: Search demand for the topic
+    kind: estimated
+    period: monthly
+  - label: Competitor visibility on tracked keywords
+    kind: third-party
+    period: monthly
+  - label: Template changes found by the crawler
+    kind: crawl
+    period: dated events
+  - label: Sampled AI answers for 10 topic prompts
+    kind: observed
+    period: monthly runs from March
+variants:
+  - preset: video-landscape
+    mode: dark
+scenes:
+  - id: title
+    message: Search is evolving.
+    component: title-card
+    duration: 4
+  - id: old-view
+    message: For years, search work meant keywords, positions and pages.
+    component: keyword-table
+    duration: 5
+  - id: clicks
+    message: Clicks fall while positions hold, so rankings alone don't explain it.
+    component: signal-lanes
+    focus: the gap between a falling clicks line and a flat position line
+    duration: 5.5
+  - id: demand
+    message: Demand rose, so the market didn't shrink.
+    component: signal-lanes
+    duration: 4.5
+  - id: rival
+    message: A rival gained visibility in the same weeks.
+    component: signal-lanes
+    duration: 4.5
+  - id: site
+    message: The category template changed on 12 August, and the marker lines up every lane.
+    component: signal-lanes
+    focus: the 12 Aug marker running through all lanes
+    duration: 6
+  - id: ai
+    message: Sampled AI answers cite the site less often too.
+    component: signal-lanes
+    duration: 6
+  - id: read
+    message: Read together, the signals show where to look first, and a person decides.
+    component: finding-card
+    focus: the finding card and its limits line
+    duration: 11.5
+  - id: cycle
+    message: The same topic followed from signal to action and back to measurement.
+    component: operating-cycle
+    duration: 9
+  - id: end
+    message: Searchscope. The operating system for modern search teams.
+    component: end-card
+    duration: 4.5
+caption: One topic, six signals, one timeline. Illustrative data from a fictional account.
+accessibility:
+  alt: >-
+    Animated diagram. For one topic, waterproof jackets, clicks fall 18% after
+    July while average position holds near 4. Demand rises 13%, a rival gains
+    visibility, the category template changes on 12 August and the site is
+    cited in fewer sampled AI answers. Read together, these point to the
+    template change and the rival as the first things to check.
+  reducedMotion: static-sequence
+review:
+  status: rejected
+  note: Rejected 27 Nov 2026. A presentation-style film; replaced by the five static-first article graphics (os01-01 to os01-05). Kept for reference and for the film renderer.

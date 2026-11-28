@@ -1,0 +1,27 @@
+/* OS01-01 A: nested frames, each wider frame adds one kind of evidence */
+.fv .fv__wrap { position: relative; padding: 14px 8px 0; }
+.fv .fv__r { position: relative; display: grid; grid-template-columns: auto auto; justify-content: start; grid-template-areas: 'inner side' 'bottom bottom'; align-items: center; gap: 14px 22px; padding: 16px 18px 30px; border: 1px solid var(--hairline); border-radius: var(--radius-m); }
+.fv .fv__r3 { border-color: var(--dash); }
+.fv .fv__r2 { border-color: var(--ink-faint); }
+.fv .fv__r1 { display: block; padding: 22px 14px 14px; border-color: var(--ink); background: var(--panel); }
+.fv .fv__r > .fv__r { grid-area: inner; }
+.fv .fv__side { grid-area: side; }
+.fv .fv__bottom { grid-area: bottom; display: flex; flex-wrap: wrap; gap: 8px; }
+.fv .fv__r4 { grid-template-areas: 'inner' 'bottom'; grid-template-columns: auto; width: fit-content; margin: 0 auto; }
+.fv .fv__lg { position: absolute; left: 16px; bottom: -8px; padding: 0 8px; background: var(--surface); font: 500 11px/16px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
+.fv .fv__lg--top { top: -8px; bottom: auto; background: linear-gradient(var(--surface) 50%, var(--panel) 50%); color: var(--ink); }
+.fv .fv__rank li { display: flex; justify-content: space-between; align-items: center; gap: 12px; height: 36px; padding: 0 10px; border-top: 1px solid var(--hairline); font: 400 13.5px/1 var(--body); color: var(--ink-dim); }
+.fv .fv__rank li:first-child { border-top: 0; }
+.fv .fv__rank li.is-sel { color: var(--ink); font-weight: 500; box-shadow: inset 2px 0 0 var(--ink); }
+.fv .fv__rank .bx-v { color: var(--ink); }
+.fv .bx-pill .bx-v { margin-left: 2px; }
+.fv .bx-foot { padding-right: 8px; }
+
+@container (max-width: 600px) {
+  .fv .fv__wrap { padding: 6px 16px 0; }
+  .fv .fv__r { grid-template-areas: 'inner' 'side' 'bottom'; grid-template-columns: minmax(0, 1fr); padding: 12px 10px 28px; gap: 10px; }
+  .fv .fv__r4 { width: auto; margin: 0; }
+  .fv .fv__r1 { padding: 20px 8px 8px; }
+  .fv .fv__rank li { font-size: 12.5px; padding: 0 6px; }
+  .fv .bx-foot { padding-right: 16px; }
+}

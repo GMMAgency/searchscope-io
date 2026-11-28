@@ -1,0 +1,63 @@
+/* The studio's own chrome. Internal tool: plain, quiet, out of the way. */
+body.studio {
+  --s-ink: #16150f;
+  --s-dim: rgba(22, 20, 15, 0.62);
+  --s-faint: rgba(22, 20, 15, 0.42);
+  --s-line: rgba(22, 20, 15, 0.11);
+  --s-bg: #f5f5f3;
+  --s-panel: #ffffff;
+  margin: 0;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font: 400 13px/1.45 'Inter', system-ui, sans-serif;
+}
+body.studio:not(.studio--gallery) { display: grid; grid-template-columns: 340px 1fr; height: 100vh; overflow: hidden; }
+.studio-side { overflow: auto; padding: 20px 20px 40px; border-right: 1px solid var(--s-line); background: var(--s-panel); }
+.studio-back { color: var(--s-dim); text-decoration: none; font: 500 12px/1 'Geist Mono', monospace; }
+.studio-h1 { margin: 18px 0 4px; font: 600 20px/1.2 'Geist', sans-serif; letter-spacing: -0.01em; }
+.studio-meta { margin: 0 0 16px; color: var(--s-dim); font: 400 12px/1.4 'Geist Mono', monospace; }
+.studio-field { display: grid; gap: 4px; margin: 0 0 10px; font: 500 12px/1 'Geist', sans-serif; color: var(--s-dim); }
+.studio-field select { height: 32px; border: 1px solid #dcdcd8; border-radius: 8px; padding: 0 8px; font: inherit; color: var(--s-ink); background: #fff; }
+.studio-panel { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--s-line); }
+.studio-panel h2 { margin: 0 0 8px; font: 500 11px/1 'Geist Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--s-faint); }
+.studio-panel ul, .studio-panel ol { margin: 0; padding-left: 16px; }
+.studio-panel li { margin: 0 0 6px; }
+.studio-panel pre { margin: 0 0 8px; padding: 10px; overflow: auto; background: #fafaf9; border: 1px solid var(--s-line); border-radius: 8px; font: 400 11px/1.5 'Geist Mono', monospace; white-space: pre-wrap; }
+.studio-panel button, .studio-transport button {
+  height: 30px; padding: 0 12px; border: 1px solid #dcdcd8; border-radius: 8px; background: #fff; font: 500 12px/1 'Geist', sans-serif; cursor: pointer; color: var(--s-ink);
+}
+.studio-panel button:focus-visible, .studio-transport button:focus-visible, .studio-field select:focus-visible { outline: 2px solid var(--s-ink); outline-offset: 2px; }
+#scenes { padding-left: 20px; }
+#scenes button { height: 24px; padding: 0 8px; font: 500 12px/1 'Geist Mono', monospace; }
+#scenes button.is-on { background: var(--s-ink); color: #fff; border-color: var(--s-ink); }
+#scenes span { color: var(--s-faint); font: 400 11px/1 'Geist Mono', monospace; }
+.is-bad { color: #d7183f; }
+.is-warn { color: #a1500b; }
+.is-ok { color: #0f7f68; list-style: none; margin-left: -16px; }
+.studio-main { display: grid; grid-template-rows: 1fr auto auto; min-width: 0; min-height: 0; }
+.studio-viewport { position: relative; overflow: auto; display: grid; place-items: center; padding: 24px; }
+.studio-viewport::before { content: ''; display: block; width: var(--scaled-w); height: var(--scaled-h); grid-area: 1 / 1; }
+.studio-scaler { grid-area: 1 / 1; align-self: start; justify-self: start; transform-origin: 0 0; box-shadow: 0 0 0 1px var(--s-line), 0 20px 50px -30px rgba(0, 0, 0, 0.35); }
+.studio-transport { display: flex; align-items: center; gap: 8px; padding: 10px 24px; border-top: 1px solid var(--s-line); background: var(--s-panel); }
+.studio-transport[hidden] { display: none; }
+.studio-transport input[type='range'] { flex: 1; accent-color: var(--s-ink); }
+.studio-time { min-width: 200px; text-align: right; font: 400 12px/1 'Geist Mono', monospace; font-variant-numeric: tabular-nums; color: var(--s-dim); }
+.studio-keys { margin: 0; padding: 0 24px 10px; color: var(--s-faint); font-size: 12px; background: var(--s-panel); }
+
+/* Gallery */
+.studio--gallery { padding: 40px clamp(16px, 4vw, 56px) 80px; }
+.gallery-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
+.gallery-head h1 { margin: 6px 0 0; font: 600 32px/1 'Geist', sans-serif; letter-spacing: -0.02em; }
+.gallery-eyebrow { margin: 0; font: 500 11px/1 'Geist Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--s-faint); }
+.gallery-link { font: 500 13px/1 'Geist', sans-serif; color: var(--s-ink); }
+.gallery-search { display: grid; gap: 6px; max-width: 420px; margin-bottom: 24px; font: 500 12px/1 'Geist', sans-serif; color: var(--s-dim); }
+.gallery-search input { height: 34px; padding: 0 10px; border: 1px solid #dcdcd8; border-radius: 8px; font: inherit; color: var(--s-ink); }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.gallery-item { padding: 20px; background: var(--s-panel); border: 1px solid var(--s-line); border-radius: 12px; }
+.gallery-item.has-errors { border-color: #d7183f; }
+.gallery-item h2 { margin: 6px 0 8px; font: 600 18px/1.2 'Geist', sans-serif; }
+.gallery-item__id, .gallery-item__meta { margin: 0; font: 400 11.5px/1.4 'Geist Mono', monospace; color: var(--s-faint); }
+.gallery-item__purpose { margin: 0 0 10px; color: var(--s-dim); }
+.gallery-item__variants { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.gallery-item__variants a { color: var(--s-ink); }
+.gallery-item__errors { margin: 10px 0 0; padding-left: 16px; color: #d7183f; }
