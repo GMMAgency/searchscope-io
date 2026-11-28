@@ -444,7 +444,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (min-width: 1001px) {
     .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
   }
-  .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  /* The width of the article column below it, not the page: full width read
+     as oversized. */
+  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
   .posthero img { display:block; width:100%; height:auto; }
   /* post artwork: end */
 </style><style>

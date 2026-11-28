@@ -244,7 +244,7 @@ def art_figure(slug):
     return (
         '      <figure class="posthero reveal" style="--reveal-delay:240ms">\n'
         '        <img src="%s1200x627.webp" srcset="%s1200x627.webp 1200w, %s2400x1254.webp 2400w"'
-        ' sizes="(min-width: 1280px) 1200px, 100vw" width="1200" height="627" alt=""'
+        ' sizes="(min-width: 960px) 864px, 100vw" width="1200" height="627" alt=""'
         ' fetchpriority="high" decoding="async">\n'
         '      </figure>' % (src, src, src))
 
@@ -258,7 +258,9 @@ ART_CSS = ART_CSS_START + """
   @media (min-width: 1001px) {
     .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
   }
-  .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  /* The width of the article column below it, not the page: full width read
+     as oversized. */
+  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
   .posthero img { display:block; width:100%; height:auto; }
   """ + ART_CSS_END
 

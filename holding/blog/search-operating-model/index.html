@@ -444,7 +444,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   @media (min-width: 1001px) {
     .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
   }
-  .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  /* The width of the article column below it, not the page: full width read
+     as oversized. */
+  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
   .posthero img { display:block; width:100%; height:auto; }
   /* post artwork: end */
 </style><style>
@@ -1124,7 +1126,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="posthead__sub reveal" style="--reveal-delay:190ms">Search teams have more evidence than ever. The hard part is turning it into decisions that can be explained, delivered and measured.</p>
       </div>
       <figure class="posthero reveal" style="--reveal-delay:240ms">
-        <img src="/brand/og/og-blog-search-operating-model-1200x627.webp" srcset="/brand/og/og-blog-search-operating-model-1200x627.webp 1200w, /brand/og/og-blog-search-operating-model-2400x1254.webp 2400w" sizes="(min-width: 1280px) 1200px, 100vw" width="1200" height="627" alt="" fetchpriority="high" decoding="async">
+        <img src="/brand/og/og-blog-search-operating-model-1200x627.webp" srcset="/brand/og/og-blog-search-operating-model-1200x627.webp 1200w, /brand/og/og-blog-search-operating-model-2400x1254.webp 2400w" sizes="(min-width: 960px) 864px, 100vw" width="1200" height="627" alt="" fetchpriority="high" decoding="async">
       </figure>
       </div>
     </div>

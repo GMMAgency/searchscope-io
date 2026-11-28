@@ -12,8 +12,10 @@ The page copies are WebP because the grain makes a PNG of this canvas about
 850 KB at 2x; WebP at q88 is about 55 KB and looks the same. social/ is not
 deployed (Netlify publishes holding/ only).
 
-THE DESIGN is the Instrument design system's social canvas (v1.4, section 12):
-one idea per canvas, type is the image, monochrome unless the card shows data,
+THE DESIGN is the Instrument design system's social canvas (v1.5, section 12):
+one idea per canvas, type is the image, set in Geist Mono at a measured size
+(Ray, 28 Nov 2026: big display sans read as oversized and off-brand),
+monochrome unless the card shows data,
 an eyebrow that names the series, the wordmark at the foot, and the mark as
 the only graphic element, scaled up. The link share is "title left, mark
 right" and is the one canvas allowed the corner ticks. The ground and type
@@ -76,17 +78,17 @@ CANVASES = {
     # Link share 1200x627: title left, mark right.
     "link": dict(w=1200, h=627, pad=80, tick_in=32, tick_arm=28,
                  eyebrow_top=78, eyebrow_size=17,
-                 tbox_top=124, tbox_bottom=136, tbox_w=690,
-                 t_max=84, t_min=52, t_lines=4, t_align="center",
-                 mark_size=228, mark_right=100, mark_y="50%",
+                 tbox_top=124, tbox_bottom=136, tbox_w=660,
+                 t_max=52, t_min=36, t_lines=4, t_align="center",
+                 mark_size=148, mark_right=120, mark_y="50%",
                  foot_bottom=70, word_size=26, meta_size=17,
                  mask="radial-gradient(ellipse 62% 78% at 74% 50%, #000 18%, transparent 78%)"),
     # LinkedIn feed 1080x1350 (4:5): 80px safe margin all round.
     "feed": dict(w=1080, h=1350, pad=88, tick_in=40, tick_arm=36,
                  eyebrow_top=104, eyebrow_size=26,
-                 tbox_top=196, tbox_bottom=560, tbox_w=904,
-                 t_max=118, t_min=72, t_lines=5, t_align="start",
-                 mark_size=300, mark_right=92, mark_y="calc(100% - 240px - 300px)",
+                 tbox_top=196, tbox_bottom=520, tbox_w=904,
+                 t_max=76, t_min=52, t_lines=6, t_align="start",
+                 mark_size=200, mark_right=104, mark_y="calc(100% - 250px - 200px)",
                  foot_bottom=96, word_size=36, meta_size=26,
                  mask="radial-gradient(ellipse 80% 70% at 70% 66%, #000 16%, transparent 76%)"),
 }
@@ -120,7 +122,7 @@ PAGE = """<!doctype html><meta charset="utf-8">
     text-transform: uppercase; color: {faint}; }}
   .tbox {{ position: absolute; left: {pad}px; top: {tbox_top}px; bottom: {tbox_bottom}px;
     width: {tbox_w}px; display: flex; flex-direction: column; justify-content: {t_align}; }}
-  h1 {{ font-weight: 600; font-size: {t_max}px; line-height: 1.04; letter-spacing: -.03em;
+  h1 {{ font: 500 {t_max}px/1.14 GeistMono, monospace; letter-spacing: -.03em;
     text-wrap: balance; }}
   .mark {{ position: absolute; right: {mark_right}px; top: {mark_y};
     width: {mark_size}px; height: {mark_size}px; color: {ink}; }}
@@ -143,7 +145,7 @@ PAGE = """<!doctype html><meta charset="utf-8">
   // The largest size that fits the box in at most N lines, in 2px steps.
   document.fonts.ready.then(function () {{
     var h = document.querySelector('h1'), box = document.querySelector('.tbox');
-    var s = {t_max}, lh = 1.04;
+    var s = {t_max}, lh = 1.14;
     function fits() {{
       var lines = Math.round(h.getBoundingClientRect().height / (s * lh));
       return h.scrollHeight <= box.clientHeight && lines <= {t_lines};
