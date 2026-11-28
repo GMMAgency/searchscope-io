@@ -238,7 +238,7 @@ def scene_figure(scene):
 
 def art_figure(slug):
     """An essay's header picture: its artwork (build_og.py), full width under
-    the title. The same image is the OG card, the blog card and the LinkedIn
+    the title. The same image is the OG card and the LinkedIn
     post. Its words repeat the H1 right above it, so it's decorative here."""
     src = "/brand/og/og-blog-%s-" % slug
     return (
@@ -260,11 +260,6 @@ ART_CSS = ART_CSS_START + """
   }
   .posthero { margin:0; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
   .posthero img { display:block; width:100%; height:auto; }
-  /* Cards lead with the post's artwork, bled to the card's edges. */
-  .mcard__art { display:block; aspect-ratio:1200 / 627; background:#121113; overflow:hidden;
-    margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-m);
-    border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; }
-  .mcard__art img { display:block; width:100%; height:100%; object-fit:cover; }
   """ + ART_CSS_END
 
 

@@ -69,8 +69,6 @@ def card(post, li):
     e = lambda s: html.escape(s, quote=True)
     return (
         '        %s\n'
-        '          <span class="mcard__art" aria-hidden="true"><img src="/brand/og/og-blog-%s-1200x627.webp"'
-        ' width="1200" height="627" alt="" loading="lazy" decoding="async"></span>\n'
         '          <a class="tagpill" href="/blog/category/%s/">%s</a>\n'
         '          <h2 class="mcard__t"><a href="/blog/%s/">%s</a></h2>\n'
         '          <p class="mcard__d">%s</p>\n'
@@ -81,7 +79,7 @@ def card(post, li):
         '            <time datetime="%s">%s</time>\n'
         '          </p>\n'
         '        </li>'
-    ) % (li, post["slug"], post["cat_slug"], e(post["category"]), post["slug"], e(post["title"]),
+    ) % (li, post["cat_slug"], e(post["category"]), post["slug"], e(post["title"]),
          e(post["description"]), e(post["author"]), post["minutes"],
          post["date"], pretty_date(post["date"]))
 

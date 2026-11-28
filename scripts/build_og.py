@@ -3,7 +3,7 @@
 Render a post's artwork: the one image a post wears everywhere.
 
   holding/brand/og/og-blog-<slug>-1200x627.png    OG / link share (PNG, what the networks fetch)
-  holding/brand/og/og-blog-<slug>-1200x627.webp   the same for the page: blog cards, hero at 1x
+  holding/brand/og/og-blog-<slug>-1200x627.webp   the same for the page: the post hero at 1x
   holding/brand/og/og-blog-<slug>-2400x1254.webp  the same at 2x: the post hero on sharp screens
   social/linkedin/<slug>-landscape.png            with --feed: the link share at 2x, to upload
   social/linkedin/<slug>-portrait.png             with --feed: LinkedIn's 4:5 feed post at 2x
