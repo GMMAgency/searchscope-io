@@ -163,6 +163,9 @@ def render(body):
         elif block.startswith("::figure "):
             flush()
             out.append(figure(block[len("::figure "):].strip(), figs))
+        elif block.startswith("::screenshot "):
+            flush()
+            out.append(screenshot(block, figs))
         elif block.startswith("### "):
             flush()
             sub = block[4:].strip()
@@ -213,11 +216,64 @@ def figure(visual_id, counter):
          html.escape(v["alt"], quote=True), n, inline(v["caption"]), label)
 
 
+SCREENSHOT_FIELDS = {"url", "caption", "label", "max-width", "alt"}
+
+
+def screenshot(block, counter):
+    """An app screenshot in the browser frame the product updates use (.pshot):
+
+        ::screenshot /brand/screens/adv-brief.webp 846x704
+        url: app.searchscope.io/intelligence/strategic-advisor
+        caption: The same conversation turned into a Content Studio brief.
+        label: Demo data
+        max-width: 948px     (optional)
+        alt: ...             (optional: the caption by default)
+
+    These were pasted into the pages by hand, so rebuilding a product update
+    from posts/<slug>.md dropped them (found 29 Nov 2026). The markup matches
+    the hand-written figures attribute for attribute."""
+    lines = block.split("\n")
+    head = lines[0][len("::screenshot "):].split()
+    if len(head) != 2 or not re.fullmatch(r"\d+x\d+", head[1]):
+        raise SystemExit("::screenshot needs an image path and WIDTHxHEIGHT: %s" % lines[0])
+    src, (width, height) = head[0], head[1].split("x")
+    if not os.path.exists(os.path.join(ROOT, "holding", src.lstrip("/"))):
+        raise SystemExit("::screenshot: no image at holding%s" % src)
+    fields = {}
+    for line in lines[1:]:
+        key, sep, value = line.partition(":")
+        key = key.strip()
+        if not sep or key not in SCREENSHOT_FIELDS:
+            raise SystemExit("::screenshot %s: can't read %r (fields: %s)"
+                             % (src, line, ", ".join(sorted(SCREENSHOT_FIELDS))))
+        fields[key] = value.strip()
+    missing = {"url", "caption", "label"} - set(fields)
+    if missing:
+        raise SystemExit("::screenshot %s is missing %s" % (src, ", ".join(sorted(missing))))
+    counter[0] += 1
+    text = lambda t: html.escape(t, quote=False)
+    attr = lambda t: text(t).replace('"', "&quot;")
+    style = ' style="max-width:%s"' % attr(fields["max-width"]) if "max-width" in fields else ""
+    return (
+        '<figure class="pshot"%s><div class="pshot__frame"><span aria-hidden="true" class="pshot__ticks">'
+        '<i class="tl"></i><i class="tr"></i><i class="br"></i><i class="bl"></i></span>'
+        '<div class="pshot__win"><div class="pshot__bar"><span aria-hidden="true" class="pshot__dots">'
+        '<i></i><i></i><i></i></span><span class="pshot__url">%s</span></div>'
+        '<img alt="%s" decoding="async" height="%s" loading="lazy" src="%s" width="%s"/></div></div>'
+        '<figcaption class="pshot__cap"><span class="pshot__fig">Fig %d</span><p>%s</p>'
+        '<span class="pshot__demo">%s</span></figcaption></figure>'
+    ) % (style, text(fields["url"]), attr(fields.get("alt", fields["caption"])), height, attr(src), width,
+         counter[0], text(fields["caption"]), text(fields["label"]))
+
+
 def word_count(body):
     """Whitespace-split the markdown body, which is what the original
     generator did. Verified against the wordCount in all eight existing
-    product-update pages, so a rebuild never silently reprices a read time."""
-    return len(body.split())
+    product-update pages, so a rebuild never silently reprices a read time.
+    A ::screenshot block isn't counted: it was never in the body the pages
+    were counted from."""
+    blocks = [b for b in re.split(r"\n\s*\n", body) if not b.strip().startswith("::screenshot ")]
+    return len("\n\n".join(blocks).split())
 
 
 # ----------------------------------------------------------------- the slots

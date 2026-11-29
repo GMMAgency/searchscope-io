@@ -16,3 +16,8 @@ That gives you a better starting point than a hand-written list. Search data ten
 Citation rows also have a Pitch this action. It uses the context from that row and opens [Content Studio](/platform/instruments/content-studio/) with a draft ready to work on. The aim is to shorten the gap between spotting a citation opportunity and doing something about it.
 
 Prompt management lives in [AI and Brand Intelligence](/platform/ai-brand-intelligence/).
+
+::screenshot /brand/screens/ai-prompts.webp 1230x724
+url: app.searchscope.io/intelligence/brand-ai?view=prompts
+caption: Tracked questions, run by run: mentioned, cited or absent.
+label: Demo data

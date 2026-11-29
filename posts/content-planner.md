@@ -18,3 +18,8 @@ Approved pieces can move straight into [Content Studio](/platform/instruments/co
 A content plan should get better from what actually happened, not keep recycling the same recommendations.
 
 The [Content Planner](/platform/instruments/content-planner/) sits with the rest of the instruments.
+
+::screenshot /brand/screens/planner-main.webp 1244x900
+url: app.searchscope.io/content-planner
+caption: Content Planner: every planned piece, from proposal to published to cited in AI.
+label: Demo data

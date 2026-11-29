@@ -440,14 +440,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         border-radius: 0;
         box-shadow: none;
       }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }  /* post artwork: start (build_post.py) */
-  /* An essay's head: text, then its artwork across the full width. */
+  /* An essay's head: one column, the site's near-black with white type (Ray,
+     29 Nov 2026). It used to carry the post's artwork under the title, a card
+     that repeated the title right above it. The artwork is still the OG card
+     and the LinkedIn image (build_og.py). The tokens flip inside the band, so
+     the breadcrumb, byline, gridlines and hairlines follow without rules of
+     their own; --accent flips only inside the container, so the band keeps
+     its colour and the focus ring shows on it. */
   @media (min-width: 1001px) {
-    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+    .posthead__grid.posthead__grid--essay { grid-template-columns:minmax(0,1fr); }
   }
-  /* The width of the article column below it, not the page: full width read
-     as oversized. */
-  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
-  .posthero img { display:block; width:100%; height:auto; }
+  .posthead--dark { background:var(--accent); isolation:isolate; border-bottom-color:transparent;
+    --ink:var(--accent-ink);
+    --ink-dim:color-mix(in oklab, var(--accent-ink) 72%, transparent);
+    --ink-faint:color-mix(in oklab, var(--accent-ink) 45%, transparent);
+    --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
+    color:var(--ink); }
+  .posthead--dark .container { --accent:var(--accent-ink); }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1171,7 +1180,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p>Approved pieces can move straight into <a href="/platform/instruments/content-studio/">Content Studio</a> with the target page and context carried across. Once something is published, Searchscope keeps tracking the result, including whether it starts getting cited in AI answers.</p>
 <p>A content plan should get better from what actually happened, not keep recycling the same recommendations.</p>
 <p>The <a href="/platform/instruments/content-planner/">Content Planner</a> sits with the rest of the instruments.</p>
-        <figure class="pshot"><div class="pshot__frame"><span aria-hidden="true" class="pshot__ticks"><i class="tl"></i><i class="tr"></i><i class="br"></i><i class="bl"></i></span><div class="pshot__win"><div class="pshot__bar"><span aria-hidden="true" class="pshot__dots"><i></i><i></i><i></i></span><span class="pshot__url">app.searchscope.io/content-planner</span></div><img alt="Content Planner: every planned piece, from proposal to published to cited in AI." decoding="async" height="900" loading="lazy" src="/brand/screens/planner-main.webp" width="1244"/></div></div><figcaption class="pshot__cap"><span class="pshot__fig">Fig 1</span><p>Content Planner: every planned piece, from proposal to published to cited in AI.</p><span class="pshot__demo">Demo data</span></figcaption></figure></div>
+<figure class="pshot"><div class="pshot__frame"><span aria-hidden="true" class="pshot__ticks"><i class="tl"></i><i class="tr"></i><i class="br"></i><i class="bl"></i></span><div class="pshot__win"><div class="pshot__bar"><span aria-hidden="true" class="pshot__dots"><i></i><i></i><i></i></span><span class="pshot__url">app.searchscope.io/content-planner</span></div><img alt="Content Planner: every planned piece, from proposal to published to cited in AI." decoding="async" height="900" loading="lazy" src="/brand/screens/planner-main.webp" width="1244"/></div></div><figcaption class="pshot__cap"><span class="pshot__fig">Fig 1</span><p>Content Planner: every planned piece, from proposal to published to cited in AI.</p><span class="pshot__demo">Demo data</span></figcaption></figure>
+</div>
       </article>
       <aside class="railwrap" aria-label="About this post">
         <div class="rail">
