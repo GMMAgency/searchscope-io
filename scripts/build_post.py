@@ -236,32 +236,34 @@ def scene_figure(scene):
         '      </figure>' % scene)
 
 
-def art_figure(slug):
-    """An essay's header picture: its artwork (build_og.py), full width under
-    the title. The same image is the OG card and the LinkedIn
-    post. Its words repeat the H1 right above it, so it's decorative here."""
-    src = "/brand/og/og-blog-%s-" % slug
-    return (
-        '      <figure class="posthero reveal" style="--reveal-delay:240ms">\n'
-        '        <img src="%s1200x627.webp" srcset="%s1200x627.webp 1200w, %s2400x1254.webp 2400w"'
-        ' sizes="(min-width: 960px) 864px, 100vw" width="1200" height="627" alt=""'
-        ' fetchpriority="high" decoding="async">\n'
-        '      </figure>' % (src, src, src))
+# The picture in a page's head, whichever kind it is. An essay's is removed;
+# a product update's is its scene.
+HEAD_FIGURE = r'      <figure class="(?:uhero|posthero)[^"]*"[^>]*>.*?</figure>'
 
 
 # Kept between markers and replaced whole on every build, so a change here
-# reaches every page the next time the scripts run.
+# reaches every page the next time the scripts run. (The marker still says
+# "artwork": it is how existing pages find the block, so it stays.)
 ART_CSS_START = "/* post artwork: start (build_post.py) */"
 ART_CSS_END = "/* post artwork: end */"
 ART_CSS = ART_CSS_START + """
-  /* An essay's head: text, then its artwork across the full width. */
+  /* An essay's head: one column, the site's near-black with white type (Ray,
+     29 Nov 2026). It used to carry the post's artwork under the title, a card
+     that repeated the title right above it. The artwork is still the OG card
+     and the LinkedIn image (build_og.py). The tokens flip inside the band, so
+     the breadcrumb, byline, gridlines and hairlines follow without rules of
+     their own; --accent flips only inside the container, so the band keeps
+     its colour and the focus ring shows on it. */
   @media (min-width: 1001px) {
-    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+    .posthead__grid.posthead__grid--essay { grid-template-columns:minmax(0,1fr); }
   }
-  /* The width of the article column below it, not the page: full width read
-     as oversized. */
-  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
-  .posthero img { display:block; width:100%; height:auto; }
+  .posthead--dark { background:var(--accent); isolation:isolate; border-bottom-color:transparent;
+    --ink:var(--accent-ink);
+    --ink-dim:color-mix(in oklab, var(--accent-ink) 72%, transparent);
+    --ink-faint:color-mix(in oklab, var(--accent-ink) 45%, transparent);
+    --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
+    color:var(--ink); }
+  .posthead--dark .container { --accent:var(--accent-ink); }
   """ + ART_CSS_END
 
 
@@ -292,7 +294,7 @@ def build(slug):
             raise SystemExit("%s must start with the .uscene div" % scene_path)
         if 'aria-label="' not in scene.split(">", 1)[0] + ">":
             raise SystemExit("%s needs an aria-label: it is the picture's alt text" % scene_path)
-    # Essays wear their artwork as the hero. Product updates keep a product
+    # Essays have a dark head and no picture. Product updates keep a product
     # sketch: from scripts/scenes/<slug>.html when there is one, otherwise the
     # one already in the page.
     essay = meta["category"] != "Product Updates"
@@ -301,7 +303,7 @@ def build(slug):
                          % (slug, os.path.relpath(scene_path, ROOT)))
     art = os.path.join(ROOT, "holding", "brand", "og", "og-blog-%s-2400x1254.webp" % slug)
     if essay and not os.path.exists(art):
-        print("note: no artwork yet; run  python3 scripts/build_og.py %s" % slug)
+        print("note: no OG card yet; run  python3 scripts/build_og.py %s" % slug)
 
     minutes = max(1, round(words / WORDS_PER_MINUTE))
     url = "%s/blog/%s/" % (SITE, slug)
@@ -421,11 +423,11 @@ def build(slug):
             return groups[0] + body
         return groups[0] + body + "".join(groups[1:])
 
+    slots.append((r'<section class="posthead bg-grid(?: posthead--dark)?">',
+                  '<section class="posthead bg-grid%s">' % (" posthead--dark" if essay else "")))
     if essay or scene is not None:
-        slots.append((r'<div class="posthead__grid(?: posthead__grid--art)?">',
-                      '<div class="posthead__grid%s">' % (" posthead__grid--art" if essay else "")))
-        slots.append((r'      <figure class="(?:uhero|posthero)[^"]*"[^>]*>.*?</figure>',
-                      art_figure(slug) if essay else scene_figure(scene)))
+        slots.append((r'<div class="posthead__grid(?: posthead__grid--(?:art|essay))?">',
+                      '<div class="posthead__grid%s">' % (" posthead__grid--essay" if essay else "")))
 
     for pattern, body in slots:
         if body is None:  # the date is built from two parts
@@ -440,6 +442,19 @@ def build(slug):
                               page, count=1, flags=re.S)
         if n != 1:
             raise SystemExit("slot matched %d times, wanted 1: %s" % (n, pattern[:70]))
+
+    # The head's picture. Not a slot, because it may or may not be there: an
+    # essay's is removed (it's already gone on a rebuild), and a new product
+    # update built from an essay sibling has none to replace.
+    if essay:
+        page = re.sub(r"\n" + HEAD_FIGURE, "", page, count=1, flags=re.S)
+    elif scene is not None:
+        page, n = re.subn(HEAD_FIGURE, lambda m: scene_figure(scene), page, count=1, flags=re.S)
+        if n == 0:
+            page, n = re.subn(r'(<div class="posthead__text">.*?</p>\n      </div>)',
+                              lambda m: m.group(1) + "\n" + scene_figure(scene), page, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit("no place for the hero picture in the head of %s" % slug)
 
     page = ensure_art_css(page)
 

@@ -440,14 +440,23 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         border-radius: 0;
         box-shadow: none;
       }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }  /* post artwork: start (build_post.py) */
-  /* An essay's head: text, then its artwork across the full width. */
+  /* An essay's head: one column, the site's near-black with white type (Ray,
+     29 Nov 2026). It used to carry the post's artwork under the title, a card
+     that repeated the title right above it. The artwork is still the OG card
+     and the LinkedIn image (build_og.py). The tokens flip inside the band, so
+     the breadcrumb, byline, gridlines and hairlines follow without rules of
+     their own; --accent flips only inside the container, so the band keeps
+     its colour and the focus ring shows on it. */
   @media (min-width: 1001px) {
-    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+    .posthead__grid.posthead__grid--essay { grid-template-columns:minmax(0,1fr); }
   }
-  /* The width of the article column below it, not the page: full width read
-     as oversized. */
-  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
-  .posthero img { display:block; width:100%; height:auto; }
+  .posthead--dark { background:var(--accent); isolation:isolate; border-bottom-color:transparent;
+    --ink:var(--accent-ink);
+    --ink-dim:color-mix(in oklab, var(--accent-ink) 72%, transparent);
+    --ink-faint:color-mix(in oklab, var(--accent-ink) 45%, transparent);
+    --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
+    color:var(--ink); }
+  .posthead--dark .container { --accent:var(--accent-ink); }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1106,14 +1115,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <main>
   <div class="readbar" data-readbar aria-hidden="true"><span data-readbar-fill></span></div>
 
-  <section class="posthead bg-grid">
+  <section class="posthead bg-grid posthead--dark">
     <div class="container">
       <nav class="crumbs reveal" aria-label="Breadcrumb">
         <a href="/">Searchscope</a><span class="crumbs__s" aria-hidden="true">&#8250;</span>
         <a href="/blog/">Blog</a><span class="crumbs__s" aria-hidden="true">&#8250;</span>
         <a href="/blog/category/search-systems/">Search Systems</a>
       </nav>
-      <div class="posthead__grid posthead__grid--art">
+      <div class="posthead__grid posthead__grid--essay">
       <div class="posthead__text">
       <h1 class="post__title reveal" style="--reveal-delay:60ms">Search has changed. Its operating model should too.</h1>
       <p class="byline reveal" style="--reveal-delay:130ms">
@@ -1125,9 +1134,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </p>
       <p class="posthead__sub reveal" style="--reveal-delay:190ms">Search teams have more evidence than ever. The hard part is turning it into decisions that can be explained, delivered and measured.</p>
       </div>
-      <figure class="posthero reveal" style="--reveal-delay:240ms">
-        <img src="/brand/og/og-blog-search-operating-model-1200x627.webp" srcset="/brand/og/og-blog-search-operating-model-1200x627.webp 1200w, /brand/og/og-blog-search-operating-model-2400x1254.webp 2400w" sizes="(min-width: 960px) 864px, 100vw" width="1200" height="627" alt="" fetchpriority="high" decoding="async">
-      </figure>
       </div>
     </div>
   </section>
