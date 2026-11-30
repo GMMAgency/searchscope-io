@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Studio · preview</title>
+  </head>
+  <body class="studio">
+    <aside class="studio-side">
+      <a class="studio-back" href="./index.html">&larr; All assets</a>
+      <h1 class="studio-h1" id="title">Loading</h1>
+      <p class="studio-meta" id="meta"></p>
+      <label class="studio-field">Variant <select id="variant"></select></label>
+      <label class="studio-field">Mode <select id="mode"><option value="">As in asset.yaml</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <label class="studio-field">Zoom <select id="zoom"><option value="fit">Fit</option><option value="1">100%</option><option value="0.5">50%</option><option value="phone">Phone width (390px)</option></select></label>
+      <section class="studio-panel" id="scenes-panel">
+        <h2>Scenes</h2>
+        <ol id="scenes"></ol>
+      </section>
+      <section class="studio-panel">
+        <h2>Checks at this frame</h2>
+        <ul id="checks"></ul>
+      </section>
+      <section class="studio-panel">
+        <h2>Motion and reading time</h2>
+        <ul id="lint"></ul>
+      </section>
+      <section class="studio-panel">
+        <h2>Sources and claims</h2>
+        <ul id="sources"></ul>
+      </section>
+      <section class="studio-panel">
+        <h2>Render (run in a terminal)</h2>
+        <pre id="cmd"></pre>
+        <button type="button" id="copy">Copy command</button>
+      </section>
+    </aside>
+    <main class="studio-main">
+      <div class="studio-viewport" id="viewport"><div class="studio-scaler" id="scaler"></div></div>
+      <div class="studio-transport" id="transport">
+        <button type="button" id="play" aria-label="Play">Play</button>
+        <button type="button" id="prev" aria-label="Previous frame">&lsaquo;</button>
+        <button type="button" id="next" aria-label="Next frame">&rsaquo;</button>
+        <input type="range" id="scrub" min="0" max="1" step="0.001" value="0" aria-label="Scrub" />
+        <span class="studio-time" id="time">0.00s</span>
+      </div>
+      <p class="studio-keys">Space plays and pauses. Left and right step one frame. [ and ] jump between scenes.</p>
+    </main>
+    <script type="module" src="./view.ts"></script>
+  </body>
+</html>

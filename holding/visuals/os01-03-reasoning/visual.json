@@ -1,0 +1,13 @@
+{
+  "id": "os01-03-reasoning",
+  "status": "approved",
+  "alt": "The same task, update the service page, shown twice. Without context its why, evidence, owner and review are blank and the January report can't link to it. With context they travel with the task and the report links back.",
+  "caption": "The real cost of fragmented workflows is having to reconstruct why a piece of work was recommended after it has changed hands.",
+  "label": "Illustrative",
+  "src": "/visuals/os01-03-reasoning/os01-03-reasoning.png",
+  "width": 1728,
+  "height": 932,
+  "srcMobile": "/visuals/os01-03-reasoning/os01-03-reasoning-m.png",
+  "widthMobile": 716,
+  "heightMobile": 1698
+}

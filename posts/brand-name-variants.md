@@ -16,3 +16,9 @@ After each run, Searchscope looks for likely variants and puts them forward for 
 A suggested variant only appears when there is evidence behind it, with the answers that triggered the suggestion attached. Approve it and it counts from the next run onwards. Historical data stays as it was, so you're not rewriting the past every time the brand list changes.
 
 You'll find it in brand settings under [AI and Brand Intelligence](/platform/ai-brand-intelligence/).
+
+::screenshot /brand/screens/ai-answer-panel.webp 768x690
+url: app.searchscope.io/intelligence/brand-ai?view=answers
+caption: One engine's answer, word for word, with the sources it drew on.
+label: Demo data
+max-width: 860px

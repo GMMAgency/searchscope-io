@@ -10,3 +10,15 @@
 /blog/cannibalisation-is-a-data-problem/            /blog   301
 /blog/reading-demand-vs-your-share                  /blog   301
 /blog/reading-demand-vs-your-share/                 /blog   301
+
+# Blog reset 2026-11-28: the older posts were deleted, not unpublished, so
+# these send them to the blog index. The old operating-system essay goes to
+# its replacement.
+/blog/cannibalization-is-a-data-problem             /blog   301
+/blog/cannibalization-is-a-data-problem/            /blog   301
+/blog/the-co-pilot-model-for-search-teams           /blog   301
+/blog/the-co-pilot-model-for-search-teams/          /blog   301
+/blog/machine-intelligence-ai-answers               /blog   301
+/blog/machine-intelligence-ai-answers/              /blog   301
+/blog/seo-is-now-an-operating-system                /blog/search-operating-model/   301
+/blog/seo-is-now-an-operating-system/               /blog/search-operating-model/   301

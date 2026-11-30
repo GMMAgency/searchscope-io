@@ -1,0 +1,89 @@
+/* ============================================================
+   Searchscope editorial graphics, in the site's own idiom.
+   Values are lifted from the live site (holding/about, holding/index):
+   the about page's sources-to-account diagram (.ab-src), its working-model
+   rule (.ab-flow), the homepage hero window, the viewfinder ticks and the
+   coordinate grid. Instrument v1.4 rules apply: monochrome chrome, colour
+   only on data, mono for labels and numbers, Inter for sentences, Geist for
+   display, hairlines rather than shadows (the one hero window may lift).
+   ============================================================ */
+.bx {
+  --surface: #f7f7f5;
+  --panel: #ffffff;
+  --panel-2: #f1f1ef;
+  --hairline: #e9e9e7;
+  --ink: #16150f;
+  --ink-dim: #696863;
+  --ink-faint: rgba(22, 21, 16, 0.42);
+  --fall: #e11d48;
+  --rise: #15937a;
+  --weak: #b45309;
+  --m-fall: #fb7185;
+  --m-rise: #34d399;
+  --m-weak: #fbbf24;
+  --m-blue: #60a5fa;
+  --display: 'Geist', 'Geist Variable', system-ui, sans-serif;
+  --body: 'Inter', 'Inter Variable', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+  --wire: #e7e6e2;              /* wireframe fills inside a drawn page */
+  --wire-2: #dddcd7;
+  --dash: rgba(22, 21, 16, 0.25); /* dashed outlines for blanks and gaps */
+  --radius-s: 10px;
+  --radius-m: 16px;
+  --shadow-l: 0 40px 90px -40px rgba(0, 0, 0, 0.28);
+
+  container-type: inline-size;
+  position: relative;
+  margin: 0;
+  padding: 28px 0 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 14px/1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+.bx *, .bx *::before, .bx *::after { box-sizing: border-box; }
+.bx p, .bx h3, .bx h4, .bx ul, .bx ol { margin: 0; padding: 0; }
+.bx ul, .bx ol { list-style: none; }
+.vp-stage[data-variant^='article'] { background: #f7f7f5; }
+
+/* the coordinate grid: ink at ~5%, 30px cells, masked so it fades out */
+.bx-grid {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0.05;
+  background-image: linear-gradient(to right, var(--ink) 1px, transparent 1px), linear-gradient(to bottom, var(--ink) 1px, transparent 1px);
+  background-size: 30px 30px; background-position: center;
+  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 46%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 60% 70% at 50% 46%, #000 25%, transparent 78%);
+}
+/* viewfinder ticks: one framed element per graphic */
+.bx-ticks { position: absolute; inset: -13px; pointer-events: none; color: rgba(22, 21, 16, 0.34); }
+.bx-ticks i { position: absolute; width: 16px; height: 16px; border: 0 solid currentColor; }
+.bx-ticks .tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+.bx-ticks .tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+.bx-ticks .br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+.bx-ticks .bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+
+/* the label layer */
+.bx-k { font: 500 11px/1.3 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); }
+.bx-n { font: 400 11.5px/1 var(--mono); letter-spacing: 0.08em; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.bx-pill { position: relative; display: flex; align-items: center; gap: 10px; padding: 0.62em 0.95em; border: 1px solid var(--hairline); border-radius: var(--radius-s); background: var(--panel); font: 400 13px/1.25 var(--mono); letter-spacing: 0.02em; color: var(--ink); white-space: nowrap; }
+.bx-pill--dashed { border-style: dashed; border-color: var(--dash); background: transparent; color: var(--ink-dim); }
+.bx-out { position: relative; border: 1px solid var(--ink); border-radius: var(--radius-m); padding: 18px 18px 16px; background: var(--panel); }
+.bx-out__t { margin-top: 7px; font: 600 19px/1.2 var(--display); letter-spacing: -0.02em; }
+.bx-out__d { margin-top: 6px; font: 400 12.5px/1.5 var(--body); color: var(--ink-dim); }
+.bx-arrow { font: 400 20px/1 var(--mono); color: var(--ink); }
+.bx-v { font: 500 13px/1 var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bx-v[data-tone='fall'] { color: var(--fall); }
+.bx-v[data-tone='rise'] { color: var(--rise); }
+.bx-v[data-tone='weak'] { color: var(--weak); }
+.bx-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
+
+/* lines drawn in a stretchable 100x100 box keep a constant stroke */
+.bx svg { display: block; overflow: visible; }
+.bx .ns { vector-effect: non-scaling-stroke; }
+.bx .bx-line { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* the light product window, as in the homepage hero */
+.bx-win { position: relative; background: var(--panel); border: 1px solid var(--hairline); border-radius: var(--radius-m); box-shadow: var(--shadow-l); overflow: hidden; }
+.bx-win__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--hairline); }
+.bx-win__bar i { width: 7px; height: 7px; border-radius: 50%; background: var(--wire-2); }
+.bx-win__bar span { margin-left: 6px; font: 400 11px/1 var(--mono); color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

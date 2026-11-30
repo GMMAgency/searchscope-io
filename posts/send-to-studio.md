@@ -16,3 +16,9 @@ Sending only the final message strips most of that context away. Searchscope now
 If a reply contains more than one piece of work, Searchscope separates them first. A page update and a publication pitch shouldn't arrive as one vague brief. You choose what to send, and each piece gets its own target and format.
 
 The Strategic Advisor is part of [Search Intelligence](/platform/search-intelligence/).
+
+::screenshot /brand/screens/adv-brief.webp 846x704
+url: app.searchscope.io/intelligence/strategic-advisor
+caption: The same conversation turned into a Content Studio brief.
+label: Demo data
+max-width: 948px

@@ -1,0 +1,26 @@
+{
+  "account": "Northwind Outfitters",
+  "topic": "Waterproof jackets",
+  "months": ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+  "baselineIndex": 7,
+  "change": { "x": 8.37, "date": "12 Aug", "label": "Category template changed", "detail": "FAQ and size guide removed" },
+  "rival": "Fellside Gear",
+  "keywords": [
+    { "query": "waterproof jackets", "position": 4, "page": "/jackets/waterproof" },
+    { "query": "mens waterproof jacket", "position": 3, "page": "/jackets/waterproof/mens" },
+    { "query": "womens waterproof jacket", "position": 5, "page": "/jackets/waterproof/womens" },
+    { "query": "lightweight rain jacket", "position": 7, "page": "/jackets/rain" }
+  ],
+  "series": {
+    "clicks": [3180, 3240, 3150, 3220, 3190, 3260, 3210, 3230, 3050, 2790, 2660, 2640],
+    "position": [3.8, 3.9, 3.7, 3.8, 3.9, 3.8, 3.7, 3.9, 4.0, 4.1, 4.0, 4.1],
+    "demand": [19000, 18200, 17500, 17800, 18000, 17600, 17900, 18400, 18900, 19600, 20300, 20800],
+    "rivalVisibility": [12.1, 12.4, 12.9, 12.3, 12.8, 13.1, 12.6, 12.8, 14.6, 17.2, 18.9, 19.4],
+    "aiCitations": [null, null, null, 6, 6, 5, 6, 6, 4, 3, 2, 2]
+  },
+  "aiPrompts": 10,
+  "events": [
+    { "x": 3.3, "label": "2 pages added" },
+    { "x": 8.37, "label": "Template changed", "major": true }
+  ]
+}

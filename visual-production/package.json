@@ -1,0 +1,29 @@
+{
+  "name": "searchscope-visual-production",
+  "private": true,
+  "type": "module",
+  "description": "Internal studio, components and renderer for Searchscope editorial visuals. Never deployed: only approved outputs are copied into holding/visuals/.",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "studio": "vite --config vite.config.ts",
+    "validate": "tsx scripts/validate.ts",
+    "render": "tsx render/cli.ts",
+    "board": "tsx render/board.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "references": "tsx scripts/references.ts",
+    "publish-visuals": "tsx render/publish.ts"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.9",
+    "playwright": "1.61.1",
+    "tsx": "4.23.0",
+    "typescript": "5.9.3",
+    "vite": "8.1.3",
+    "yaml": "2.9.0",
+    "zod": "3.25.76"
+  }
+}

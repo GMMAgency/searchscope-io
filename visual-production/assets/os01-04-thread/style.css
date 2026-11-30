@@ -1,0 +1,26 @@
+/* OS01-04: the about page's working-model rule, with one evidence reference at every stage */
+.th2 .th2__flow { position: relative; display: grid; grid-template-columns: 1fr 1fr 1.35fr 1fr; margin: 18px 8px 0; }
+.th2 .th2__flow li { position: relative; min-width: 0; padding: 18px 18px 0 0; border-top: 1px solid var(--ink); }
+.th2 .th2__flow li + li { padding-left: 18px; }
+.th2 .th2__flow li + li::before { content: '\2192'; position: absolute; top: 0; left: 0; transform: translate(-50%, -54%); background: var(--surface); padding: 0 0.3em; font: 400 15px/1 var(--mono); color: var(--ink); }
+.th2 .th2__h { margin: 8px 0 0; font: 600 16px/1.25 var(--display); letter-spacing: -0.015em; }
+.th2 .th2__p { margin-top: 6px; font: 400 13px/1.5 var(--body); color: var(--ink-dim); }
+.th2 .th2__ref { margin-top: 12px; }
+.th2 .th2__chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--ink); border-radius: 999px; background: var(--panel); font: 500 11.5px/1.2 var(--mono); letter-spacing: 0.02em; }
+.th2 .th2__chip::before { content: ''; width: 6px; height: 6px; background: var(--ink); }
+.th2 .th2__brief { position: relative; margin-top: 24px; }
+.th2 .th2__brief .bx-out { padding: 14px 16px; }
+.th2 .th2__brief .th2__h { margin-top: 6px; font-size: 16px; }
+/* the loop back, as on the about page */
+.th2 .th2__loop { position: relative; height: 34px; margin: 26px 12% 22px; border: 1px solid var(--ink-faint); border-top: 0; border-radius: 0 0 14px 14px; }
+.th2 .th2__loop::before { content: ''; position: absolute; left: -6px; top: -9px; border-left: 5.5px solid transparent; border-right: 5.5px solid transparent; border-bottom: 9px solid var(--ink-faint); }
+.th2 .th2__loop span { position: absolute; left: 50%; top: 100%; transform: translate(-50%, -50%); background: var(--surface); padding: 0 0.9em; font: 500 11px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); white-space: nowrap; }
+.th2 .bx-foot { padding-right: 8px; }
+
+@container (max-width: 600px) {
+  .th2 .th2__flow { grid-template-columns: minmax(0, 1fr); margin: 6px 16px 0; }
+  .th2 .th2__flow li, .th2 .th2__flow li + li { padding: 14px 0 18px 18px; border-top: 0; border-left: 1px solid var(--ink); }
+  .th2 .th2__flow li + li::before { content: '\2193'; top: 0; left: 0; transform: translate(-50%, -50%); }
+  .th2 .th2__loop { display: none; }
+  .th2 .bx-foot { padding-right: 16px; }
+}

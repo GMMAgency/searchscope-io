@@ -18,3 +18,8 @@ Searchscope runs the same prompt set across all six and reports share of voice, 
 That makes the combined score a starting point rather than the whole story.
 
 You'll find the breakdown in [AI and Brand Intelligence](/platform/ai-brand-intelligence/).
+
+::screenshot /brand/screens/ai-answers.webp 1244x900
+url: app.searchscope.io/intelligence/brand-ai?view=answers
+caption: AI Answers: one tracked question answered by six engines, with the sources each one drew on.
+label: Demo data

@@ -1,0 +1,7 @@
+node_modules/
+# Renders land here first. Only approved outputs are copied to holding/visuals/.
+out/
+# Internal planning stays local: the website repo is public.
+assets/*/brief.md
+assets/*/review.md
+internal/

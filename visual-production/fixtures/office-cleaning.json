@@ -1,0 +1,182 @@
+{
+  "_note": "Illustrative example for Article 01. Not Searchscope customer data. Every comparison shown in a graphic is calculated from these values in fixtures/office-cleaning.ts.",
+  "topic": "Commercial office cleaning",
+  "page": "/services/office-cleaning/",
+  "site": "example-cleaning.co.uk",
+  "months": [
+    "Dec",
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov"
+  ],
+  "baselineMonth": "Jul",
+  "search": {
+    "clicks": [
+      1420,
+      1510,
+      1480,
+      1530,
+      1560,
+      1540,
+      1580,
+      1600,
+      1470,
+      1330,
+      1270,
+      1250
+    ],
+    "position": [
+      3.1,
+      3.0,
+      3.2,
+      3.1,
+      3.0,
+      3.1,
+      3.0,
+      3.1,
+      3.3,
+      3.4,
+      3.3,
+      3.4
+    ]
+  },
+  "demand": [
+    8600,
+    9400,
+    9100,
+    9300,
+    9200,
+    9000,
+    8900,
+    9100,
+    9600,
+    10100,
+    10400,
+    10500
+  ],
+  "rankings": [
+    {
+      "query": "commercial office cleaning",
+      "position": 3,
+      "change": 0,
+      "selected": true
+    },
+    {
+      "query": "office cleaning services",
+      "position": 4,
+      "change": 1
+    },
+    {
+      "query": "office cleaning company",
+      "position": 6,
+      "change": 0
+    },
+    {
+      "query": "contract office cleaners",
+      "position": 9,
+      "change": -1
+    }
+  ],
+  "siteChange": {
+    "date": "14 Aug",
+    "monthIndex": 8.45,
+    "what": "Navigation change",
+    "linksBefore": 46,
+    "linksAfter": 19,
+    "lastContentUpdate": "March"
+  },
+  "competitor": {
+    "name": "Competitor A",
+    "yourPages": [
+      "Office cleaning FAQs",
+      "Our cleaning standards"
+    ],
+    "theirPages": [
+      "Medical practice cleaning",
+      "School and nursery cleaning",
+      "Retail store cleaning",
+      "Daily vs weekly office cleaning",
+      "Office deep clean checklist",
+      "Washroom hygiene services",
+      "After-hours cleaning",
+      "Eco-friendly cleaning products",
+      "Cleaning for shared workspaces"
+    ]
+  },
+  "aiAnswer": {
+    "engine": "Sampled AI answer",
+    "prompt": "best commercial cleaning service for a small office",
+    "run": "3 Nov",
+    "excerpt": "Look for a provider that offers flexible schedules, after-hours cleaning and sector experience. Specialists that publish clear checklists and hygiene standards are easier to compare.",
+    "cited": [
+      "competitor-a.example",
+      "facilities-directory.example",
+      "cleaning-association.example"
+    ],
+    "yourPageCited": false
+  },
+  "decision": {
+    "by": "Search strategist",
+    "lines": [
+      "Review the service page and its supporting content.",
+      "Check the site change before committing to a rewrite."
+    ],
+    "next": "Log in the change record. Review 4 weeks after the change."
+  },
+  "work": {
+    "ref": "EV-014",
+    "task": "CT-212",
+    "observed": "3 Nov",
+    "decided": "6 Nov",
+    "briefed": "20 Nov",
+    "linksRestored": "2 Dec",
+    "applied": "9 Dec",
+    "review": "13 Jan",
+    "owner": "Content lead",
+    "briefTitle": "Commercial office cleaning service page",
+    "checklist": [
+      "Restore navigation links to the page",
+      "Add sector sections: medical, education, retail",
+      "Answer the four most-asked questions",
+      "Publish and log the change"
+    ],
+    "weeklyClicks": [
+      312,
+      305,
+      298,
+      301,
+      296,
+      288,
+      290,
+      283,
+      294,
+      305,
+      296,
+      302
+    ],
+    "appliedWeekIndex": 8,
+    "reviewNote": "Includes the holiday period. Review again in February."
+  },
+  "internalLinks": [
+    45,
+    46,
+    46,
+    46,
+    47,
+    46,
+    46,
+    46,
+    19,
+    19,
+    20,
+    19
+  ]
+}

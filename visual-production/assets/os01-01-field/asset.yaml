@@ -1,0 +1,45 @@
+id: os01-01-field
+articleId: OS01
+title: The modern search landscape (A, wider field of view)
+placement: OS01 · Search work has outgrown the old operating model
+family: editorial-metaphor
+idea: The ranking view is the innermost frame, and each wider frame adds the evidence a modern investigation needs.
+purpose: >-
+  Show that rankings are still inside the picture but no longer the whole of
+  it, by nesting them inside wider frames of evidence about the same topic.
+assetType: editorial-graphic
+claimStatus: live
+sampleData: true
+sources:
+  - label: Commercial office cleaning, an illustrative example
+    kind: illustrative
+    period: 12 example months
+    note: Not customer data. Values in fixtures/office-cleaning.json.
+  - label: Clicks and positions
+    kind: measured
+    period: monthly
+  - label: Related search demand
+    kind: estimated
+    period: monthly
+  - label: Competitor pages on related services
+    kind: third-party
+    period: latest crawl
+  - label: Navigation and internal links
+    kind: crawl
+    period: dated change
+  - label: A sampled AI answer
+    kind: observed
+    period: one run
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: Rankings remain an important signal. The wider investigation also needs performance, competitors, demand, site evidence and AI visibility.
+accessibility:
+  alt: >-
+    Four nested frames around one topic, commercial office cleaning. The
+    innermost is a ranking view. Wider frames add the site's clicks and
+    internal links, competitor pages and estimated demand, and a sampled AI
+    answer that cites other sources.
+  reducedMotion: not-applicable
+review:
+  status: in-review

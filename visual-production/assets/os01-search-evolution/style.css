@@ -1,0 +1,75 @@
+/* OS01 layout. Values are film-scale positions inside the canvas body;
+   type and colour still come from tokens. */
+.os01 { position: absolute; inset: 0; }
+.os01-head { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 18px; }
+.vp-context {
+  font: 500 var(--t-note)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* 01 the old view */
+.os01-kw-wrap { position: absolute; left: 0; top: 218px; width: 1280px; }
+/* separate borders: collapsed borders belong to the table and ignore row opacity */
+.os01-kw { width: 100%; border-collapse: separate; border-spacing: 0; }
+.os01-kw th {
+  padding: 0 0 22px;
+  text-align: left;
+  font: 500 var(--t-label)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-bottom: 1px solid var(--border);
+}
+.os01-kw td { padding: 28px 0; border-bottom: 1px solid var(--border); font: 400 34px/1.2 var(--font-body); color: var(--ink); }
+.os01-kw .pos { width: 220px; text-align: right; padding-right: 96px; }
+.os01-kw td.pos { font: 600 42px/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.os01-kw td.page { font: 400 26px/1.2 var(--font-mono); color: var(--dim); }
+
+/* 02 to 06 lanes */
+.os01-lanes { position: absolute; left: 0; right: 0; top: 196px; }
+
+/* 07 read together */
+.os01-read-lanes { position: absolute; left: 0; top: 208px; }
+.os01-read-card { position: absolute; right: 0; top: 168px; width: 780px; display: flex; flex-direction: column; gap: 18px; }
+
+/* 08 cycle */
+.os01-cycle-wrap { position: absolute; left: 0; right: 0; top: 268px; }
+.os01-cycle { display: grid; grid-template-columns: repeat(5, 1fr); gap: 36px; }
+.os01-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 360px;
+  padding: 32px 30px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-m);
+}
+.os01-stage[data-claim='concept'] { background: transparent; border: 1.5px dashed color-mix(in srgb, var(--ink) 40%, transparent); }
+.os01-stage:not(:last-child)::after {
+  content: '\2192';
+  position: absolute;
+  right: -29px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 400 26px/1 var(--font-mono);
+  color: var(--faint);
+}
+.os01-stage__n { font: 500 var(--t-label)/1 var(--font-mono); letter-spacing: 0.08em; color: var(--faint); }
+.os01-stage__name { font: 600 46px/1.05 var(--font-display); letter-spacing: -0.02em; }
+.os01-stage__text { flex: 1; font: 400 29px/1.3 var(--font-body); color: var(--dim); text-wrap: pretty; }
+.os01-loop { position: relative; height: 110px; }
+.os01-loop svg { display: block; overflow: visible; }
+.os01-loop__path { fill: none; stroke: var(--ink); stroke-opacity: 0.45; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.os01-loop__label {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font: 500 var(--t-note)/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}

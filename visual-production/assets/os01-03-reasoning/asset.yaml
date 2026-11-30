@@ -1,0 +1,32 @@
+id: os01-03-reasoning
+articleId: OS01
+title: Where the reasoning gets lost
+placement: OS01 · The hidden cost of a fragmented workflow
+family: comparison
+idea: The same task twice; the difference is what travels with it.
+purpose: >-
+  Show that the cost of a fragmented workflow is losing the reasoning behind
+  the work, not the number of tools.
+assetType: editorial-graphic
+claimStatus: live
+sampleData: true
+sources:
+  - label: Commercial office cleaning, an illustrative example
+    kind: illustrative
+    period: example dates
+    note: Not customer data. The ticket is generic, not a specific tool.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: The real cost of fragmented workflows is having to reconstruct why a piece of work was recommended after it has changed hands.
+accessibility:
+  alt: >-
+    The same task, update the service page, shown twice. Without context its why,
+    evidence, owner and review are blank and the January report can't link to it.
+    With context they travel with the task and the report links back.
+  reducedMotion: not-applicable
+review:
+  status: approved
+  reviewedBy: Ray
+  date: "2026-11-28"
+  note: Approved for Article 01.

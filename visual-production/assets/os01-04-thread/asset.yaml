@@ -1,0 +1,33 @@
+id: os01-04-thread
+articleId: OS01
+title: The evidence stays with the work
+placement: OS01 · What a modern search operating layer needs to support
+family: system-illustration
+idea: One evidence reference rides a single thread through observation, decision, brief and review, and the review loops back to it.
+purpose: >-
+  Show continuity and a feedback loop: the same evidence stays available as
+  work moves from finding to delivery to review.
+assetType: living-graphic
+claimStatus: live
+sampleData: true
+sources:
+  - label: Commercial office cleaning, an illustrative example
+    kind: illustrative
+    period: example dates, Nov to Jan
+    note: Not customer data. The review compares before and after; it is not proof of cause.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: The evidence, rationale and delivery record should remain connected so teams can review what happened after the work.
+accessibility:
+  alt: >-
+    One evidence reference, EV-014, stays with the work across four dated stages:
+    an observation, a decision to fix internal links first, a brief, and a review
+    comparing the four weeks before and after the change, which loops back to the
+    original evidence.
+  reducedMotion: not-applicable
+review:
+  status: approved
+  reviewedBy: Ray
+  date: "2026-11-28"
+  note: Approved for Article 01.

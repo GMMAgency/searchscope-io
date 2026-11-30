@@ -1,0 +1,34 @@
+id: os01-02-workspace
+articleId: OS01
+title: Investigate the topic, not the dashboards (A, workspace)
+placement: OS01 · Investigate the topic, not the dashboards
+family: product-moment
+idea: One topic investigated from several angles, with a strategist's note in front that cites the evidence it rests on.
+purpose: >-
+  Make the reasoning tangible: each fragment answers one question about the
+  same topic, and a person decides what to do next.
+assetType: product-illustration
+claimStatus: live
+sampleData: true
+sources:
+  - label: Commercial office cleaning, an illustrative example
+    kind: illustrative
+    period: 12 example months
+    note: A reconstruction, not a Searchscope screen. Not customer data.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: Investigate the commercial topic rather than treating each data source as a separate reporting exercise. Evidence informs the recommendation; it doesn't replace judgment.
+accessibility:
+  alt: >-
+    An investigation of commercial office cleaning: clicks fall 22% after a 14 August
+    navigation change while positions hold and demand rises 15%, internal links drop
+    from 46 to 19 and a competitor has 9 related pages against 2. The strategist's
+    decision, based on the site and competitor evidence, is to check the site change
+    before a rewrite.
+  reducedMotion: not-applicable
+review:
+  status: approved
+  reviewedBy: Ray
+  date: "2026-11-28"
+  note: Approved for Article 01.

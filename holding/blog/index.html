@@ -439,7 +439,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         border: 0;
         border-radius: 0;
         box-shadow: none;
-      }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }</style><style>
+      }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }  /* post artwork: start (build_post.py) */
+  /* An essay's head: text, then its artwork across the full width. */
+  @media (min-width: 1001px) {
+    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+  }
+  /* The width of the article column below it, not the page: full width read
+     as oversized. */
+  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
+  .posthero img { display:block; width:100%; height:auto; }
+  /* post artwork: end */
+</style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
     transition:opacity var(--dur, .28s) var(--ease-out, ease),
                transform var(--dur, .28s) var(--ease-out, ease);
@@ -876,7 +886,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .us8 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: .5em; margin-top: .2em; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Searchscope","url":"https://searchscope.io/","description":"The SEO and AI search intelligence platform."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":"https://searchscope.io/blog/","name":"Searchscope Blog","description":"Writing on search systems, algorithm updates, AI search and search data, from the team that builds Searchscope.","url":"https://searchscope.io/blog/","publisher":{"@type":"Organization","name":"Searchscope","url":"https://searchscope.io/"},"blogPost":[{"@type":"BlogPosting","headline":"SEO is now an operating system","url":"https://searchscope.io/blog/seo-is-now-an-operating-system/","datePublished":"2026-06-20","author":{"@type":"Person","name":"Ray"}},{"@type":"BlogPosting","headline":"What AI Overviews change about visibility","url":"https://searchscope.io/blog/what-ai-overviews-change-about-visibility/","datePublished":"2026-06-12","author":{"@type":"Person","name":"Ray"}},{"@type":"BlogPosting","headline":"Cannibalization is a data problem","url":"https://searchscope.io/blog/cannibalization-is-a-data-problem/","datePublished":"2026-06-04","author":{"@type":"Person","name":"Ray"}},{"@type":"BlogPosting","headline":"Reading demand vs. your share","url":"https://searchscope.io/blog/reading-demand-vs-your-share/","datePublished":"2026-05-22","author":{"@type":"Person","name":"Ray"}},{"@type":"BlogPosting","headline":"The co-pilot model for search teams","url":"https://searchscope.io/blog/the-co-pilot-model-for-search-teams/","datePublished":"2026-05-10","author":{"@type":"Person","name":"Ray"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Blog","@id":"https://searchscope.io/blog/","name":"Searchscope Blog","description":"Writing on search systems, algorithm updates, AI search and search data, from the team that builds Searchscope.","url":"https://searchscope.io/blog/","publisher":{"@type":"Organization","name":"Searchscope","url":"https://searchscope.io/"},"blogPost":[{"@type":"BlogPosting","headline":"Structural clarity is the new ranking factor.","url":"https://searchscope.io/blog/three-waves-of-seo/","datePublished":"2026-11-27","author":{"@type":"Person","name":"Ray Olaibi"}},{"@type":"BlogPosting","headline":"Search has changed. Its operating model should too.","url":"https://searchscope.io/blog/search-operating-model/","datePublished":"2026-11-28","author":{"@type":"Person","name":"Ray Olaibi"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Searchscope","item":"https://searchscope.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://searchscope.io/blog/"}]}</script>
 <style>html{scroll-padding-top:6rem}</style>
 <style id="nav-sleek">
@@ -1063,61 +1073,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="strip__sub">Writing on search systems, algorithm updates, AI search and search data, from the team that builds Searchscope.</p>
       </div>
       <div class="catrail" data-filter="true"
-           role="group" aria-label="Filter posts by category"><button class="tagpill tagpill--on" data-cat="all" type="button">All</button><a class="tagpill" data-cat="search-systems" href="/blog/category/search-systems/">Search Systems</a><a class="tagpill" data-cat="ai-search" href="/blog/category/ai-search/">AI Search</a><a class="tagpill" data-cat="search-data" href="/blog/category/search-data/">Search Data</a><a class="tagpill" data-cat="agency" href="/blog/category/agency/">Agency</a><span class="catrail__s" aria-hidden="true"></span><a class="tagpill tagpill--out" href="/blog/category/product-updates/">Product Updates <span aria-hidden="true">&#8594;</span></a></div>
+           role="group" aria-label="Filter posts by category"><button class="tagpill tagpill--on" data-cat="all" type="button">All</button><a class="tagpill" data-cat="search-systems" href="/blog/category/search-systems/">Search Systems</a><span class="catrail__s" aria-hidden="true"></span><a class="tagpill tagpill--out" href="/blog/category/product-updates/">Product Updates <span aria-hidden="true">&#8594;</span></a></div>
       <ul class="postgrid" data-postgrid>
         <li class="mcard" data-cats="search-systems">
           <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
-          <h2 class="mcard__t"><a href="/blog/seo-is-now-an-operating-system/">SEO is now an operating system</a></h2>
-          <p class="mcard__d">SEO still gets managed like a sequence of projects, even though search changes every week. The better model is continuous: read what changed, decide what matters, then act while the signal is still useful.</p>
+          <h2 class="mcard__t"><a href="/blog/three-waves-of-seo/">Structural clarity is the new ranking factor.</a></h2>
+          <p class="mcard__d">First we optimized for the algorithm. Then we learned to write for users. The third wave is structural, because search engines and AI systems now read your whole site as a system.</p>
           <p class="mcard__m">
             <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>2 min read</span>
+            <span aria-hidden="true">&#183;</span><span>7 min read</span>
             <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-06-20">June 20, 2026</time>
+            <time datetime="2026-11-27">November 27, 2026</time>
           </p>
         </li>
-        <li class="mcard" data-cats="ai-search">
-          <a class="tagpill" href="/blog/category/ai-search/">AI Search</a>
-          <h2 class="mcard__t"><a href="/blog/what-ai-overviews-change-about-visibility/">What AI Overviews change about visibility</a></h2>
-          <p class="mcard__d">Rankings still matter, but they no longer tell you enough on their own. AI Overviews can take the click above you, or cite you when you don&#x27;t rank in the traditional results at all.</p>
+        <li class="mcard" data-cats="search-systems">
+          <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
+          <h2 class="mcard__t"><a href="/blog/search-operating-model/">Search has changed. Its operating model should too.</a></h2>
+          <p class="mcard__d">Search teams have more evidence than ever. The hard part is turning it into decisions that can be explained, delivered and measured.</p>
           <p class="mcard__m">
             <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>2 min read</span>
+            <span aria-hidden="true">&#183;</span><span>8 min read</span>
             <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-06-12">June 12, 2026</time>
-          </p>
-        </li>
-        <li class="mcard" data-cats="search-data">
-          <a class="tagpill" href="/blog/category/search-data/">Search Data</a>
-          <h2 class="mcard__t"><a href="/blog/cannibalization-is-a-data-problem/">Cannibalization is a data problem</a></h2>
-          <p class="mcard__d">Cannibalization isn&#x27;t something you should diagnose because two pages look similar. The useful signal is in query-by-page search data, where multiple URLs are competing for the same intent.</p>
-          <p class="mcard__m">
-            <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>2 min read</span>
-            <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-06-04">June 4, 2026</time>
-          </p>
-        </li>
-        <li class="mcard" data-cats="search-data">
-          <a class="tagpill" href="/blog/category/search-data/">Search Data</a>
-          <h2 class="mcard__t"><a href="/blog/reading-demand-vs-your-share/">Reading demand vs. your share</a></h2>
-          <p class="mcard__d">Rankings show where you sit. Demand against share shows where the commercial headroom is. High demand with low captured share is usually the part of the site worth looking at first.</p>
-          <p class="mcard__m">
-            <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>2 min read</span>
-            <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-05-22">May 22, 2026</time>
-          </p>
-        </li>
-        <li class="mcard" data-cats="agency">
-          <a class="tagpill" href="/blog/category/agency/">Agency</a>
-          <h2 class="mcard__t"><a href="/blog/the-co-pilot-model-for-search-teams/">The co-pilot model for search teams</a></h2>
-          <p class="mcard__d">AI is useful for the parts of search work that involve reading, checking and sorting at scale. The strategist should still own the judgment, priorities and decisions that follow.</p>
-          <p class="mcard__m">
-            <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>2 min read</span>
-            <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-05-10">May 10, 2026</time>
+            <time datetime="2026-11-28">November 28, 2026</time>
           </p>
         </li>
       </ul>

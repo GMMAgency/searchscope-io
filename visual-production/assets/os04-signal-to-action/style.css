@@ -1,0 +1,12 @@
+.os04-slide { position: absolute; inset: 0; display: flex; flex-direction: column; padding-top: 40px; gap: 30px; }
+.os04-chart { margin: 0; }
+.os04-rule {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 24px;
+  padding: 26px 0 0;
+  border-top: 1px solid var(--border);
+}
+.os04-rule .vp-label { padding-top: 8px; }
+.os04-rule p { margin: 0; font: 400 var(--t-body)/1.38 var(--font-body); color: var(--ink); text-wrap: pretty; }
+.os04-slide .vp-source { margin-top: auto; padding-bottom: 6px; }

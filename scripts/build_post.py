@@ -39,7 +39,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIBLING = os.path.join(ROOT, "holding", "blog", "worksheets", "index.html")
+SIBLING = os.path.join(ROOT, "holding", "blog", "search-operating-model", "index.html")
 SITE = "https://searchscope.io"
 WORDS_PER_MINUTE = 200
 
@@ -141,6 +141,7 @@ def render(body):
 
     out, headings, bullets = [], [], []
     ordered = [False]
+    figs = [0]
 
     def flush():
         if bullets:
@@ -159,6 +160,16 @@ def render(body):
             flush()
             out.append("<pre><code>%s</code></pre>"
                        % html.escape(fences[int(fenced.group(1))], quote=True))
+        elif block.startswith("::figure "):
+            flush()
+            out.append(figure(block[len("::figure "):].strip(), figs))
+        elif block.startswith("::screenshot "):
+            flush()
+            out.append(screenshot(block, figs))
+        elif block.startswith("### "):
+            flush()
+            sub = block[4:].strip()
+            out.append('<h3 id="%s">%s</h3>' % (slugify(sub), inline(sub)))
         elif block.startswith("## "):
             flush()
             heading = block[3:].strip()
@@ -181,14 +192,146 @@ def render(body):
     return "\n".join(out), headings
 
 
+def figure(visual_id, counter):
+    """A graphic published from visual-production into holding/visuals/<id>/.
+    Its manifest supplies the alt text, caption, label and both sizes, so the
+    figure in the post always matches what was reviewed. The phone version is
+    a separate layout, not a shrunk copy, so it is swapped in below 640px."""
+    path = os.path.join(ROOT, "holding", "visuals", visual_id, "visual.json")
+    if not os.path.exists(path):
+        raise SystemExit("figure %s: no %s (run npm run publish-visuals in visual-production)"
+                         % (visual_id, os.path.relpath(path, ROOT)))
+    with open(path, encoding="utf-8") as fh:
+        v = json.load(fh)
+    counter[0] += 1
+    n = counter[0]
+    label = ('<span class="pshot__demo">%s</span>' % html.escape(v["label"])) if v.get("label") else ""
+    return (
+        '<figure class="pshot pshot--visual" id="fig-%d">'
+        '<picture><source media="(max-width: 640px)" srcset="%s" width="%d" height="%d">'
+        '<img src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async"></picture>'
+        '<figcaption class="pshot__cap"><span class="pshot__fig">Fig %d</span><p>%s</p>%s</figcaption>'
+        '</figure>'
+    ) % (n, v["srcMobile"], v["widthMobile"], v["heightMobile"], v["src"], v["width"], v["height"],
+         html.escape(v["alt"], quote=True), n, inline(v["caption"]), label)
+
+
+SCREENSHOT_FIELDS = {"url", "caption", "label", "max-width", "alt"}
+
+
+def screenshot(block, counter):
+    """An app screenshot in the browser frame the product updates use (.pshot):
+
+        ::screenshot /brand/screens/adv-brief.webp 846x704
+        url: app.searchscope.io/intelligence/strategic-advisor
+        caption: The same conversation turned into a Content Studio brief.
+        label: Demo data
+        max-width: 948px     (optional)
+        alt: ...             (optional: the caption by default)
+
+    These were pasted into the pages by hand, so rebuilding a product update
+    from posts/<slug>.md dropped them (found 29 Nov 2026). The markup matches
+    the hand-written figures attribute for attribute."""
+    lines = block.split("\n")
+    head = lines[0][len("::screenshot "):].split()
+    if len(head) != 2 or not re.fullmatch(r"\d+x\d+", head[1]):
+        raise SystemExit("::screenshot needs an image path and WIDTHxHEIGHT: %s" % lines[0])
+    src, (width, height) = head[0], head[1].split("x")
+    if not os.path.exists(os.path.join(ROOT, "holding", src.lstrip("/"))):
+        raise SystemExit("::screenshot: no image at holding%s" % src)
+    fields = {}
+    for line in lines[1:]:
+        key, sep, value = line.partition(":")
+        key = key.strip()
+        if not sep or key not in SCREENSHOT_FIELDS:
+            raise SystemExit("::screenshot %s: can't read %r (fields: %s)"
+                             % (src, line, ", ".join(sorted(SCREENSHOT_FIELDS))))
+        fields[key] = value.strip()
+    missing = {"url", "caption", "label"} - set(fields)
+    if missing:
+        raise SystemExit("::screenshot %s is missing %s" % (src, ", ".join(sorted(missing))))
+    counter[0] += 1
+    text = lambda t: html.escape(t, quote=False)
+    attr = lambda t: text(t).replace('"', "&quot;")
+    style = ' style="max-width:%s"' % attr(fields["max-width"]) if "max-width" in fields else ""
+    return (
+        '<figure class="pshot"%s><div class="pshot__frame"><span aria-hidden="true" class="pshot__ticks">'
+        '<i class="tl"></i><i class="tr"></i><i class="br"></i><i class="bl"></i></span>'
+        '<div class="pshot__win"><div class="pshot__bar"><span aria-hidden="true" class="pshot__dots">'
+        '<i></i><i></i><i></i></span><span class="pshot__url">%s</span></div>'
+        '<img alt="%s" decoding="async" height="%s" loading="lazy" src="%s" width="%s"/></div></div>'
+        '<figcaption class="pshot__cap"><span class="pshot__fig">Fig %d</span><p>%s</p>'
+        '<span class="pshot__demo">%s</span></figcaption></figure>'
+    ) % (style, text(fields["url"]), attr(fields.get("alt", fields["caption"])), height, attr(src), width,
+         counter[0], text(fields["caption"]), text(fields["label"]))
+
+
 def word_count(body):
     """Whitespace-split the markdown body, which is what the original
     generator did. Verified against the wordCount in all eight existing
-    product-update pages, so a rebuild never silently reprices a read time."""
-    return len(body.split())
+    product-update pages, so a rebuild never silently reprices a read time.
+    A ::screenshot block isn't counted: it was never in the body the pages
+    were counted from."""
+    blocks = [b for b in re.split(r"\n\s*\n", body) if not b.strip().startswith("::screenshot ")]
+    return len("\n\n".join(blocks).split())
 
 
 # ----------------------------------------------------------------- the slots
+
+def scene_figure(scene):
+    """A product update's header picture: the scene, framed by the ticks."""
+    return (
+        '      <figure class="uhero reveal">\n'
+        '        <div class="ticked">\n'
+        '          <span class="ticks" aria-hidden="true">\n'
+        '            <span class="ticks__c ticks__tl"></span><span class="ticks__c ticks__tr"></span>\n'
+        '            <span class="ticks__c ticks__br"></span><span class="ticks__c ticks__bl"></span>\n'
+        '          </span>\n'
+        '          %s\n'
+        '        </div>\n'
+        '      </figure>' % scene)
+
+
+# The picture in a page's head, whichever kind it is. An essay's is removed;
+# a product update's is its scene.
+HEAD_FIGURE = r'      <figure class="(?:uhero|posthero)[^"]*"[^>]*>.*?</figure>'
+
+
+# Kept between markers and replaced whole on every build, so a change here
+# reaches every page the next time the scripts run. (The marker still says
+# "artwork": it is how existing pages find the block, so it stays.)
+ART_CSS_START = "/* post artwork: start (build_post.py) */"
+ART_CSS_END = "/* post artwork: end */"
+ART_CSS = ART_CSS_START + """
+  /* An essay's head: one column, the site's near-black with white type (Ray,
+     29 Nov 2026). It used to carry the post's artwork under the title, a card
+     that repeated the title right above it. The artwork is still the OG card
+     and the LinkedIn image (build_og.py). The tokens flip inside the band, so
+     the breadcrumb, byline, gridlines and hairlines follow without rules of
+     their own; --accent flips only inside the container, so the band keeps
+     its colour and the focus ring shows on it. */
+  @media (min-width: 1001px) {
+    .posthead__grid.posthead__grid--essay { grid-template-columns:minmax(0,1fr); }
+  }
+  .posthead--dark { background:var(--accent); isolation:isolate; border-bottom-color:transparent;
+    --ink:var(--accent-ink);
+    --ink-dim:color-mix(in oklab, var(--accent-ink) 72%, transparent);
+    --ink-faint:color-mix(in oklab, var(--accent-ink) 45%, transparent);
+    --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
+    color:var(--ink); }
+  .posthead--dark .container { --accent:var(--accent-ink); }
+  """ + ART_CSS_END
+
+
+def ensure_art_css(page):
+    pattern = re.escape(ART_CSS_START) + r".*?" + re.escape(ART_CSS_END)
+    if re.search(pattern, page, re.S):
+        return re.sub(pattern, lambda m: ART_CSS, page, count=1, flags=re.S)
+    i = page.find("</style>")
+    if i < 0:
+        raise SystemExit("no <style> block to add the artwork CSS to")
+    return page[:i] + "  " + ART_CSS + "\n" + page[i:]
+
 
 def build(slug):
     meta, body = read_post(slug)
@@ -207,9 +350,16 @@ def build(slug):
             raise SystemExit("%s must start with the .uscene div" % scene_path)
         if 'aria-label="' not in scene.split(">", 1)[0] + ">":
             raise SystemExit("%s needs an aria-label: it is the picture's alt text" % scene_path)
-    elif template is SIBLING:
-        raise SystemExit("%s is a new post and needs a hero picture at %s"
+    # Essays have a dark head and no picture. Product updates keep a product
+    # sketch: from scripts/scenes/<slug>.html when there is one, otherwise the
+    # one already in the page.
+    essay = meta["category"] != "Product Updates"
+    if not essay and scene is None and template is SIBLING:
+        raise SystemExit("%s is a new product update and needs a hero picture at %s"
                          % (slug, os.path.relpath(scene_path, ROOT)))
+    art = os.path.join(ROOT, "holding", "brand", "og", "og-blog-%s-2400x1254.webp" % slug)
+    if essay and not os.path.exists(art):
+        print("note: no OG card yet; run  python3 scripts/build_og.py %s" % slug)
 
     minutes = max(1, round(words / WORDS_PER_MINUTE))
     url = "%s/blog/%s/" % (SITE, slug)
@@ -219,6 +369,7 @@ def build(slug):
     esc_desc = html.escape(desc, quote=True)
     date = meta["pubDate"]
 
+    cat_slug = re.sub(r"[^a-z0-9]+", "-", meta["category"].lower()).strip("-")
     a_slug = author_slug(meta["author"])
     a_link = author_linkedin(meta["author"])
     esc_author = html.escape(meta["author"], quote=True)
@@ -295,9 +446,18 @@ def build(slug):
         (r'<div class="rail__b" data-tocblock[^>]*>',
          '<div class="rail__b" data-tocblock%s>' % hide),
         (r'<ul class="toc" data-toc data-count="\d+">.*?</ul>', toc_ul_r),
-        (r'(<div class="prose">).*?(\n\s*</div>)',
-         "\n" + prose),
+        # The body ends at the </div> that closes the prose right before
+        # </article>. Stopping at the first line-start </div> instead ate the
+        # rail's contents block whenever the template's prose closed inline.
+        (r'(<div class="prose">).*?(</div>\s*</article>)',
+         "\n" + prose + "\n"),
         (r'<div class="share">.*?</div>', share),
+        # The breadcrumb's category, shown and in the BreadcrumbList. It was
+        # template furniture, so a new post inherited the sibling's category.
+        (r'(<nav class="crumbs[^"]*" aria-label="Breadcrumb">.*?<a href="/blog/category/)[a-z0-9-]+(/">)[^<]*(</a>)',
+         lambda m: "%s%s%s%s%s" % (m.group(1), cat_slug, m.group(2), html.escape(meta["category"]), m.group(3))),
+        (r'("position":3,"name":")[^"]*(","item":"https://searchscope\.io/blog/category/)[a-z0-9-]+(/")',
+         lambda m: "%s%s%s%s%s" % (m.group(1), j(meta["category"]), m.group(2), cat_slug, m.group(3))),
         # The byline, the rail's "Written by" name, and the LinkedIn icon
         # beside it. All three were template furniture until now, which is why
         # every page carried one author's name and the company's LinkedIn.
@@ -319,8 +479,11 @@ def build(slug):
             return groups[0] + body
         return groups[0] + body + "".join(groups[1:])
 
-    if scene is not None:
-        slots.append((r'<div class="uscene" role="img".*?\n          </div>', scene))
+    slots.append((r'<section class="posthead bg-grid(?: posthead--dark)?">',
+                  '<section class="posthead bg-grid%s">' % (" posthead--dark" if essay else "")))
+    if essay or scene is not None:
+        slots.append((r'<div class="posthead__grid(?: posthead__grid--(?:art|essay))?">',
+                      '<div class="posthead__grid%s">' % (" posthead__grid--essay" if essay else "")))
 
     for pattern, body in slots:
         if body is None:  # the date is built from two parts
@@ -335,6 +498,21 @@ def build(slug):
                               page, count=1, flags=re.S)
         if n != 1:
             raise SystemExit("slot matched %d times, wanted 1: %s" % (n, pattern[:70]))
+
+    # The head's picture. Not a slot, because it may or may not be there: an
+    # essay's is removed (it's already gone on a rebuild), and a new product
+    # update built from an essay sibling has none to replace.
+    if essay:
+        page = re.sub(r"\n" + HEAD_FIGURE, "", page, count=1, flags=re.S)
+    elif scene is not None:
+        page, n = re.subn(HEAD_FIGURE, lambda m: scene_figure(scene), page, count=1, flags=re.S)
+        if n == 0:
+            page, n = re.subn(r'(<div class="posthead__text">.*?</p>\n      </div>)',
+                              lambda m: m.group(1) + "\n" + scene_figure(scene), page, count=1, flags=re.S)
+        if n != 1:
+            raise SystemExit("no place for the hero picture in the head of %s" % slug)
+
+    page = ensure_art_css(page)
 
     out_dir = os.path.join(ROOT, "holding", "blog", slug)
     os.makedirs(out_dir, exist_ok=True)

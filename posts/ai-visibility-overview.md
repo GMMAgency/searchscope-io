@@ -18,3 +18,8 @@ Every metric also shows its denominator. If you're named in 14 of 60 answers and
 No black box, and no need to take the headline number on trust.
 
 It's the front page of [AI and Brand Intelligence](/platform/ai-brand-intelligence/).
+
+::screenshot /brand/screens/garment-ai-overview.webp 1225x744
+url: app.searchscope.io/intelligence/brand-ai?view=overview
+caption: AI visibility on a live account: how often six AI engines name the brand, run by run, against four rivals.
+label: Live account

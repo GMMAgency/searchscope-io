@@ -16,3 +16,8 @@ It also checks index coverage. We first look for the page in Google Search. If i
 Core Web Vitals and Lighthouse data use the same page set, so you can see technical health, indexation and performance together. That's useful because these problems rarely live in isolation.
 
 Page Experience is live under Instruments. There's more on the [platform](/platform/) page.
+
+::screenshot /brand/screens/pe-main.webp 1244x900
+url: app.searchscope.io/tools/page-experience
+caption: Page Experience, Technical Health: open issues by check, with the pages behind each one.
+label: Demo data
