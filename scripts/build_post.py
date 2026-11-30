@@ -305,8 +305,8 @@ ART_CSS_END = "/* post artwork: end */"
 ART_CSS = ART_CSS_START + """
   /* An essay's head: one column, the site's near-black with white type (Ray,
      29 Nov 2026). It used to carry the post's artwork under the title, a card
-     that repeated the title right above it. The artwork is still the OG card
-     and the LinkedIn image (build_og.py). The tokens flip inside the band, so
+     that repeated the title right above it. The share image is made
+     separately (build_og.py). The tokens flip inside the band, so
      the breadcrumb, byline, gridlines and hairlines follow without rules of
      their own; --accent flips only inside the container, so the band keeps
      its colour and the focus ring shows on it. */
@@ -357,9 +357,9 @@ def build(slug):
     if not essay and scene is None and template is SIBLING:
         raise SystemExit("%s is a new product update and needs a hero picture at %s"
                          % (slug, os.path.relpath(scene_path, ROOT)))
-    art = os.path.join(ROOT, "holding", "brand", "og", "og-blog-%s-2400x1254.webp" % slug)
-    if essay and not os.path.exists(art):
-        print("note: no OG card yet; run  python3 scripts/build_og.py %s" % slug)
+    share = os.path.join(ROOT, "holding", "brand", "og", "og-blog-%s-1200x627.png" % slug)
+    if not os.path.exists(share):
+        print("note: no share image yet; run  python3 scripts/build_og.py %s" % slug)
 
     minutes = max(1, round(words / WORDS_PER_MINUTE))
     url = "%s/blog/%s/" % (SITE, slug)
