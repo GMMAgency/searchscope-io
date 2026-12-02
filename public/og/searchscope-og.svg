@@ -33,16 +33,15 @@
     <circle cx="880" cy="230" r="5" opacity="0.7"/>
   </g>
 
-  <!-- logomark (geometric viewfinder scope + signal node) -->
+  <!-- logomark (geometric viewfinder scope + signal node; one node since 2 Dec 2026) -->
   <g transform="translate(90, 96)">
-    <g stroke="#F4F1EC" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9">
+    <g stroke="#F4F1EC" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.9">
       <path d="M4 15 V4 H15"/>
       <path d="M29 4 H40 V15"/>
       <path d="M40 29 V40 H29"/>
       <path d="M15 40 H4 V29"/>
     </g>
     <rect x="26" y="12" width="9" height="9" fill="#F4F1EC"/>
-    <rect x="12" y="25" width="6" height="6" fill="#F4F1EC" opacity="0.45"/>
     <text x="58" y="34" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="30" font-weight="500" fill="#F4F1EC" letter-spacing="-1">searchscope</text>
   </g>
 

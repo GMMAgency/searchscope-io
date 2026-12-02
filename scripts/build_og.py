@@ -61,14 +61,14 @@ TICK = "rgba(244, 241, 236, .34)"   # corner ticks: ink at ~34%
 GRID = "rgba(244, 241, 236, .05)"   # coordinate grid: ink at ~5%
 
 # The mark, exactly as favicon.svg and the site header draw it: a 28-unit
-# grid, one 1.7 stroke, one bright node and one secondary point at 45%.
+# grid, one 2.2 stroke and one bright node (since 2 Dec 2026; it had a 1.7
+# stroke and a grey second point before).
 MARK = (
     '<svg viewBox="0 0 28 28" aria-hidden="true">'
-    '<g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" fill="none">'
+    '<g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none">'
     '<path d="M5 10 V5 H10"/><path d="M18 5 H23 V10"/>'
     '<path d="M23 18 V23 H18"/><path d="M10 23 H5 V18"/></g>'
     '<rect x="15" y="8" width="4.6" height="4.6" fill="currentColor"/>'
-    '<rect x="8.6" y="15" width="2.6" height="2.6" fill="currentColor" opacity="0.45"/>'
     '</svg>'
 )
 
