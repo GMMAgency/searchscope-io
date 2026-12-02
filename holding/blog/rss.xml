@@ -6,7 +6,7 @@
     <atom:link href="https://searchscope.io/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Writing on search systems, algorithm updates, AI search and search data.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 28 Nov 2026 21:23:04 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 09:49:08 +0000</lastBuildDate>
     <item>
       <title>Structural clarity is the new ranking factor.</title>
       <link>https://searchscope.io/blog/three-waves-of-seo/</link>
@@ -20,7 +20,7 @@
       <title>Search has changed. Its operating model should too.</title>
       <link>https://searchscope.io/blog/search-operating-model/</link>
       <guid isPermaLink="true">https://searchscope.io/blog/search-operating-model/</guid>
-      <description>Search teams have more evidence than ever. The hard part is turning it into decisions that can be explained, delivered and measured.</description>
+      <description>Search teams have more evidence than ever. The challenge is turning it into decisions that can be explained and delivered, then understanding what happened afterward.</description>
       <pubDate>Sat, 28 Nov 2026 09:00:00 +0000</pubDate>
       <author>noreply@searchscope.io (Ray Olaibi)</author>
       <category>Search Systems</category>

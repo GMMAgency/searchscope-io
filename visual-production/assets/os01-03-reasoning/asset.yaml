@@ -18,7 +18,7 @@ sources:
 variants:
   - preset: article
   - preset: article-mobile
-caption: The real cost of fragmented workflows is having to reconstruct why a piece of work was recommended after it has changed hands.
+caption: The real cost of a fragmented workflow is having to reconstruct the reasoning behind a recommendation after the work has changed hands.
 accessibility:
   alt: >-
     The same task, update the service page, shown twice. Without context its why,
