@@ -18,7 +18,7 @@ sources:
 variants:
   - preset: article
   - preset: article-mobile
-caption: The evidence, rationale and delivery record should remain connected so teams can review what happened after the work.
+caption: The evidence, rationale and delivery record should remain connected so teams can review what happened after the work was completed.
 accessibility:
   alt: >-
     One evidence reference, EV-014, stays with the work across four dated stages:

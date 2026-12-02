@@ -19,7 +19,7 @@ sources:
 variants:
   - preset: article
   - preset: article-mobile
-caption: Searchscope connects analysis, interpretation, delivery and measurement around shared account context. Extending that intelligence into external systems is part of its longer-term direction.
+caption: Searchscope connects analysis, interpretation, delivery and measurement around a shared account context. Extending that intelligence into external systems is part of its longer-term direction.
 accessibility:
   alt: >-
     Search Console and a site crawl, plus Command Center, Competitive Landscape,
