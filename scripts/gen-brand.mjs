@@ -45,11 +45,11 @@ const ty = markCenterY - (wb.y1 + wb.y2) / 2;
 const W = Math.ceil(tx + wb.x2 + PAD);
 const H = Math.ceil(Math.max(PAD + markH, ty + wb.y2) + PAD);
 
-const markBody = (c) => `<g stroke="${c}" stroke-width="1.7" stroke-linecap="round" fill="none">
+// the mark since 2 Dec 2026 (Ray: "make it match sidebar mark"): a 2.2 line and one bright node, no grey second point
+const markBody = (c) => `<g stroke="${c}" stroke-width="2.2" stroke-linecap="round" fill="none">
       <path d="M5 10 V5 H10"/><path d="M18 5 H23 V10"/><path d="M23 18 V23 H18"/><path d="M10 23 H5 V18"/>
     </g>
-    <rect x="15" y="8" width="4.6" height="4.6" fill="${c}"/>
-    <rect x="8.6" y="15" width="2.6" height="2.6" fill="${c}" opacity="0.45"/>`;
+    <rect x="15" y="8" width="4.6" height="4.6" fill="${c}"/>`;
 
 const lockup = (fill, rootColor) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none"${
