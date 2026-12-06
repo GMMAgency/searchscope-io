@@ -27,4 +27,7 @@ accessibility:
     site cited in 24. Competitor B goes 88, 80, 57, 31, with its site cited in 18.
   reducedMotion: not-applicable
 review:
-  status: in-review
+  status: approved
+  reviewedBy: Ray
+  date: "2026-12-06"
+  note: Approved for the entity coverage article (static).

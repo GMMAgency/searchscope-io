@@ -6,7 +6,6 @@
  * because a three-column flow can't keep its labels at 358px.
  */
 import { defineComposition, type BuildContext } from '../../engine/types';
-import { Timeline } from '../../engine/timeline';
 import { html, frag, raw, esc } from '../../engine/html';
 import { EC, citationTotals, entityName, brandName } from '../../fixtures/entity-coverage';
 
@@ -128,35 +127,6 @@ function desk(_ctx: BuildContext<unknown>) {
   return { root: frag(markup) };
 }
 
-/**
- * Looping video: the frame stays, then the picture builds in the order a
- * citation travels. Sources, their ribbons to the entities, the entities,
- * their ribbons to the brands, the brands, then the three readings. Each
- * move is an entrance of 600ms or less (Instrument v1.4 section 13); the
- * built frame holds before the loop restarts, and that frame is the poster.
- */
-export const MOTION = { length: 10.5 };
-
-function deskMotion(ctx: BuildContext<unknown>) {
-  const { root } = desk(ctx);
-  const tl = new Timeline();
-  tl.scene('build', 0, MOTION.length);
-  const q = (sel: string) => [...root.querySelectorAll(sel)];
-  tl.enter(root.querySelector('.sk__meta'), 0.15, { rise: 6 });
-  const heads = q('.sk__cols > .bx-k');
-  tl.enter(heads[0], 0.35, { rise: 0 });
-  q('.sk__ng[data-col="src"]').forEach((g, i) => tl.enter(g, 0.6 + i * 0.13, { rise: 6 }));
-  tl.enter(heads[1], 2.6, { rise: 0 });
-  tl.enter(heads[2], 4.25, { rise: 0 });
-  q('.sk__lg').forEach((g, i) => tl.reveal(g, 1.45 + i * 0.22));
-  q('.sk__ng[data-col="ent"]').forEach((g, i) => tl.enter(g, 2.75 + i * 0.13, { rise: 6 }));
-  q('.sk__rg').forEach((g, i) => tl.reveal(g, 3.35 + i * 0.22));
-  q('.sk__ng[data-col="brd"]').forEach((g, i) => tl.enter(g, 4.4 + i * 0.13, { rise: 6 }));
-  tl.enter(root.querySelector('.sk__key'), 5.0, { rise: 0 });
-  q('.sk__read > li').forEach((li, i) => tl.enter(li, 5.4 + i * 0.4, { rise: 8 }));
-  return { root, timeline: tl };
-}
-
 function phone(_ctx: BuildContext<unknown>) {
   const d = EC;
   const t = citationTotals(d);
@@ -181,5 +151,5 @@ function phone(_ctx: BuildContext<unknown>) {
 
 export default defineComposition({
   uses: ['citation-flow'],
-  variants: { article: desk, 'article-mobile': phone, 'article-motion': deskMotion },
+  variants: { article: desk, 'article-mobile': phone },
 });

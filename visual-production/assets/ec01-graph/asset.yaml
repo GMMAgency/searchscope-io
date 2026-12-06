@@ -28,4 +28,7 @@ accessibility:
     basic option for competitor monitoring in 22. No brand owns answer volatility.
   reducedMotion: not-applicable
 review:
-  status: in-review
+  status: approved
+  reviewedBy: Ray
+  date: "2026-12-06"
+  note: Approved for the entity coverage article (static).

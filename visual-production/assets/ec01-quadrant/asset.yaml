@@ -28,4 +28,7 @@ accessibility:
     presence. Reporting integrations is weak on both.
   reducedMotion: not-applicable
 review:
-  status: in-review
+  status: approved
+  reviewedBy: Ray
+  date: "2026-12-06"
+  note: Approved for the entity coverage article (static).
