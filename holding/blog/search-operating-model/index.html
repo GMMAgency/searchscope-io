@@ -467,6 +467,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .prose .ptable thead th { border-top:0; background:var(--surface-panel-2); font:500 .68rem/1.35 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
   .prose .ptable tbody th { color:var(--ink); font-weight:600; min-width:9.5rem; }
   .prose .ptable td { color:var(--ink-dim); }
+  /* A graphic with a looping video (visual.json "video"). The desktop column
+     shows the video with the still as its poster; a phone shows its own still
+     layout. The toggle sits in the corner and is hidden until the script runs. */
+  .pshot--motion .pshot__play { position:relative; }
+  .pshot--motion video { display:block; width:100%; height:auto; background:var(--surface); }
+  .pshot--motion .pshot__still { display:none; }
+  .pshot__toggle { position:absolute; top:.75rem; right:.75rem; padding:.35rem .7rem; border:1px solid var(--hairline); border-radius:var(--radius-pill); background:var(--surface-panel); color:var(--ink-dim); font:500 .68rem/1.2 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+  .pshot__toggle:hover { color:var(--ink); border-color:var(--ink-faint); }
+  .pshot__toggle:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  @media (max-width:640px) {
+    .pshot--motion .pshot__play { display:none; }
+    .pshot--motion .pshot__still { display:block; }
+  }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1300,7 +1313,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="mcard__d">Track which brands, entities and sources appear across important buyer questions, then identify the website, content and authority gaps behind the result.</p>
           <p class="mcard__m">
             <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>20 min read</span>
+            <span aria-hidden="true">&#183;</span><span>21 min read</span>
             <span aria-hidden="true">&#183;</span>
             <time datetime="2026-12-06">December 6, 2026</time>
           </p>

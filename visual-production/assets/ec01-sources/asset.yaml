@@ -18,6 +18,7 @@ sources:
 variants:
   - preset: article
   - preset: article-mobile
+  - preset: article-motion
 caption: Third-party pages supply most of the citations, and most of the associations go to Competitor A. The client's own site is cited 34 times, but only 17 citations tie an entity to the client.
 accessibility:
   alt: >-
@@ -27,6 +28,6 @@ accessibility:
     competitor monitoring (64), recommended vs mentioned (45) and answer volatility (38).
     The associations go to Competitor A (94), Competitor B (50), the client (17) and no
     brand (51).
-  reducedMotion: not-applicable
+  reducedMotion: poster
 review:
   status: in-review

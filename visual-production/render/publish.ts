@@ -8,6 +8,11 @@
  * Writes holding/visuals/<id>/<id>.png (864px column, 2x), <id>-m.png (phone,
  * 2x) and visual.json. Render first with `npm run render -- <id> --variant article`
  * and `--variant article-mobile`.
+ *
+ * An asset that also lists `article-motion` gets <id>.mp4 and <id>.webm (the
+ * looping video for the desktop column) and a `video` block in visual.json.
+ * The still PNG stays: it is the video's poster, the phone image's partner,
+ * and what a reader who has turned motion off sees.
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -49,6 +54,22 @@ for (const id of ids) {
   copyFileSync(phone, join(dir, `${id}-m.png`));
   const d = pngSize(desk);
   const m = pngSize(phone);
+  let video: { mp4: string; webm: string; width: number; height: number } | undefined;
+  if (cfg.variants.some((v) => v.preset === 'article-motion')) {
+    const vdir = join(ROOT, 'out', id, 'article-motion');
+    if (!existsSync(join(vdir, 'web.mp4')) || !existsSync(join(vdir, 'web.webm')) || !existsSync(join(vdir, 'poster.png'))) {
+      console.error(`${id}: render the motion variant first (npm run render -- ${id} --variant article-motion).`);
+      process.exit(3);
+    }
+    const p = pngSize(join(vdir, 'poster.png'));
+    if (p.width !== d.width || p.height !== d.height) {
+      console.error(`${id}: the video is ${p.width}x${p.height} but the still is ${d.width}x${d.height}; they must match so the still can be its poster.`);
+      process.exit(3);
+    }
+    copyFileSync(join(vdir, 'web.mp4'), join(dir, `${id}.mp4`));
+    copyFileSync(join(vdir, 'web.webm'), join(dir, `${id}.webm`));
+    video = { mp4: `/visuals/${id}/${id}.mp4`, webm: `/visuals/${id}/${id}.webm`, width: p.width, height: p.height };
+  }
   const manifest = {
     id,
     status: ok ? cfg.review.status : 'draft',
@@ -61,7 +82,8 @@ for (const id of ids) {
     srcMobile: `/visuals/${id}/${id}-m.png`,
     widthMobile: m.width,
     heightMobile: m.height,
+    ...(video ? { video } : {}),
   };
   writeFileSync(join(dir, 'visual.json'), JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`${id} -> holding/visuals/${id}/ (${manifest.status})`);
+  console.log(`${id} -> holding/visuals/${id}/ (${manifest.status}${video ? ', with video' : ''})`);
 }

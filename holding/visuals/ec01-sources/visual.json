@@ -9,5 +9,11 @@
   "height": 1366,
   "srcMobile": "/visuals/ec01-sources/ec01-sources-m.png",
   "widthMobile": 716,
-  "heightMobile": 1144
+  "heightMobile": 1144,
+  "video": {
+    "mp4": "/visuals/ec01-sources/ec01-sources.mp4",
+    "webm": "/visuals/ec01-sources/ec01-sources.webm",
+    "width": 1728,
+    "height": 1366
+  }
 }

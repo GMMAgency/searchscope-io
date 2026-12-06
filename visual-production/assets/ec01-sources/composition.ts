@@ -6,6 +6,7 @@
  * because a three-column flow can't keep its labels at 358px.
  */
 import { defineComposition, type BuildContext } from '../../engine/types';
+import { Timeline } from '../../engine/timeline';
 import { html, frag, raw, esc } from '../../engine/html';
 import { EC, citationTotals, entityName, brandName } from '../../fixtures/entity-coverage';
 
@@ -52,6 +53,7 @@ function svg() {
   const entInOff: Record<string, number> = Object.fromEntries(L.ent.map((e) => [e.id, e.y]));
   for (const s of L.src) {
     const row = d.sources.find((x) => x.id === s.id)!.toEntity as Record<string, number>;
+    out.push(`<g class="sk__lg" data-src="${s.id}">`);
     for (const e of L.ent) {
       const v = row[e.id] ?? 0;
       if (!v) continue;
@@ -60,12 +62,14 @@ function svg() {
       srcOff[s.id] += h;
       entInOff[e.id] += h;
     }
+    out.push('</g>');
   }
   // right ribbons: entity -> brand
   const entOutOff: Record<string, number> = Object.fromEntries(L.ent.map((e) => [e.id, e.y]));
   const brdOff: Record<string, number> = Object.fromEntries(L.brd.map((b) => [b.id, b.y]));
   for (const e of L.ent) {
     const row = (d.entityToBrand as Record<string, Record<string, number>>)[e.id];
+    out.push(`<g class="sk__rg" data-ent="${e.id}">`);
     for (const b of L.brd) {
       const v = row[b.id] ?? 0;
       if (!v) continue;
@@ -74,6 +78,7 @@ function svg() {
       entOutOff[e.id] += h;
       brdOff[b.id] += h;
     }
+    out.push('</g>');
   }
   const nodes = (col: Node[], x: number, side: 'l' | 'r' | 'm', kind: string) =>
     col
@@ -82,8 +87,8 @@ function svg() {
         const tx = side === 'l' ? x - 10 : side === 'r' ? x + NW + 10 : x + NW + 8;
         const anchor = side === 'l' ? 'end' : 'start';
         const attr = kind === 'src' ? `data-s="${THIRD.has(n.id) ? 'third' : n.id}"` : kind === 'brd' ? `data-b="${n.id}"` : '';
-        return `<rect class="sk__node" ${attr} x="${x}" y="${n.y.toFixed(1)}" width="${NW}" height="${n.h.toFixed(1)}" rx="2"/>` +
-          `<text class="sk__t${side === 'm' ? ' sk__t--m' : ''}" x="${tx}" y="${cy.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central"><tspan class="sk__name">${esc(n.label)}</tspan><tspan class="sk__val" dx="7">${n.n}</tspan></text>`;
+        return `<g class="sk__ng" data-col="${kind}"><rect class="sk__node" ${attr} x="${x}" y="${n.y.toFixed(1)}" width="${NW}" height="${n.h.toFixed(1)}" rx="2"/>` +
+          `<text class="sk__t${side === 'm' ? ' sk__t--m' : ''}" x="${tx}" y="${cy.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="central"><tspan class="sk__name">${esc(n.label)}</tspan><tspan class="sk__val" dx="7">${n.n}</tspan></text></g>`;
       })
       .join('');
   return `<svg class="sk__svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">${out.join('')}${nodes(L.src, X[0], 'l', 'src')}${nodes(L.ent, X[1], 'm', 'ent')}${nodes(L.brd, X[2], 'r', 'brd')}</svg>`;
@@ -123,6 +128,35 @@ function desk(_ctx: BuildContext<unknown>) {
   return { root: frag(markup) };
 }
 
+/**
+ * Looping video: the frame stays, then the picture builds in the order a
+ * citation travels. Sources, their ribbons to the entities, the entities,
+ * their ribbons to the brands, the brands, then the three readings. Each
+ * move is an entrance of 600ms or less (Instrument v1.4 section 13); the
+ * built frame holds before the loop restarts, and that frame is the poster.
+ */
+export const MOTION = { length: 10.5 };
+
+function deskMotion(ctx: BuildContext<unknown>) {
+  const { root } = desk(ctx);
+  const tl = new Timeline();
+  tl.scene('build', 0, MOTION.length);
+  const q = (sel: string) => [...root.querySelectorAll(sel)];
+  tl.enter(root.querySelector('.sk__meta'), 0.15, { rise: 6 });
+  const heads = q('.sk__cols > .bx-k');
+  tl.enter(heads[0], 0.35, { rise: 0 });
+  q('.sk__ng[data-col="src"]').forEach((g, i) => tl.enter(g, 0.6 + i * 0.13, { rise: 6 }));
+  tl.enter(heads[1], 2.6, { rise: 0 });
+  tl.enter(heads[2], 4.25, { rise: 0 });
+  q('.sk__lg').forEach((g, i) => tl.reveal(g, 1.45 + i * 0.22));
+  q('.sk__ng[data-col="ent"]').forEach((g, i) => tl.enter(g, 2.75 + i * 0.13, { rise: 6 }));
+  q('.sk__rg').forEach((g, i) => tl.reveal(g, 3.35 + i * 0.22));
+  q('.sk__ng[data-col="brd"]').forEach((g, i) => tl.enter(g, 4.4 + i * 0.13, { rise: 6 }));
+  tl.enter(root.querySelector('.sk__key'), 5.0, { rise: 0 });
+  q('.sk__read > li').forEach((li, i) => tl.enter(li, 5.4 + i * 0.4, { rise: 8 }));
+  return { root, timeline: tl };
+}
+
 function phone(_ctx: BuildContext<unknown>) {
   const d = EC;
   const t = citationTotals(d);
@@ -147,5 +181,5 @@ function phone(_ctx: BuildContext<unknown>) {
 
 export default defineComposition({
   uses: ['citation-flow'],
-  variants: { article: desk, 'article-mobile': phone },
+  variants: { article: desk, 'article-mobile': phone, 'article-motion': deskMotion },
 });
