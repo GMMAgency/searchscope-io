@@ -129,3 +129,34 @@ test('house style: raw colours, blurred shadows and named fonts are caught', () 
   // comments don't count
   assert.equal(lintStyle('/* was #fff */ .a { color: var(--ink); }', 'x').length, 0);
 });
+
+test('EC01 example: the six graphics read one consistent data set', async () => {
+  const { EC, gaps, entityStatus, citationTotals, quadrant } = await import('../fixtures/entity-coverage');
+  // the article's own table is kept exactly
+  const core = EC.entities.filter((e) => e.core).map((e) => [e.name, e.ai, e.client, e.a, e.b]);
+  assert.deepEqual(core, [
+    ['Citation tracking', 85, 70, 92, 64],
+    ['Competitor monitoring', 90, 58, 88, 76],
+    ['Answer volatility', 64, 22, 72, 48],
+    ['Recommended vs mentioned', 78, 35, 81, 40],
+  ]);
+  assert.deepEqual(gaps().slice(0, 3).map((g) => [g.name, g.gap]), [['Recommended vs mentioned', 43], ['Answer volatility', 42], ['Competitor monitoring', 32]]);
+  // every quadrant has at least one entity
+  assert.equal(new Set(EC.entities.map((e) => quadrant(e).key)).size, 4);
+  assert.deepEqual(entityStatus().map((s) => [s.id, s.status, s.owner]), [
+    ['citation-tracking', 'owned', 'a'],
+    ['competitor-monitoring', 'owned', 'b'],
+    ['answer-volatility', 'unowned', null],
+    ['recommended-vs-mentioned', 'owned', 'a'],
+  ]);
+  const t = citationTotals();
+  const sum = (xs: { n: number }[]) => xs.reduce((a, x) => a + x.n, 0);
+  assert.equal(t.total, 212);
+  assert.equal(sum(t.byEntity), t.total);
+  assert.equal(sum(t.byBrand), t.total);
+  assert.equal(t.thirdPartyPct, 57);
+  // a brand's site can't be cited in more answers than it has citations
+  assert.ok(EC.funnel.client[4] <= t.bySource.find((s) => s.id === 'client-site')!.n);
+  // funnel stages 01 to 04 only narrow
+  for (const b of ['client', 'a', 'b'] as const) for (let i = 1; i < 4; i++) assert.ok(EC.funnel[b][i] <= EC.funnel[b][i - 1]);
+});

@@ -166,6 +166,9 @@ def render(body):
         elif block.startswith("::screenshot "):
             flush()
             out.append(screenshot(block, figs))
+        elif all(line.strip().startswith("|") for line in block.split("\n")):
+            flush()
+            out.append(table(block, headings[-1][1] if headings else "Table"))
         elif block.startswith("### "):
             flush()
             sub = block[4:].strip()
@@ -189,6 +192,8 @@ def render(body):
             flush()
             out.append("<p>%s</p>" % inline(" ".join(block.split("\n"))))
     flush()
+    if any("pshot--motion" in o for o in out):
+        out.append(MOTION_SCRIPT)
     return "\n".join(out), headings
 
 
@@ -206,6 +211,8 @@ def figure(visual_id, counter):
     counter[0] += 1
     n = counter[0]
     label = ('<span class="pshot__demo">%s</span>' % html.escape(v["label"])) if v.get("label") else ""
+    if v.get("video"):
+        return motion_figure(v, n, label)
     return (
         '<figure class="pshot pshot--visual" id="fig-%d">'
         '<picture><source media="(max-width: 640px)" srcset="%s" width="%d" height="%d">'
@@ -214,6 +221,62 @@ def figure(visual_id, counter):
         '</figure>'
     ) % (n, v["srcMobile"], v["widthMobile"], v["heightMobile"], v["src"], v["width"], v["height"],
          html.escape(v["alt"], quote=True), n, inline(v["caption"]), label)
+
+
+def table(block, label):
+    """A markdown table (header row, |---| row, body rows). The first cell of
+    each body row is its row header. It sits in a box that scrolls sideways on
+    a phone, so the page itself never does; the box is focusable and named
+    after its section so a keyboard can scroll it too."""
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in block.split("\n")]
+    if len(rows) < 3 or not all(re.fullmatch(r":?-{3,}:?", c) for c in rows[1]):
+        raise SystemExit("table needs a header row and a |---| row: %s" % block.split("\n")[0])
+    head, body = rows[0], rows[2:]
+    name = re.sub(r"<[^>]+>", "", label)
+    thead = "".join('<th scope="col">%s</th>' % inline(c) for c in head)
+    tbody = "".join(
+        "<tr>" + '<th scope="row">%s</th>' % inline(r[0]) + "".join("<td>%s</td>" % inline(c) for c in r[1:]) + "</tr>"
+        for r in body)
+    return ('<div class="ptable" role="region" aria-label="%s" tabindex="0"><table>'
+            '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (name, thead, tbody)
+
+
+def motion_figure(v, n, label):
+    """A graphic with a looping video (visual.json has a `video` block). On a
+    desktop column the video plays while it's on screen, silent and looped
+    like a GIF, with the still PNG as its poster. It waits for MOTION_SCRIPT,
+    so without script, on a phone, or with reduced motion turned on, readers
+    see the still (the phone gets its own layout as an image). The toggle
+    lets anyone stop it: pausing reloads the video, so it shows its poster,
+    the finished picture, and Play builds it again from the start."""
+    vid = v["video"]
+    alt = html.escape(v["alt"], quote=True)
+    return (
+        '<figure class="pshot pshot--visual pshot--motion" id="fig-%d">'
+        '<div class="pshot__play">'
+        '<video class="pshot__vid" data-motion width="%d" height="%d" poster="%s" muted loop playsinline preload="none" aria-label="%s">'
+        '<source src="%s" type="video/webm"><source src="%s" type="video/mp4"></video>'
+        '<button type="button" class="pshot__toggle" hidden>Pause</button></div>'
+        '<img class="pshot__still" src="%s" width="%d" height="%d" alt="%s" loading="lazy" decoding="async">'
+        '<figcaption class="pshot__cap"><span class="pshot__fig">Fig %d</span><p>%s</p>%s</figcaption>'
+        '</figure>'
+    ) % (n, vid["width"], vid["height"], v["src"], alt, vid["webm"], vid["mp4"],
+         v["srcMobile"], v["widthMobile"], v["heightMobile"], alt, n, inline(v["caption"]), label)
+
+
+# Plays a motion figure only while it is on screen, never on a phone or with
+# reduced motion on (those readers can still press Play), and lets anyone
+# pause it. Added once, after the prose, on pages that have a motion figure.
+MOTION_SCRIPT = (
+    "<script>(function(){var vs=document.querySelectorAll('video[data-motion]');if(!vs.length||!('IntersectionObserver' in window))return;"
+    "var calm=matchMedia('(prefers-reduced-motion: reduce)'),narrow=matchMedia('(max-width: 640px)');"
+    "Array.prototype.forEach.call(vs,function(v){var b=v.parentNode.querySelector('.pshot__toggle'),stop=calm.matches,seen=false;"
+    "function sync(){if(seen&&!stop&&!narrow.matches){var p=v.play();if(p&&p.catch)p.catch(function(){});}else{v.pause();}"
+    "b.textContent=stop?'Play':'Pause';b.setAttribute('aria-label',(stop?'Play':'Pause')+' the animation');}"
+    "new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;sync();});},{threshold:0.35}).observe(v);"
+    "b.addEventListener('click',function(){stop=!stop;if(stop){v.pause();v.load();}sync();});"
+    "b.hidden=false;sync();});})();</script>"
+)
 
 
 SCREENSHOT_FIELDS = {"url", "caption", "label", "max-width", "alt"}
@@ -273,7 +336,11 @@ def word_count(body):
     A ::screenshot block isn't counted: it was never in the body the pages
     were counted from."""
     blocks = [b for b in re.split(r"\n\s*\n", body) if not b.strip().startswith("::screenshot ")]
-    return len("\n\n".join(blocks).split())
+    # A table's pipes and |---| row aren't words (no post had a table when
+    # the counts above were checked, so this moves none of them).
+    text = "\n\n".join(blocks)
+    text = re.sub(r"^\|(?:\s*:?-{3,}:?\s*\|)+\s*$", "", text, flags=re.M).replace("|", " ")
+    return len(text.split())
 
 
 # ----------------------------------------------------------------- the slots
@@ -320,6 +387,29 @@ ART_CSS = ART_CSS_START + """
     --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
     color:var(--ink); }
   .posthead--dark .container { --accent:var(--accent-ink); }
+  /* A table in an essay (a markdown table in posts/<slug>.md). Hairlines,
+     mono column heads, row heads in ink. On a phone it scrolls inside its
+     own box, so the page never scrolls sideways. */
+  .prose .ptable { margin:2rem 0 2.25rem; overflow-x:auto; border:1px solid var(--hairline); border-radius:var(--radius-m); background:var(--surface-panel); }
+  .prose .ptable:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .prose .ptable table { width:100%; min-width:760px; border-collapse:collapse; }
+  .prose .ptable th, .prose .ptable td { padding:.85rem 1rem; text-align:left; vertical-align:top; font-size:var(--step--1); line-height:1.5; border-top:1px solid var(--hairline); }
+  .prose .ptable thead th { border-top:0; background:var(--surface-panel-2); font:500 .68rem/1.35 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .prose .ptable tbody th { color:var(--ink); font-weight:600; min-width:9.5rem; }
+  .prose .ptable td { color:var(--ink-dim); }
+  /* A graphic with a looping video (visual.json "video"). The desktop column
+     shows the video with the still as its poster; a phone shows its own still
+     layout. The toggle sits in the corner and is hidden until the script runs. */
+  .pshot--motion .pshot__play { position:relative; }
+  .pshot--motion video { display:block; width:100%; height:auto; background:var(--surface); }
+  .pshot--motion .pshot__still { display:none; }
+  .pshot__toggle { position:absolute; top:.75rem; right:.75rem; padding:.35rem .7rem; border:1px solid var(--hairline); border-radius:var(--radius-pill); background:var(--surface-panel); color:var(--ink-dim); font:500 .68rem/1.2 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+  .pshot__toggle:hover { color:var(--ink); border-color:var(--ink-faint); }
+  .pshot__toggle:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  @media (max-width:640px) {
+    .pshot--motion .pshot__play { display:none; }
+    .pshot--motion .pshot__still { display:block; }
+  }
   """ + ART_CSS_END
 
 

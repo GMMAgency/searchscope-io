@@ -1,0 +1,59 @@
+/* EC01 three-layer model, in the site's idiom */
+.ly .ly__wrap { position: relative; display: flex; flex-direction: column; padding: 4px 48px 0; }
+.ly .ly__q { margin-left: 202px; padding: 13px 18px; border-radius: var(--radius-m); background: var(--ink); color: var(--panel); text-align: center; }
+.ly .ly__q .bx-k { color: var(--panel); opacity: 0.6; }
+.ly .ly__q p { margin-top: 6px; font: 600 16px/1.3 var(--display); letter-spacing: -0.015em; }
+.ly .ly__layer { position: relative; display: grid; grid-template-columns: 176px minmax(0, 1fr); column-gap: 26px; padding-top: 30px; }
+.ly .ly__layer::before { content: ''; position: absolute; top: 0; left: calc(202px + (100% - 202px) / 2); height: 30px; border-left: 1px solid var(--ink); }
+.ly .ly__label { padding-top: 12px; }
+.ly .ly__ln { margin-top: 6px; font: 600 16px/1.2 var(--display); letter-spacing: -0.015em; }
+.ly .ly__ls { margin-top: 4px; font: 400 12.5px/1.4 var(--body); color: var(--ink-dim); }
+.ly .ly__body { position: relative; }
+.ly .ly__panel { padding: 14px 16px; border: 1px solid var(--hairline); border-radius: var(--radius-m); background: var(--panel); }
+.ly .is-framed .ly__panel { border-color: var(--ink); }
+.ly .ly__k2 { margin-top: 12px; }
+.ly .ly__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.ly .ly__chips li { padding: 5px 10px; border: 1px solid var(--hairline); border-radius: 999px; background: var(--panel-2); font: 400 12px/1.2 var(--mono); }
+.ly .ly__brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.ly .ly__brands li { display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border: 1px solid var(--hairline); border-radius: var(--radius-s); font: 500 12.5px/1.2 var(--body); }
+.ly .ly__brands .bx-v { font-size: 11.5px; color: var(--ink-dim); white-space: normal; line-height: 1.2; }
+.ly .ly__brands li[data-b='a'] { border-color: var(--ink); }
+.ly .ly__brands li[data-b='a'] .bx-v { color: var(--ink); }
+.ly .ly__cites { display: flex; flex-direction: column; }
+.ly .ly__cites li { display: grid; grid-template-columns: minmax(0, 1fr) 108px 18px 104px; align-items: center; gap: 8px; padding: 8px 0; }
+.ly .ly__cites li + li { border-top: 1px solid var(--hairline); }
+.ly .ly__page { font: 400 12px/1.3 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.ly .ly__owner { font-size: 9.5px; letter-spacing: 0.1em; }
+.ly .bx-arrow { font-size: 14px; color: var(--ink-faint); }
+.ly .ly__to { font: 500 12.5px/1.2 var(--body); }
+.ly .ly__to.is-none { color: var(--ink-faint); font-weight: 400; }
+.ly .ly__checked { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ly .ly__checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.ly .ly__checks li { flex: 1 1 auto; white-space: nowrap; display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--hairline); border-radius: var(--radius-s); font: 400 11.5px/1.2 var(--body); }
+.ly .ly__mark { font: 600 12px/1 var(--mono); }
+.ly .is-pass .ly__mark { color: var(--rise); }
+.ly .is-fail { border-style: dashed; border-color: var(--dash); color: var(--ink-dim); }
+.ly .is-fail .ly__mark { color: var(--fall); }
+.ly .bx-foot { padding-right: 48px; }
+
+@container (max-width: 600px) {
+  .ly .ly__wrap { padding: 4px 20px 0; }
+  .ly .ly__q { margin-left: 0; }
+  .ly .ly__q p { font-size: 14px; }
+  .ly .is-framed { margin-top: 12px; }
+  .ly .ly__layer { grid-template-columns: minmax(0, 1fr); padding-top: 26px; }
+  .ly .ly__layer::before { left: 50%; height: 26px; }
+  .ly .ly__label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 0 0 8px; }
+  .ly .ly__ln { margin: 0; font-size: 14.5px; }
+  .ly .ly__ls { width: 100%; margin: 0; font-size: 11.5px; }
+  .ly .ly__brands { grid-template-columns: minmax(0, 1fr); }
+  .ly .ly__brands li { flex-direction: row; justify-content: space-between; }
+  .ly .ly__cites li { grid-template-columns: minmax(0, 1fr) 16px 92px; row-gap: 3px; }
+  .ly .ly__owner { grid-column: 1; grid-row: 2; }
+  .ly .ly__cites .bx-arrow { grid-column: 2; grid-row: 1 / span 2; }
+  .ly .ly__to { grid-column: 3; grid-row: 1 / span 2; font-size: 11.5px; }
+  .ly .ly__page { font-size: 11px; }
+  .ly .ly__checked { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .ly .ly__checks li { flex-basis: 40%; }
+  .ly .bx-foot { padding-right: 20px; }
+}

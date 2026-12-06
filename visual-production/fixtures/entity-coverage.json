@@ -1,0 +1,299 @@
+{
+  "note": "Illustrative data for the entity coverage article (EC01). Invented for explanation: no client, competitor or AI-answer data. The first four entities and their scores are the article's own table; the other four were added so every quadrant has an example.",
+  "question": "How do we track which brands AI assistants recommend in our category?",
+  "answers": 120,
+  "engines": 6,
+  "weeks": 4,
+  "brands": [
+    {
+      "id": "client",
+      "name": "Client"
+    },
+    {
+      "id": "a",
+      "name": "Competitor A"
+    },
+    {
+      "id": "b",
+      "name": "Competitor B"
+    }
+  ],
+  "entities": [
+    {
+      "id": "citation-tracking",
+      "name": "Citation tracking",
+      "core": true,
+      "ai": 85,
+      "client": 70,
+      "a": 92,
+      "b": 64
+    },
+    {
+      "id": "competitor-monitoring",
+      "name": "Competitor monitoring",
+      "core": true,
+      "ai": 90,
+      "client": 58,
+      "a": 88,
+      "b": 76
+    },
+    {
+      "id": "answer-volatility",
+      "name": "Answer volatility",
+      "core": true,
+      "ai": 64,
+      "client": 22,
+      "a": 72,
+      "b": 48
+    },
+    {
+      "id": "recommended-vs-mentioned",
+      "name": "Recommended vs mentioned",
+      "core": true,
+      "ai": 78,
+      "client": 35,
+      "a": 81,
+      "b": 40
+    },
+    {
+      "id": "share-of-voice",
+      "name": "Share of voice",
+      "core": false,
+      "ai": 71,
+      "client": 66,
+      "a": 84,
+      "b": 59
+    },
+    {
+      "id": "prompt-libraries",
+      "name": "Prompt libraries",
+      "core": false,
+      "ai": 32,
+      "client": 74,
+      "a": 45,
+      "b": 52
+    },
+    {
+      "id": "sentiment-scoring",
+      "name": "Sentiment scoring",
+      "core": false,
+      "ai": 38,
+      "client": 61,
+      "a": 30,
+      "b": 71
+    },
+    {
+      "id": "reporting-integrations",
+      "name": "Reporting integrations",
+      "core": false,
+      "ai": 24,
+      "client": 19,
+      "a": 28,
+      "b": 33
+    }
+  ],
+  "associations": [
+    {
+      "entity": "citation-tracking",
+      "brand": "a",
+      "answers": 71,
+      "kind": "owned"
+    },
+    {
+      "entity": "recommended-vs-mentioned",
+      "brand": "a",
+      "answers": 54,
+      "kind": "owned"
+    },
+    {
+      "entity": "competitor-monitoring",
+      "brand": "b",
+      "answers": 63,
+      "kind": "owned"
+    },
+    {
+      "entity": "citation-tracking",
+      "brand": "client",
+      "answers": 9,
+      "kind": "unassociated"
+    },
+    {
+      "entity": "competitor-monitoring",
+      "brand": "client",
+      "answers": 22,
+      "kind": "ambiguous",
+      "wording": "a basic option"
+    },
+    {
+      "entity": "answer-volatility",
+      "brand": "b",
+      "answers": 11,
+      "kind": "weak"
+    }
+  ],
+  "ownedFloor": 40,
+  "funnel": {
+    "stages": [
+      "Appeared in an answer",
+      "Brand was mentioned",
+      "Brand was presented as relevant",
+      "Brand was recommended",
+      "Brand website was cited"
+    ],
+    "client": [
+      74,
+      66,
+      38,
+      12,
+      31
+    ],
+    "a": [
+      102,
+      97,
+      81,
+      63,
+      24
+    ],
+    "b": [
+      88,
+      80,
+      57,
+      31,
+      18
+    ]
+  },
+  "sources": [
+    {
+      "id": "client-site",
+      "name": "Client website",
+      "toEntity": {
+        "citation-tracking": 18,
+        "competitor-monitoring": 9,
+        "answer-volatility": 2,
+        "recommended-vs-mentioned": 5
+      }
+    },
+    {
+      "id": "competitor-sites",
+      "name": "Competitor websites",
+      "toEntity": {
+        "citation-tracking": 21,
+        "competitor-monitoring": 19,
+        "answer-volatility": 6,
+        "recommended-vs-mentioned": 12
+      }
+    },
+    {
+      "id": "publishers",
+      "name": "Publishers and review sites",
+      "toEntity": {
+        "citation-tracking": 14,
+        "competitor-monitoring": 22,
+        "answer-volatility": 5,
+        "recommended-vs-mentioned": 20
+      }
+    },
+    {
+      "id": "industry",
+      "name": "Industry platforms",
+      "toEntity": {
+        "citation-tracking": 8,
+        "competitor-monitoring": 12,
+        "answer-volatility": 11,
+        "recommended-vs-mentioned": 6
+      }
+    },
+    {
+      "id": "primary",
+      "name": "Institutions and primary sources",
+      "toEntity": {
+        "citation-tracking": 4,
+        "competitor-monitoring": 2,
+        "answer-volatility": 14,
+        "recommended-vs-mentioned": 2
+      }
+    }
+  ],
+  "entityToBrand": {
+    "citation-tracking": {
+      "a": 41,
+      "b": 8,
+      "client": 7,
+      "none": 9
+    },
+    "competitor-monitoring": {
+      "a": 18,
+      "b": 33,
+      "client": 5,
+      "none": 8
+    },
+    "answer-volatility": {
+      "a": 6,
+      "b": 5,
+      "client": 2,
+      "none": 25
+    },
+    "recommended-vs-mentioned": {
+      "a": 29,
+      "b": 4,
+      "client": 3,
+      "none": 9
+    }
+  },
+  "layers": {
+    "brands": [
+      {
+        "brand": "a",
+        "outcome": "Recommended"
+      },
+      {
+        "brand": "b",
+        "outcome": "Presented as relevant"
+      },
+      {
+        "brand": "client",
+        "outcome": "Mentioned"
+      }
+    ],
+    "cited": [
+      {
+        "page": "review-site.example/best-ai-visibility",
+        "owner": "Review site",
+        "supports": "a"
+      },
+      {
+        "page": "competitor-a.example/citation-tracking",
+        "owner": "Competitor A",
+        "supports": "a"
+      },
+      {
+        "page": "client.example/features",
+        "owner": "Client",
+        "supports": null
+      }
+    ],
+    "checkedPage": "client.example/features",
+    "checks": [
+      {
+        "name": "Self-contained",
+        "pass": true
+      },
+      {
+        "name": "Specific",
+        "pass": true
+      },
+      {
+        "name": "Supported",
+        "pass": false
+      },
+      {
+        "name": "Retrievable",
+        "pass": true
+      },
+      {
+        "name": "Quotable",
+        "pass": false
+      }
+    ]
+  }
+}

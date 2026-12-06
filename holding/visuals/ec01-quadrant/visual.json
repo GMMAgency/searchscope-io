@@ -1,0 +1,13 @@
+{
+  "id": "ec01-quadrant",
+  "status": "approved",
+  "alt": "Quadrant chart with website entity coverage across and presence in AI answers up. Citation tracking, competitor monitoring and share of voice are strong on both. Recommended vs mentioned and answer volatility appear strongly in answers with weak coverage. Prompt libraries and sentiment scoring have strong coverage and weak AI presence. Reporting integrations is weak on both.",
+  "caption": "The same eight entities as the heatmap, placed by the client's coverage and their presence in AI answers. Prompt libraries and sentiment scoring are well covered but rarely appear, so diagnose them before writing more.",
+  "label": "Illustrative",
+  "src": "/visuals/ec01-quadrant/ec01-quadrant.png",
+  "width": 1728,
+  "height": 1190,
+  "srcMobile": "/visuals/ec01-quadrant/ec01-quadrant-m.png",
+  "widthMobile": 716,
+  "heightMobile": 1700
+}

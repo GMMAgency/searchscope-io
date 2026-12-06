@@ -440,14 +440,46 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         border-radius: 0;
         box-shadow: none;
       }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.navfig{ display: none; }}@media (max-width: 640px){.navmenu__panel{ padding: var(--space-m); }.navmenu__cols{ grid-template-columns: 1fr; gap: var(--space-m); }.nav{ gap: var(--space-s); }.navmenu__btn{ font-size: var(--step--2); }}@keyframes navfig-in{ from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }  /* post artwork: start (build_post.py) */
-  /* An essay's head: text, then its artwork across the full width. */
+  /* An essay's head: one column, the site's near-black with white type (Ray,
+     29 Nov 2026). It used to carry the post's artwork under the title, a card
+     that repeated the title right above it. The share image is made
+     separately (build_og.py). The tokens flip inside the band, so
+     the breadcrumb, byline, gridlines and hairlines follow without rules of
+     their own; --accent flips only inside the container, so the band keeps
+     its colour and the focus ring shows on it. */
   @media (min-width: 1001px) {
-    .posthead__grid.posthead__grid--art { grid-template-columns:minmax(0,1fr); gap:var(--space-xl); }
+    .posthead__grid.posthead__grid--essay { grid-template-columns:minmax(0,1fr); }
   }
-  /* The width of the article column below it, not the page: full width read
-     as oversized. */
-  .posthero { margin:0; max-width:864px; border-radius:var(--radius-m); overflow:hidden; background:#121113; }
-  .posthero img { display:block; width:100%; height:auto; }
+  .posthead--dark { background:var(--accent); isolation:isolate; border-bottom-color:transparent;
+    --ink:var(--accent-ink);
+    --ink-dim:color-mix(in oklab, var(--accent-ink) 72%, transparent);
+    --ink-faint:color-mix(in oklab, var(--accent-ink) 45%, transparent);
+    --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
+    color:var(--ink); }
+  .posthead--dark .container { --accent:var(--accent-ink); }
+  /* A table in an essay (a markdown table in posts/<slug>.md). Hairlines,
+     mono column heads, row heads in ink. On a phone it scrolls inside its
+     own box, so the page never scrolls sideways. */
+  .prose .ptable { margin:2rem 0 2.25rem; overflow-x:auto; border:1px solid var(--hairline); border-radius:var(--radius-m); background:var(--surface-panel); }
+  .prose .ptable:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .prose .ptable table { width:100%; min-width:760px; border-collapse:collapse; }
+  .prose .ptable th, .prose .ptable td { padding:.85rem 1rem; text-align:left; vertical-align:top; font-size:var(--step--1); line-height:1.5; border-top:1px solid var(--hairline); }
+  .prose .ptable thead th { border-top:0; background:var(--surface-panel-2); font:500 .68rem/1.35 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .prose .ptable tbody th { color:var(--ink); font-weight:600; min-width:9.5rem; }
+  .prose .ptable td { color:var(--ink-dim); }
+  /* A graphic with a looping video (visual.json "video"). The desktop column
+     shows the video with the still as its poster; a phone shows its own still
+     layout. The toggle sits in the corner and is hidden until the script runs. */
+  .pshot--motion .pshot__play { position:relative; }
+  .pshot--motion video { display:block; width:100%; height:auto; background:var(--surface); }
+  .pshot--motion .pshot__still { display:none; }
+  .pshot__toggle { position:absolute; top:.75rem; right:.75rem; padding:.35rem .7rem; border:1px solid var(--hairline); border-radius:var(--radius-pill); background:var(--surface-panel); color:var(--ink-dim); font:500 .68rem/1.2 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+  .pshot__toggle:hover { color:var(--ink); border-color:var(--ink-faint); }
+  .pshot__toggle:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  @media (max-width:640px) {
+    .pshot--motion .pshot__play { display:none; }
+    .pshot--motion .pshot__still { display:block; }
+  }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1089,6 +1121,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard reveal" style="--reveal-delay:130ms">
+          <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
+          <h2 class="mcard__t"><a href="/blog/entity-coverage-ai-answers/">Entity Coverage in AI Answers: Why AI Associates Competitors With Your Target Topics</a></h2>
+          <p class="mcard__d">Track which brands, entities and sources appear across important buyer questions, then identify the website, content and authority gaps behind the result.</p>
+          <p class="mcard__m">
+            <span>Ray Olaibi</span>
+            <span aria-hidden="true">&#183;</span><span>21 min read</span>
+            <span aria-hidden="true">&#183;</span>
+            <time datetime="2026-12-06">December 6, 2026</time>
+          </p>
+        </li>
+        <li class="mcard reveal" style="--reveal-delay:200ms">
           <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
           <h2 class="mcard__t"><a href="/blog/search-operating-model/">Search has changed. Its operating model should too.</a></h2>
           <p class="mcard__d">Search teams have more evidence than ever. The challenge is turning it into decisions that can be explained and delivered, then understanding what happened afterward.</p>

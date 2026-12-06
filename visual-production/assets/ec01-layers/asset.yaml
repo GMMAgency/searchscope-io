@@ -1,0 +1,36 @@
+id: ec01-layers
+articleId: EC01
+title: Three-layer model
+placement: EC01 · Where does the association come from?
+family: system-illustration
+idea: One buyer question read down through three layers, from what the buyer sees to the evidence behind it to the client's own passage.
+purpose: >-
+  Show how a buyer question leads to entities in the answer, then to the
+  cited evidence, then to the brand that receives the association, and where
+  the client's own passage falls short.
+assetType: editorial-diagram
+claimStatus: live
+sampleData: true
+sources:
+  - label: One sampled answer to a buyer question, fictional brands and pages
+    kind: illustrative
+    period: one example answer
+    note: Invented for explanation. The domains use the reserved example names.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: Buyer question, then the entities in the answer, then the cited evidence, then the brand association. The client's page is cited but fails two of the five passage checks, so the association goes to Competitor A.
+accessibility:
+  alt: >-
+    A buyer question read through three layers. Answer layer: four entities, with
+    Competitor A recommended, Competitor B presented as relevant and the client only
+    mentioned. Citation layer: a review site and Competitor A's page support Competitor
+    A, while the client's features page is cited without being tied to the client.
+    Website layer: that client passage is self-contained, specific and retrievable,
+    but not supported or quotable.
+  reducedMotion: not-applicable
+review:
+  status: approved
+  reviewedBy: Ray
+  date: "2026-12-06"
+  note: Approved for the entity coverage article (static).

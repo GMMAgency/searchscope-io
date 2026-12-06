@@ -1,0 +1,33 @@
+id: ec01-heatmap
+articleId: EC01
+title: AI-answer entity heatmap
+placement: EC01 · Which important entities are you under-covering?
+family: evidence-data
+idea: One grid puts how often an entity appears in AI answers beside how well each site covers it, so the gaps on the client's site stand out.
+purpose: >-
+  Show where an entity matters in AI answers but has little support on the
+  client's site, ranked by the gap between the two.
+assetType: data-viz
+claimStatus: live
+sampleData: true
+sources:
+  - label: Entity scores for a fictional client and two fictional competitors
+    kind: illustrative
+    period: one example answer set
+    note: Invented for explanation. The first four rows are the article's own table.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: The gap column subtracts the client's coverage from the entity's AI-answer score, so the biggest evidence gaps sit at the top.
+accessibility:
+  alt: >-
+    Heatmap of eight entities scored for AI-answer prevalence and for coverage on the
+    client site and two competitor sites. Recommended vs mentioned (78 in AI answers,
+    35 on the client site) and answer volatility (64 against 22) show the largest gaps.
+    Competitor A covers most entities more strongly than the client.
+  reducedMotion: not-applicable
+review:
+  status: approved
+  reviewedBy: Ray
+  date: "2026-12-06"
+  note: Approved for the entity coverage article (static).

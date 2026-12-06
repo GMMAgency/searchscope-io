@@ -457,6 +457,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
     color:var(--ink); }
   .posthead--dark .container { --accent:var(--accent-ink); }
+  /* A table in an essay (a markdown table in posts/<slug>.md). Hairlines,
+     mono column heads, row heads in ink. On a phone it scrolls inside its
+     own box, so the page never scrolls sideways. */
+  .prose .ptable { margin:2rem 0 2.25rem; overflow-x:auto; border:1px solid var(--hairline); border-radius:var(--radius-m); background:var(--surface-panel); }
+  .prose .ptable:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .prose .ptable table { width:100%; min-width:760px; border-collapse:collapse; }
+  .prose .ptable th, .prose .ptable td { padding:.85rem 1rem; text-align:left; vertical-align:top; font-size:var(--step--1); line-height:1.5; border-top:1px solid var(--hairline); }
+  .prose .ptable thead th { border-top:0; background:var(--surface-panel-2); font:500 .68rem/1.35 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .prose .ptable tbody th { color:var(--ink); font-weight:600; min-width:9.5rem; }
+  .prose .ptable td { color:var(--ink-dim); }
+  /* A graphic with a looping video (visual.json "video"). The desktop column
+     shows the video with the still as its poster; a phone shows its own still
+     layout. The toggle sits in the corner and is hidden until the script runs. */
+  .pshot--motion .pshot__play { position:relative; }
+  .pshot--motion video { display:block; width:100%; height:auto; background:var(--surface); }
+  .pshot--motion .pshot__still { display:none; }
+  .pshot__toggle { position:absolute; top:.75rem; right:.75rem; padding:.35rem .7rem; border:1px solid var(--hairline); border-radius:var(--radius-pill); background:var(--surface-panel); color:var(--ink-dim); font:500 .68rem/1.2 var(--font-mono); letter-spacing:.1em; text-transform:uppercase; cursor:pointer; }
+  .pshot__toggle:hover { color:var(--ink); border-color:var(--ink-faint); }
+  .pshot__toggle:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+  @media (max-width:640px) {
+    .pshot--motion .pshot__play { display:none; }
+    .pshot--motion .pshot__still { display:block; }
+  }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1285,6 +1308,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <time datetime="2026-11-27">November 27, 2026</time>
           </p>
         </li>        <li class="mcard reveal" style="--reveal-delay:130ms">
+          <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
+          <h2 class="mcard__t"><a href="/blog/entity-coverage-ai-answers/">Entity Coverage in AI Answers: Why AI Associates Competitors With Your Target Topics</a></h2>
+          <p class="mcard__d">Track which brands, entities and sources appear across important buyer questions, then identify the website, content and authority gaps behind the result.</p>
+          <p class="mcard__m">
+            <span>Ray Olaibi</span>
+            <span aria-hidden="true">&#183;</span><span>21 min read</span>
+            <span aria-hidden="true">&#183;</span>
+            <time datetime="2026-12-06">December 6, 2026</time>
+          </p>
+        </li>        <li class="mcard reveal" style="--reveal-delay:200ms">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/page-experience/">Page Experience</a></h2>
           <p class="mcard__d">See which technical issues matter, whether Google has indexed the page, and how it performs. Page Experience brings the checks together without making you join the dots across three tools.</p>
@@ -1293,16 +1326,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span aria-hidden="true">&#183;</span><span>1 min read</span>
             <span aria-hidden="true">&#183;</span>
             <time datetime="2026-09-02">September 2, 2026</time>
-          </p>
-        </li>        <li class="mcard reveal" style="--reveal-delay:200ms">
-          <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
-          <h2 class="mcard__t"><a href="/blog/brand-name-variants/">Names you weren&#x27;t getting credit for</a></h2>
-          <p class="mcard__d">AI engines rarely use a brand name in exactly the same way every time. Searchscope finds missed name variants and lets you approve them before they affect your reporting.</p>
-          <p class="mcard__m">
-            <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>1 min read</span>
-            <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-08-22">August 22, 2026</time>
           </p>
         </li>
       </ul>

@@ -1,0 +1,13 @@
+{
+  "id": "ec01-funnel",
+  "status": "approved",
+  "alt": "Funnel for three brands across five stages in 120 sampled answers. The client appears in 74, is mentioned in 66, presented as relevant in 38 and recommended in 12, and its website is cited in 31. Competitor A goes 102, 97, 81, 63, with its site cited in 24. Competitor B goes 88, 80, 57, 31, with its site cited in 18.",
+  "caption": "Out of 120 sampled answers, the client appears in 74 but is recommended in only 12, while its website is cited in 31. Competitor A is recommended in 63 with its own site cited in 24, so other sources carry most of its case.",
+  "label": "Illustrative",
+  "src": "/visuals/ec01-funnel/ec01-funnel.png",
+  "width": 1728,
+  "height": 922,
+  "srcMobile": "/visuals/ec01-funnel/ec01-funnel-m.png",
+  "widthMobile": 716,
+  "heightMobile": 1422
+}
