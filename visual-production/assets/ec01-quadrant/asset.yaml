@@ -1,0 +1,31 @@
+id: ec01-quadrant
+articleId: EC01
+title: Coverage versus AI presence quadrant
+placement: EC01 · Do website coverage and AI presence agree?
+family: evidence-data
+idea: Each entity sits where the client's coverage meets its presence in AI answers, so the quadrant names the next move.
+purpose: >-
+  Show that two entities with similar coverage can need different work,
+  depending on how strongly they appear in AI answers.
+assetType: data-viz
+claimStatus: live
+sampleData: true
+sources:
+  - label: The heatmap's entity scores for a fictional client
+    kind: illustrative
+    period: one example answer set
+    note: Positions come from the same scores as the heatmap. No coordinates are printed.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: The same eight entities as the heatmap, placed by the client's coverage and their presence in AI answers. Prompt libraries and sentiment scoring are well covered but rarely appear, so diagnose them before writing more.
+accessibility:
+  alt: >-
+    Quadrant chart with website entity coverage across and presence in AI answers up.
+    Citation tracking, competitor monitoring and share of voice are strong on both.
+    Recommended vs mentioned and answer volatility appear strongly in answers with weak
+    coverage. Prompt libraries and sentiment scoring have strong coverage and weak AI
+    presence. Reporting integrations is weak on both.
+  reducedMotion: not-applicable
+review:
+  status: in-review

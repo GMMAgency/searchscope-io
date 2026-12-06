@@ -1,0 +1,46 @@
+/* EC01 funnel: three brands through five stages, in the site's idiom */
+.fn .fn__wrap { position: relative; padding: 6px 40px 0; }
+.fn .fn__meta { display: flex; gap: 18px; margin-bottom: 18px; }
+.fn .fn__frame { position: relative; }
+.fn .fn__panel { padding: 16px 20px 18px; border: 1px solid var(--hairline); border-radius: var(--radius-m); background: var(--panel); }
+.fn .fn__row { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(3, minmax(0, 1fr)); column-gap: 18px; align-items: center; padding: 9px 0; }
+.fn .fn__row + .fn__row { border-top: 1px solid var(--hairline); }
+.fn .fn__head { padding: 0 0 10px; }
+.fn .fn__head .bx-k { text-align: center; color: var(--ink); }
+.fn .fn__stage { display: flex; align-items: baseline; gap: 10px; font: 400 13.5px/1.3 var(--body); color: var(--ink); }
+.fn .fn__cell { display: flex; justify-content: center; align-items: center; gap: 9px; }
+.fn .fn__tag { display: none; }
+.fn .fn__track { display: block; width: calc(var(--w) * 0.78); height: 22px; }
+.fn .fn__bar { display: block; width: 100%; height: 100%; border-radius: 4px; background: var(--wire-2); }
+.fn .fn__cell[data-b='client'] .fn__bar { background: var(--ink); }
+.fn .fn__cell[data-b='a'] .fn__bar { background: var(--ink-dim); }
+.fn .fn__cell .bx-v { min-width: 26px; }
+.fn .fn__rule { display: flex; align-items: center; gap: 12px; margin: 6px 0 2px; }
+.fn .fn__rule::before, .fn .fn__rule::after { content: ''; flex: 1; border-top: 1px dashed var(--dash); }
+.fn .fn__rule .bx-k { font-size: 9.5px; letter-spacing: 0.1em; }
+.fn .fn__rule + .fn__row { border-top: 0; }
+.fn .fn__read { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.fn .fn__rl { color: var(--ink-dim); }
+.fn .bx-arrow { font-size: 14px; color: var(--ink-faint); }
+.fn .bx-foot { padding-right: 40px; }
+
+@container (max-width: 600px) {
+  .fn .fn__wrap { padding: 4px 20px 0; }
+  .fn .fn__meta { gap: 12px; flex-wrap: wrap; }
+  .fn .fn__meta .bx-k { font-size: 9.5px; }
+  .fn .fn__panel { padding: 8px 14px 12px; }
+  .fn .fn__head { display: none; }
+  .fn .fn__row { grid-template-columns: minmax(0, 1fr); row-gap: 5px; padding: 11px 0; }
+  .fn .fn__head + .fn__row { border-top: 0; }
+  .fn .fn__stage { font-size: 12.5px; margin-bottom: 3px; }
+  .fn .fn__cell { display: grid; grid-template-columns: 44px minmax(0, 1fr) 28px; gap: 0 8px; }
+  .fn .fn__tag { display: block; font-size: 10px; letter-spacing: 0.04em; }
+  .fn .fn__track { width: auto; height: 12px; }
+  .fn .fn__bar { width: var(--w); }
+  .fn .fn__cell .bx-v { text-align: right; }
+  .fn .fn__cell .bx-v { font-size: 11.5px; }
+  .fn .fn__rule .bx-k { font-size: 8px; letter-spacing: 0.06em; text-align: center; }
+  .fn .fn__read { flex-direction: column; }
+  .fn .fn__read .bx-pill { font-size: 11.5px; gap: 7px; }
+  .fn .bx-foot { padding-right: 20px; }
+}

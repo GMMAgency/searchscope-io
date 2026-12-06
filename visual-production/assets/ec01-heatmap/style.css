@@ -1,0 +1,41 @@
+/* EC01 heatmap: a scored grid in the site's idiom */
+.hm .hm__wrap { position: relative; padding: 14px 40px 0; }
+.hm .hm__frame { position: relative; }
+.hm .hm__table { position: relative; padding: 14px 16px 10px; border: 1px solid var(--hairline); border-radius: var(--radius-m); background: var(--panel); }
+.hm .hm__group, .hm .hm__head, .hm .hm__row { display: grid; grid-template-columns: minmax(0, 1.9fr) repeat(4, minmax(0, 1fr)) minmax(0, 0.9fr); column-gap: 6px; align-items: center; }
+.hm .hm__group { padding-bottom: 6px; }
+.hm .hm__group .bx-k { font-size: 9.5px; text-align: center; }
+.hm .hm__group .hm__span { grid-column: span 3; padding-top: 6px; border-top: 1px solid var(--hairline); }
+.hm .hm__group > :nth-child(2), .hm .hm__group > :nth-child(4) { padding-top: 6px; border-top: 1px solid var(--hairline); }
+.hm .hm__head { padding-bottom: 10px; border-bottom: 1px solid var(--hairline); }
+.hm .hm__head .bx-k { font-size: 10px; letter-spacing: 0.1em; text-align: center; }
+.hm .hm__head .bx-k:first-child { text-align: left; }
+.hm .hm__short { display: none; }
+.hm .hm__row { padding: 4px 0; }
+.hm .hm__row + .hm__row { border-top: 1px solid var(--hairline); }
+.hm .hm__name { font: 400 13.5px/1.25 var(--body); color: var(--ink); }
+.hm .hm__c { display: flex; align-items: center; justify-content: center; height: 36px; border-radius: 6px; }
+.hm .hm__c.is-client { box-shadow: inset 0 0 0 1px var(--ink); }
+.hm .hm__c .bx-v { color: var(--ink); }
+.hm .hm__g { display: flex; align-items: center; justify-content: center; height: 36px; }
+.hm .hm__g .bx-v { color: var(--ink-dim); }
+.hm .hm__g.is-flag .bx-v { color: var(--fall); }
+.hm .hm__key { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.hm .hm__ramp { width: 140px; height: 8px; border-radius: 4px; background: linear-gradient(to right, color-mix(in oklab, var(--m-blue) 6%, var(--panel)), color-mix(in oklab, var(--m-blue) 80%, var(--panel))); border: 1px solid var(--hairline); }
+.hm .bx-foot { padding-right: 40px; }
+
+@container (max-width: 600px) {
+  .hm .hm__wrap { padding: 12px 20px 0; }
+  .hm .hm__table { padding: 10px 8px 6px; }
+  .hm .hm__group, .hm .hm__head, .hm .hm__row { grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 0.8fr)) minmax(0, 0.85fr); column-gap: 3px; }
+  .hm .hm__group { display: none; }
+  .hm .hm__long { display: none; }
+  .hm .hm__short { display: inline; }
+  .hm .hm__head .bx-k { font-size: 9px; letter-spacing: 0.06em; }
+  .hm .hm__name { font-size: 11.5px; }
+  .hm .hm__c, .hm .hm__g { height: 32px; }
+  .hm .hm__c .bx-v, .hm .hm__g .bx-v { font-size: 11px; }
+  .hm .hm__key { justify-content: flex-start; margin-top: 12px; }
+  .hm .hm__ramp { width: 96px; }
+  .hm .bx-foot { padding-right: 20px; }
+}

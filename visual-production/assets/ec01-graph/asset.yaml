@@ -1,0 +1,31 @@
+id: ec01-graph
+articleId: EC01
+title: Brand-to-entity association graph
+placement: EC01 · Which brands own the association?
+family: system-illustration
+idea: The buyer question sits at the center; each entity's line to a brand shows who the answers tie it to, and how.
+purpose: >-
+  Show that coverage on a website and association in an answer differ: the
+  client covers citation tracking but answers tie it to Competitor A.
+assetType: editorial-diagram
+claimStatus: live
+sampleData: true
+sources:
+  - label: Associations observed in sampled answers, fictional brands
+    kind: illustrative
+    period: 120 example answers over 4 weeks
+    note: A brand owns an entity when 40 or more answers tie them together.
+variants:
+  - preset: article
+  - preset: article-mobile
+caption: Competitor A owns citation tracking and recommended vs mentioned, and Competitor B owns competitor monitoring. The client covers citation tracking on its site, yet only 9 answers link the two. Nobody owns answer volatility.
+accessibility:
+  alt: >-
+    Network with the buyer question at the center and four entities around it.
+    Competitor A is tied to citation tracking in 71 of 120 answers and to recommended
+    vs mentioned in 54. Competitor B is tied to competitor monitoring in 63. The client
+    covers citation tracking but is linked to it in only 9 answers, and is named as a
+    basic option for competitor monitoring in 22. No brand owns answer volatility.
+  reducedMotion: not-applicable
+review:
+  status: in-review

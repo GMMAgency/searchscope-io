@@ -1,0 +1,13 @@
+{
+  "id": "ec01-heatmap",
+  "status": "draft",
+  "alt": "Heatmap of eight entities scored for AI-answer prevalence and for coverage on the client site and two competitor sites. Recommended vs mentioned (78 in AI answers, 35 on the client site) and answer volatility (64 against 22) show the largest gaps. Competitor A covers most entities more strongly than the client.",
+  "caption": "The gap column subtracts the client's coverage from the entity's AI-answer score, so the biggest evidence gaps sit at the top.",
+  "label": "Illustrative",
+  "src": "/visuals/ec01-heatmap/ec01-heatmap.png",
+  "width": 1728,
+  "height": 1094,
+  "srcMobile": "/visuals/ec01-heatmap/ec01-heatmap-m.png",
+  "widthMobile": 716,
+  "heightMobile": 950
+}

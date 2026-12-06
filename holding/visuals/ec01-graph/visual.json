@@ -1,0 +1,13 @@
+{
+  "id": "ec01-graph",
+  "status": "draft",
+  "alt": "Network with the buyer question at the center and four entities around it. Competitor A is tied to citation tracking in 71 of 120 answers and to recommended vs mentioned in 54. Competitor B is tied to competitor monitoring in 63. The client covers citation tracking but is linked to it in only 9 answers, and is named as a basic option for competitor monitoring in 22. No brand owns answer volatility.",
+  "caption": "Competitor A owns citation tracking and recommended vs mentioned, and Competitor B owns competitor monitoring. The client covers citation tracking on its site, yet only 9 answers link the two. Nobody owns answer volatility.",
+  "label": "Illustrative",
+  "src": "/visuals/ec01-graph/ec01-graph.png",
+  "width": 1728,
+  "height": 1284,
+  "srcMobile": "/visuals/ec01-graph/ec01-graph-m.png",
+  "widthMobile": 716,
+  "heightMobile": 1318
+}

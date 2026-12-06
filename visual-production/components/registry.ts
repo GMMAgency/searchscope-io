@@ -37,4 +37,11 @@ export const REGISTRY: Record<string, { where: string; what: string }> = {
   'keyword-table': { where: 'assets/os01-search-evolution/composition.ts', what: 'The old rank-tracker view: keyword, position, page.' },
   'operating-cycle': { where: 'assets/os01-search-evolution/composition.ts', what: 'Observe, understand, connect, act, learn, with status per step.' },
   'rule-note': { where: 'assets/os04-signal-to-action/composition.ts', what: 'The rule a chart applies, stated in one sentence.' },
+  // Article graphics (EC01, entity coverage in AI answers)
+  'entity-heatmap': { where: 'assets/ec01-heatmap', what: 'Entity scores in AI answers beside each site\'s coverage, sorted by the gap.' },
+  'coverage-quadrant': { where: 'assets/ec01-quadrant', what: 'Entities placed by website coverage against presence in AI answers, in four labeled quadrants.' },
+  'answer-funnel': { where: 'assets/ec01-funnel', what: 'Appeared, mentioned, relevant, recommended and cited, per brand.' },
+  'association-graph': { where: 'assets/ec01-graph', what: 'Buyer question at the center, entities around it, brands joined by the relationship observed.' },
+  'citation-flow': { where: 'assets/ec01-sources', what: 'Cited sources to quoted entities to the brand each association went to.' },
+  'evidence-layers': { where: 'assets/ec01-layers', what: 'One buyer question read through the answer, citation and website layers.' },
 };

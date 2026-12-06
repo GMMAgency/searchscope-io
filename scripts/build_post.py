@@ -166,6 +166,9 @@ def render(body):
         elif block.startswith("::screenshot "):
             flush()
             out.append(screenshot(block, figs))
+        elif all(line.strip().startswith("|") for line in block.split("\n")):
+            flush()
+            out.append(table(block, headings[-1][1] if headings else "Table"))
         elif block.startswith("### "):
             flush()
             sub = block[4:].strip()
@@ -214,6 +217,24 @@ def figure(visual_id, counter):
         '</figure>'
     ) % (n, v["srcMobile"], v["widthMobile"], v["heightMobile"], v["src"], v["width"], v["height"],
          html.escape(v["alt"], quote=True), n, inline(v["caption"]), label)
+
+
+def table(block, label):
+    """A markdown table (header row, |---| row, body rows). The first cell of
+    each body row is its row header. It sits in a box that scrolls sideways on
+    a phone, so the page itself never does; the box is focusable and named
+    after its section so a keyboard can scroll it too."""
+    rows = [[c.strip() for c in line.strip().strip("|").split("|")] for line in block.split("\n")]
+    if len(rows) < 3 or not all(re.fullmatch(r":?-{3,}:?", c) for c in rows[1]):
+        raise SystemExit("table needs a header row and a |---| row: %s" % block.split("\n")[0])
+    head, body = rows[0], rows[2:]
+    name = re.sub(r"<[^>]+>", "", label)
+    thead = "".join('<th scope="col">%s</th>' % inline(c) for c in head)
+    tbody = "".join(
+        "<tr>" + '<th scope="row">%s</th>' % inline(r[0]) + "".join("<td>%s</td>" % inline(c) for c in r[1:]) + "</tr>"
+        for r in body)
+    return ('<div class="ptable" role="region" aria-label="%s" tabindex="0"><table>'
+            '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>') % (name, thead, tbody)
 
 
 SCREENSHOT_FIELDS = {"url", "caption", "label", "max-width", "alt"}
@@ -273,7 +294,11 @@ def word_count(body):
     A ::screenshot block isn't counted: it was never in the body the pages
     were counted from."""
     blocks = [b for b in re.split(r"\n\s*\n", body) if not b.strip().startswith("::screenshot ")]
-    return len("\n\n".join(blocks).split())
+    # A table's pipes and |---| row aren't words (no post had a table when
+    # the counts above were checked, so this moves none of them).
+    text = "\n\n".join(blocks)
+    text = re.sub(r"^\|(?:\s*:?-{3,}:?\s*\|)+\s*$", "", text, flags=re.M).replace("|", " ")
+    return len(text.split())
 
 
 # ----------------------------------------------------------------- the slots
@@ -320,6 +345,16 @@ ART_CSS = ART_CSS_START + """
     --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
     color:var(--ink); }
   .posthead--dark .container { --accent:var(--accent-ink); }
+  /* A table in an essay (a markdown table in posts/<slug>.md). Hairlines,
+     mono column heads, row heads in ink. On a phone it scrolls inside its
+     own box, so the page never scrolls sideways. */
+  .prose .ptable { margin:2rem 0 2.25rem; overflow-x:auto; border:1px solid var(--hairline); border-radius:var(--radius-m); background:var(--surface-panel); }
+  .prose .ptable:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .prose .ptable table { width:100%; min-width:760px; border-collapse:collapse; }
+  .prose .ptable th, .prose .ptable td { padding:.85rem 1rem; text-align:left; vertical-align:top; font-size:var(--step--1); line-height:1.5; border-top:1px solid var(--hairline); }
+  .prose .ptable thead th { border-top:0; background:var(--surface-panel-2); font:500 .68rem/1.35 var(--font-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); }
+  .prose .ptable tbody th { color:var(--ink); font-weight:600; min-width:9.5rem; }
+  .prose .ptable td { color:var(--ink-dim); }
   """ + ART_CSS_END
 
 

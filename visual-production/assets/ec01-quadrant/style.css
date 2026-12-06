@@ -1,0 +1,51 @@
+/* EC01 quadrant: coverage against AI presence, in the site's idiom */
+.qd .qd__stage { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); grid-template-areas: 'y plot' '. x' '. key'; column-gap: 12px; padding: 18px 56px 0 36px; }
+.qd .qd__y { grid-area: y; writing-mode: vertical-rl; transform: rotate(180deg); align-self: center; justify-self: center; white-space: nowrap; }
+.qd .qd__y b, .qd .qd__x b { font-weight: 400; color: var(--ink); }
+.qd .qd__plotwrap { grid-area: plot; position: relative; }
+.qd .qd__plot { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 470px; border: 1px solid var(--hairline); border-radius: var(--radius-m); background: var(--panel); overflow: hidden; }
+.qd .qd__q { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; }
+.qd .qd__q[data-q='strong-strong'], .qd .qd__q[data-q='strong-weak'] { align-items: flex-end; text-align: right; }
+.qd .qd__q[data-q='weak-weak'], .qd .qd__q[data-q='strong-weak'], .qd .qd__q[data-q='strong-strong'] { justify-content: flex-end; }
+.qd .qd__q[data-q='weak-strong'] { background: color-mix(in oklab, var(--m-fall) 7%, var(--panel)); }
+.qd .qd__q[data-q='strong-weak'] { background: color-mix(in oklab, var(--m-weak) 9%, var(--panel)); }
+.qd .qd__q .bx-k { font-size: 9.5px; letter-spacing: 0.11em; }
+.qd .qd__move { font: 500 13px/1.3 var(--body); color: var(--ink); }
+.qd .qd__split { position: absolute; display: block; border: 0 dashed var(--dash); }
+.qd .qd__split--v { top: 0; bottom: 0; border-left-width: 1px; }
+.qd .qd__split--h { left: 0; right: 0; border-top-width: 1px; }
+.qd .qd__pts { position: absolute; inset: 0; }
+.qd .qd__p { position: absolute; display: flex; align-items: center; gap: 8px; transform: translate(-11px, 50%); white-space: nowrap; }
+.qd .qd__p[data-side='l'] { flex-direction: row-reverse; transform: translate(calc(-100% + 11px), 50%); }
+.qd .qd__p[data-side='b'] { flex-direction: column; gap: 6px; transform: translate(-50%, calc(100% - 11px)); }
+.qd .qd__p[data-side='t'] { flex-direction: column-reverse; gap: 6px; transform: translate(-50%, calc(11px)); }
+.qd .qd__dot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); font-style: normal; }
+.qd .qd__dot .bx-n { color: var(--panel); font-size: 10px; letter-spacing: 0; }
+.qd .qd__l { padding: 3px 8px; border: 1px solid var(--hairline); border-radius: 6px; background: var(--panel); font: 400 12.5px/1.2 var(--mono); color: var(--ink); }
+.qd .qd__x { grid-area: x; display: flex; align-items: center; justify-content: space-between; margin-top: 24px; }
+.qd .qd__keylist { display: none; grid-area: key; }
+.qd .bx-foot { padding-right: 56px; }
+
+@container (max-width: 600px) {
+  .qd .qd__stage { grid-template-columns: 18px minmax(0, 1fr); column-gap: 8px; padding: 14px 20px 0 12px; }
+  .qd .qd__y { font-size: 9.5px; letter-spacing: 0.1em; }
+  .qd .qd__plot { height: 330px; }
+  .qd .qd__q { padding: 9px 9px; gap: 3px; }
+  .qd .qd__q .bx-k { font-size: 7.5px; letter-spacing: 0.06em; max-width: 120px; }
+  .qd .qd__move { font-size: 10.5px; max-width: 120px; }
+  .qd .qd__l { display: none; }
+  .qd .qd__p, .qd .qd__p[data-side] { transform: translate(-50%, 50%); }
+  .qd .qd__x { font-size: 9.5px; letter-spacing: 0.1em; }
+  .qd .qd__q > * { visibility: hidden; }
+  .qd .qd__x { margin-top: 20px; }
+  .qd .qd__x .bx-n { font-size: 10px; }
+  .qd .qd__keylist { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+  .qd .qd__kq { padding: 10px 12px; border: 1px solid var(--hairline); border-radius: var(--radius-s); background: var(--panel); }
+  .qd .qd__kq[data-q='weak-strong'] { background: color-mix(in oklab, var(--m-fall) 7%, var(--panel)); }
+  .qd .qd__kq[data-q='strong-weak'] { background: color-mix(in oklab, var(--m-weak) 9%, var(--panel)); }
+  .qd .qd__km { font: 500 12.5px/1.3 var(--body); color: var(--ink); margin-bottom: 7px; }
+  .qd .qd__kq ol { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 400 11px/1.3 var(--mono); color: var(--ink); }
+  .qd .qd__kq li { display: flex; align-items: center; gap: 6px; }
+  .qd .qd__keylist .bx-n { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--panel); font-size: 9px; letter-spacing: 0; }
+  .qd .bx-foot { padding-right: 20px; }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "ec01-layers",
+  "status": "draft",
+  "alt": "A buyer question read through three layers. Answer layer: four entities, with Competitor A recommended, Competitor B presented as relevant and the client only mentioned. Citation layer: a review site and Competitor A's page support Competitor A, while the client's features page is cited without being tied to the client. Website layer: that client passage is self-contained, specific and retrievable, but not supported or quotable.",
+  "caption": "Buyer question, then the entities in the answer, then the cited evidence, then the brand association. The client's page is cited but fails two of the five passage checks, so the association goes to Competitor A.",
+  "label": "Illustrative",
+  "src": "/visuals/ec01-layers/ec01-layers.png",
+  "width": 1728,
+  "height": 1358,
+  "srcMobile": "/visuals/ec01-layers/ec01-layers-m.png",
+  "widthMobile": 716,
+  "heightMobile": 2218
+}
