@@ -23,7 +23,7 @@ The process has six steps:
 5. Prioritize the work and assign owners.
 6. Implement the changes and check what happens.
 
-**About the examples:** The numbers in the article's example charts and tables are illustrative, not measured client or competitor results. The video is different. It shows a real analysis of our own agency, Growth Minded Marketing.
+**About the examples:** The numbers in the article's example charts and tables are illustrative, not measured client or competitor results.
 
 ## Watch the workflow in Searchscope
 
@@ -45,7 +45,7 @@ The video shows the findings and the approval step before the Agent creates the 
 ### What we found in the demo
 
 - **Technical SEO** appeared in 58% of the 38 AI answers. **Digital PR** appeared in 47%.
-- The most-recommended agency appeared in 74% of answers. **Growth Minded Marketing wasn't mentioned.**
+- The most-recommended agency was recommended in 74% of answers. **Growth Minded Marketing wasn't mentioned.**
 - Our estimated website coverage was **96/100 for technical SEO**, **26/100 for digital PR** and **15/100 for AI search optimization**.
 - The run produced a brief, a draft of around 4,500 words in Content Studio, and a worksheet of changes to review.
 
