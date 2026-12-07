@@ -29,7 +29,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_post import (ROOT, SITE, WORDS_PER_MINUTE, author_slug, ensure_art_css,
-                        pretty_date, read_post, word_count)
+                        pretty_date, read_post, tag_list, word_count)
 
 UPDATES = "Product Updates"
 RELATED = 3          # cards in a post page's "More posts" grid
@@ -56,6 +56,9 @@ def load_all():
             "author": meta["author"],
             "category": meta["category"],
             "cat_slug": cat_slug(meta["category"]),
+            # `tags: ['Workflow']`: a pill beside the category on the post's cards
+            # and a filter on the blog index. A tag has no page of its own.
+            "tags": tag_list(meta),
             "minutes": max(1, round(words / WORDS_PER_MINUTE)),
             "draft": str(meta.get("draft", "false")).lower() == "true",
             # `pinned: true` puts a post first in every listing, whatever its date.
@@ -65,11 +68,25 @@ def load_all():
     return sorted(live, key=lambda p: (p["pinned"], p["date"]), reverse=True)
 
 
+def pills(post):
+    """The category pill, and a pill for each tag. A post with no tags gets
+    exactly the markup it always had. Tag pills open the blog index filtered to
+    that tag. With tags the pills sit in one row, styled inline: the card's
+    own CSS expects a single pill and would stack them."""
+    e = lambda s: html.escape(s, quote=True)
+    category = '<a class="tagpill" href="/blog/category/%s/">%s</a>' % (post["cat_slug"], e(post["category"]))
+    if not post.get("tags"):
+        return category
+    tags = "".join('<a class="tagpill" href="/blog/?category=%s">%s</a>' % (cat_slug(t), e(t)) for t in post["tags"])
+    return ('<div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:var(--space-s);'
+            'position:relative;z-index:1">%s%s</div>') % (category, tags)
+
+
 def card(post, li):
     e = lambda s: html.escape(s, quote=True)
     return (
         '        %s\n'
-        '          <a class="tagpill" href="/blog/category/%s/">%s</a>\n'
+        '          %s\n'
         '          <h2 class="mcard__t"><a href="/blog/%s/">%s</a></h2>\n'
         '          <p class="mcard__d">%s</p>\n'
         '          <p class="mcard__m">\n'
@@ -79,7 +96,7 @@ def card(post, li):
         '            <time datetime="%s">%s</time>\n'
         '          </p>\n'
         '        </li>'
-    ) % (li, post["cat_slug"], e(post["category"]), post["slug"], e(post["title"]),
+    ) % (li, pills(post), post["slug"], e(post["title"]),
          e(post["description"]), e(post["author"]), post["minutes"],
          post["date"], pretty_date(post["date"]))
 
@@ -109,10 +126,20 @@ def replace_grid(path, grid_html, grid="postgrid", closer="</ul>"):
 
 def blog_index(posts):
     field_notes = [p for p in posts if p["category"] != UPDATES]
-    cards = [card(p, '<li class="mcard" data-cats="%s">' % p["cat_slug"])
+    cards = [card(p, '<li class="mcard" data-cats="%s">'
+                  % "|".join([p["cat_slug"]] + [cat_slug(t) for t in p["tags"]]))
              for p in field_notes]
     path, page = replace_grid(os.path.join(ROOT, "holding", "blog", "index.html"),
                               "\n".join(cards))
+    # Every tag in use gets a filter pill on the rail, after the category pills.
+    for tag in sorted({t for p in field_notes for t in p["tags"]}):
+        slug = cat_slug(tag)
+        if 'data-cat="%s"' % slug in page:
+            continue
+        pill = '<a class="tagpill" data-cat="%s" href="/blog/?category=%s">%s</a>' % (slug, slug, html.escape(tag))
+        page, n = re.subn(r'(<span class="catrail__s")', lambda m: pill + m.group(1), page, count=1)
+        if n != 1:
+            raise SystemExit("no filter rail in %s to add the %s tag to" % (path, tag))
     # The Blog JSON-LD lists the same posts. It was hand-kept and went stale
     # whenever a post was added or withdrawn.
     items = ",".join(json.dumps({

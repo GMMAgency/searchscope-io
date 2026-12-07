@@ -6,7 +6,7 @@
     <atom:link href="https://searchscope.io/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Writing on search systems, algorithm updates, AI search and search data.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 06 Dec 2026 14:26:49 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 20:26:10 +0000</lastBuildDate>
     <item>
       <title>Structural clarity is the new ranking factor.</title>
       <link>https://searchscope.io/blog/three-waves-of-seo/</link>
@@ -17,10 +17,10 @@
       <category>Search Systems</category>
     </item>
     <item>
-      <title>Entity Coverage in AI Answers: Why AI Associates Competitors With Your Target Topics</title>
+      <title>Entity Coverage in AI Search: Find the Gaps and Decide What to Fix</title>
       <link>https://searchscope.io/blog/entity-coverage-ai-answers/</link>
       <guid isPermaLink="true">https://searchscope.io/blog/entity-coverage-ai-answers/</guid>
-      <description>Track which brands, entities and sources appear across important buyer questions, then identify the website, content and authority gaps behind the result.</description>
+      <description>See which topics AI associates with your competitors, how your website compares, and what to improve first.</description>
       <pubDate>Sun, 06 Dec 2026 09:00:00 +0000</pubDate>
       <author>noreply@searchscope.io (Ray Olaibi)</author>
       <category>Search Systems</category>
