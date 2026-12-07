@@ -1,0 +1,361 @@
+WEBVTT
+
+00:00:02.900 --> 00:00:07.296
+Here’s an example of how we can carry out
+an entity analysis within Searchscope.
+
+00:00:07.316 --> 00:00:11.310
+For this example, we’re using the
+Searchscope Agent to do the analysis.
+
+00:00:11.348 --> 00:00:13.760
+There are a few different
+ways we can approach this.
+
+00:00:13.780 --> 00:00:17.614
+We could use the Strategic Advisor
+or the PR Strategist, for example.
+
+00:00:17.876 --> 00:00:21.376
+But the Searchscope Agent gives us
+the ability to build workflows and get
+
+00:00:21.396 --> 00:00:23.886
+it to carry out a number of tasks for us.
+
+00:00:24.967 --> 00:00:28.083
+You can see the prompt we’ve
+entered into the Searchscope Agent.
+
+00:00:28.103 --> 00:00:31.699
+We’ve asked it to analyze how
+different agencies appear in AI answers
+
+00:00:31.719 --> 00:00:36.289
+for the question, “What are the
+best B2B SEO agencies in the UK?”
+
+00:00:37.367 --> 00:00:41.763
+Once we’ve submitted the prompt, the Agent
+gets to work gathering the data it needs.
+
+00:00:41.783 --> 00:00:43.683
+You can see what’s
+happening in the run log,
+
+00:00:43.703 --> 00:00:46.243
+where it’s put together
+a plan with eight steps.
+
+00:00:46.263 --> 00:00:48.369
+Let’s have a look at
+what those steps involve.
+
+00:00:49.467 --> 00:00:53.045
+Step 1 is to map the topics
+that appear in AI answers.
+
+00:00:53.243 --> 00:00:57.479
+Step 2 is to compare each agency and
+look at how often they’re mentioned,
+
+00:00:57.499 --> 00:01:01.415
+how relevant they are to the question and
+how often they’re actually recommended.
+
+00:01:01.435 --> 00:01:04.245
+Step 3 is to find the
+sources worth pitching.
+
+00:01:04.443 --> 00:01:08.135
+AI answers often draw on citations
+from external publications,
+
+00:01:08.155 --> 00:01:11.015
+so we want to understand which
+publications are being referenced
+
+00:01:11.035 --> 00:01:13.973
+and where there might be
+opportunities for us to get coverage.
+
+00:01:15.067 --> 00:01:18.951
+Step 4 is to score our coverage
+across each of the important topics,
+
+00:01:18.971 --> 00:01:21.973
+so we can see where we’re strong
+and where we’re falling short.
+
+00:01:22.299 --> 00:01:27.079
+Step 5 looks at our existing B2B SEO
+guide and investigates why it isn’t being
+
+00:01:27.099 --> 00:01:28.693
+cited in these answers.
+
+00:01:29.767 --> 00:01:31.809
+Then we move into the actual work.
+
+00:01:32.007 --> 00:01:36.979
+Step 6 is to create a brief for a
+revised B2B agency comparison page.
+
+00:01:36.999 --> 00:01:40.243
+Step 7 is to create a new
+draft based on that brief,
+
+00:01:40.263 --> 00:01:42.241
+which is then sent into Content Studio.
+
+00:01:42.375 --> 00:01:46.259
+And finally, Step 8 is to put together
+a worksheet showing the recommended
+
+00:01:46.279 --> 00:01:47.873
+changes and actions.
+
+00:01:48.967 --> 00:01:51.763
+The idea is that we’re not
+just looking at the data.
+
+00:01:51.783 --> 00:01:55.169
+We’re also using it to work out
+what we should actually do with it.
+
+00:01:55.367 --> 00:01:57.985
+Of course, we can change
+these steps before starting.
+
+00:01:58.119 --> 00:01:59.859
+We could choose a different target page,
+
+00:01:59.879 --> 00:02:03.297
+or ask the Agent to create
+an entirely new page instead.
+
+00:02:04.400 --> 00:02:05.820
+Once we’re happy with the plan,
+
+00:02:05.840 --> 00:02:09.130
+we can start the run and let the
+Agent work through each step.
+
+00:02:10.700 --> 00:02:12.856
+You can follow its progress as it goes.
+
+00:02:12.876 --> 00:02:16.248
+You can also see how many credits
+are being used during the run.
+
+00:02:16.268 --> 00:02:19.576
+One thing I particularly like is that
+we’re not just presented with a final
+
+00:02:19.596 --> 00:02:20.856
+answer at the end.
+
+00:02:20.876 --> 00:02:23.096
+We can go into each individual step,
+
+00:02:23.116 --> 00:02:27.142
+see the analysis that’s been carried out
+and review the findings in more detail.
+
+00:02:28.600 --> 00:02:30.628
+Let’s have a look at some of the results.
+
+00:02:30.648 --> 00:02:32.100
+Starting with Step 1,
+
+00:02:32.120 --> 00:02:35.940
+we can see the different topics that have
+been picked up across the AI answers.
+
+00:02:35.960 --> 00:02:41.330
+Technical SEO appears in 22 of
+the 38 answers, which is 58%.
+
+00:02:41.528 --> 00:02:46.258
+Digital PR appears in 18
+of the 38 answers, or 47%.
+
+00:02:46.456 --> 00:02:49.636
+We can also see which agencies
+are most closely associated
+
+00:02:49.656 --> 00:02:51.172
+with each of these topics.
+
+00:02:51.192 --> 00:02:55.780
+For Technical SEO, there are around three
+or four agencies appearing regularly.
+
+00:02:55.800 --> 00:02:59.684
+With Digital PR, there’s one agency
+in particular that has much stronger
+
+00:02:59.704 --> 00:03:01.156
+coverage than the others.
+
+00:03:01.176 --> 00:03:04.946
+This is useful because it gives us a
+better idea of which agencies are being
+
+00:03:05.048 --> 00:03:07.378
+associated with particular
+areas of search.
+
+00:03:08.467 --> 00:03:12.671
+Moving on to Step 2, we’ve got a
+comparison of the agencies themselves.
+
+00:03:12.691 --> 00:03:15.839
+Here we can see how often
+each agency is mentioned,
+
+00:03:15.859 --> 00:03:19.231
+how often it’s considered relevant
+to the question and how often it’s
+
+00:03:19.251 --> 00:03:20.365
+actually recommended.
+
+00:03:20.563 --> 00:03:23.295
+We can also see the
+percentages for each agency.
+
+00:03:23.315 --> 00:03:27.167
+So rather than just knowing which
+agencies are appearing in AI answers,
+
+00:03:27.187 --> 00:03:30.399
+we can start to understand how they’re
+being represented and which ones
+
+00:03:30.419 --> 00:03:32.397
+are getting recommended most often.
+
+00:03:33.467 --> 00:03:37.813
+We can then look at Steps 4 and 5, where
+the Agent has assessed our own website.
+
+00:03:37.947 --> 00:03:41.255
+In Step 4, we can see how our
+website covers each of the topics
+
+00:03:41.275 --> 00:03:42.663
+identified earlier.
+
+00:03:42.683 --> 00:03:45.607
+We’re relatively strong when
+it comes to Technical SEO,
+
+00:03:45.627 --> 00:03:49.525
+but there’s less coverage around AI
+search optimization and content marketing.
+
+00:03:49.723 --> 00:03:51.445
+That’s already a useful takeaway.
+
+00:03:51.579 --> 00:03:55.111
+It gives us a clearer idea of where we
+have good coverage and where there might
+
+00:03:55.131 --> 00:03:57.013
+be opportunities to build on it.
+
+00:03:58.100 --> 00:04:02.958
+Step 5 takes this a little further by
+looking at our existing B2B SEO guide
+
+00:04:03.028 --> 00:04:06.414
+and trying to understand why it’s
+not being cited in the answers.
+
+00:04:06.676 --> 00:04:10.624
+Now, I don’t necessarily think this is
+the best page to target for the particular
+
+00:04:10.644 --> 00:04:11.982
+question we’re analyzing.
+
+00:04:12.116 --> 00:04:15.744
+But that’s fine, this is an example of
+the kind of analysis we can carry out
+
+00:04:15.764 --> 00:04:16.832
+within Searchscope,
+
+00:04:16.852 --> 00:04:20.288
+and we can always change the target page
+or ask the Agent to look at something
+
+00:04:20.308 --> 00:04:21.710
+completely different.
+
+00:04:22.800 --> 00:04:27.260
+Once the analysis is complete, the Agent
+moves on to the next part of the workflow.
+
+00:04:27.280 --> 00:04:30.524
+Before it creates the documents,
+it asks us for approval.
+
+00:04:30.544 --> 00:04:33.746
+This is something we can switch off
+in the settings, but personally,
+
+00:04:33.766 --> 00:04:36.988
+we think it’s useful to keep that
+human approval step in place.
+
+00:04:37.008 --> 00:04:41.034
+It means we can review what’s about to
+be created before anything moves forward.
+
+00:04:42.133 --> 00:04:45.953
+Once we’ve approved it, the Agent gets
+to work on the brief and the draft.
+
+00:04:45.973 --> 00:04:48.353
+These can then be accessed
+in Content Studio,
+
+00:04:48.373 --> 00:04:51.727
+alongside the worksheet that brings
+together the recommended actions.
+
+00:04:52.833 --> 00:04:56.365
+So we’ve gone from looking at how
+agencies appear in AI answers,
+
+00:04:56.385 --> 00:04:58.637
+to understanding which topics they own,
+
+00:04:58.657 --> 00:05:01.851
+where our own coverage is weaker
+and what we can do about it.
+
+00:05:02.933 --> 00:05:05.153
+And that’s really the
+point of this workflow.
+
+00:05:05.173 --> 00:05:09.327
+We’re taking the analysis and turning
+it into something we can actually use.
+
+00:05:11.333 --> 00:05:14.321
+If you’d like to learn more about
+Content Studio and the worksheet,
+
+00:05:14.341 --> 00:05:15.985
+have a look through our knowledge base.
+
+00:05:16.005 --> 00:05:17.969
+And if you’d like to keep
+up with what we’re building,
+
+00:05:17.989 --> 00:05:21.183
+you can sign up to
+Searchscope at searchscope.io.

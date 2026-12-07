@@ -1,110 +1,115 @@
 ---
-title: Entity Coverage in AI Answers: Why AI Associates Competitors With Your Target Topics
-description: Track which brands, entities and sources appear across important buyer questions, then identify the website, content and authority gaps behind the result.
+title: How to Analyze Entity Coverage in AI Search and Turn Findings Into Action
+description: A practical workflow for identifying competitor associations, auditing website evidence and turning AI visibility gaps into prioritized search and content actions.
 pubDate: 2026-12-06
 author: Ray Olaibi
 category: Search Systems
 draft: false
 ---
 
-A buyer asks an AI assistant a question that matters to your pipeline. Your competitors are recommended, while your brand is missing, mentioned briefly or cited without being presented as a credible option.
+Buyers are using AI tools to ask questions that can shape which brands they consider. If competitors appear and your brand doesn’t, visibility monitoring will show you the result, but it won’t explain why it happened.
 
-The obvious question is why. Your ranking report can show where the site appears in search, but it can’t explain the whole result. A site might rank for related keywords without giving AI systems clear evidence they can retrieve and use to connect its brand with the concepts in the buyer’s question. Competitors may also receive stronger support from publishers, review sites, industry platforms or primary sources.
+To understand the gap, your team needs to look at the entities within those answers, the brands associated with them, the sources supporting those associations and the evidence available on your own website. You can then turn the findings into focused content, authority or technical work instead of simply asking for more content.
 
-To understand the gap, you need to answer three questions:
+This guide takes you through a six-stage workflow:
 
-1. Which entities consistently appear in answers to the buyer question?
-2. Which brands are mentioned, presented as relevant, recommended or cited alongside those entities?
-3. What evidence on the website and across third-party sources supports those associations?
+1. Define a commercially important buyer question and analyze the entities and brands appearing in the AI answers.
+2. Identify gaps between AI-answer prevalence and website coverage.
+3. Investigate competitor associations and supporting sources.
+4. Determine the appropriate content, authority or technical intervention.
+5. Prioritize and assign the work.
+6. Create the work and monitor subsequent performance.
 
-An entity is simply a distinct concept, product, feature, organisation or topic that the answer recognises. Entity coverage therefore has a clear commercial purpose. You’re not just checking whether a page uses the right terminology. You’re checking whether the available evidence helps your brand appear when a qualified buyer is comparing options.
+**Illustrative data notice: The scores and data points in this article’s tables and graphics are illustrative. They don’t represent measured client, competitor or AI-answer performance. The video is different: it shows a real analysis of our own agency’s website.**
 
-**Illustrative data notice: Every score and data point shown in this article is illustrative. It does not represent measured client, competitor or AI-answer performance.**
+## Watch: the entity analysis workflow in Searchscope
 
-## 1. Why are competitors appearing for the buyer question?
+::video /blog/entity-coverage-ai-answers/entity-analysis-workflow.mp4 1920x1080
+poster: /blog/entity-coverage-ai-answers/entity-analysis-workflow.jpg
+captions: /blog/entity-coverage-ai-answers/entity-analysis-workflow.vtt
+caption: The Searchscope Agent runs an entity analysis on our own agency’s website, from one buyer question to a brief, a draft and a worksheet.
+label: Real data
+length: 5 min 22
 
-Start with one commercially important buyer question rather than a broad category report. If the question reflects a genuine buying need, the answer can influence which brands enter the buyer’s consideration set.
+The demonstration runs the workflow through the [Searchscope Agent](/platform/agent/), on our own agency, Growth Minded Marketing, with one buyer question: “What are the best B2B SEO agencies in the UK?”
 
-When you review a sample of answers, you might find that:
+The Agent turns the question into a plan with eight steps. Five are analysis: the topics in the AI answers, how often each agency is mentioned, presented as relevant and recommended, the sources worth pitching, how well our website covers each topic, and why our existing guide isn’t cited. Three are work: a brief, a draft and a worksheet of recommended changes. The video walks through the plan, opens the findings and shows the approval step that comes before anything is written.
 
-- Competitors are recommended more consistently.
-- The client appears only occasionally.
-- Competitor sites or third-party pages provide the citations.
-- The client’s site is cited, but the answer doesn’t connect the evidence to the brand.
-- The client covers relevant concepts without being recognised as a relevant option.
-- Different answers emphasise different entities, brands and sources.
+Two things to know as you watch. In Searchscope, entities appear as topics. And the Agent looks at competitor associations before website coverage, while the stages below take coverage first.
 
-Keyword analysis still matters. It shows search visibility, competing pages and content gaps. On its own, however, it can’t tell you why an AI answer selected a particular entity, connected it with one brand or relied on a specific source.
+### What the demonstration found
 
-Treat an AI recommendation as a different outcome from a ranking. Look at the entities used to build the answer, the claims made about each brand, the pages selected as evidence and the way those results change across repeated answers.
+- Technical SEO appears in 58% of the 38 AI answers, and digital PR in 47%.
+- The leading agency is recommended in 74% of the answers. Growth Minded Marketing appears in none of them.
+- Our website’s estimated coverage is 96 out of 100 for technical SEO, 26 for digital PR and 15 for AI search optimization.
+- The run ended with a brief, a draft of about 4,500 words in Content Studio and a worksheet of changes.
 
-This gives your analyst a clearer brief. Instead of reporting that a competitor is simply ‘more visible’, they can show where the difference occurs: basic appearance, relevance to the question, recommendation, citation or third-party support. Your content and digital PR teams then have a specific gap to address, rather than an open-ended request to publish more.
+## Stage 1: Define the investigation
 
-## 2. Where does the association come from? The three-layer model
+Start with one buyer question that matters commercially. It might relate to a product comparison, a specific customer need or a decision close to conversion. Agree why the question matters before you begin, so the investigation stays connected to qualified demand rather than general visibility.
 
-A competitor recommendation may look like a content problem, but the real gap can sit elsewhere. Before assigning work, separate the investigation into three connected layers: the answer, the citations and the website.
+For each investigation, define:
+
+- The buyer question you want to analyze
+- Why that question matters to customers and the business
+- The target brand
+- The competitors or comparison set
+- The AI assistants and time period being reviewed
+- How repeated answers will be captured and compared
+
+A single answer can be useful, but it may also be a one-off result. Capture repeated answers consistently so you can distinguish an isolated appearance from a recurring pattern worth acting on.
+
+Treat an AI recommendation as a different outcome from a search ranking. Rankings still help you understand search visibility, competing pages and content gaps. They don’t explain why an AI answer connected a particular brand with an entity or selected a specific source as evidence.
+
+### Use three layers to organize the investigation
+
+Keep the initial model simple: review the answer, its citations and the relevant website evidence.
 
 ### Answer layer
 
-First, record what the buyer can actually see. Review:
+Record what the buyer can see, including the entities, brands, comparisons and claims within the answer. Capture enough surrounding wording for someone else to understand how each brand was presented.
 
-- Which entities appear
-- Which attributes explain or compare them
-- Which brands are mentioned
-- Which brands are presented as relevant
-- Which brands are recommended
-- Which claims are made about each brand
-- How the answer changes across repeated buyer questions
+Use these terms consistently throughout the analysis:
 
-This is the visible result, not yet the explanation for it. Capture enough of the wording for another analyst to tell the difference between a neutral mention and a genuine recommendation.
+- **Mentioned:** The brand is named without a strong commercial connection.
+- **Presented as relevant:** The answer connects the brand with the buyer question or an important entity.
+- **Recommended:** The brand is positioned as an option the buyer should consider.
+- **Cited:** The brand’s website provides evidence used in the answer.
+
+A brand can be recommended using a third-party citation. Its website can also be cited without the brand being recommended. Keeping these outcomes separate prevents a basic mention or citation from being reported as a stronger commercial result.
 
 ### Citation layer
 
-Next, inspect the evidence used to support the answer. Record:
-
-- Which pages are cited
-- Which passages appear to support the response
-- Which entities are quoted or summarised
-- Whether the source belongs to the client, a competitor or a third party
-- Whether the source reinforces a brand association
-- Whether it directly supports the claim being made
-
-A competitor can benefit from its own content, independent support or both. The page supporting an entity may also belong to someone other than the brand being recommended.
+Inspect the pages and passages used to support the answer. Record which entity or claim each source supports, whether it belongs to the client, a competitor or a third party, and which brand benefits from the evidence.
 
 ### Website layer
 
-Finally, check whether the client’s website provides evidence that an AI system can find, understand and quote. A useful passage is:
+Check whether the client’s website provides evidence that can be found, understood and quoted. A useful passage should be:
 
-- **Self-contained:** It still makes sense when read outside the rest of the page.
+- **Self-contained:** It makes sense outside the rest of the page.
 - **Specific:** It explains the entity, claim or relationship directly.
 - **Supported:** It includes suitable proof or points to an appropriate primary source.
-- **Retrievable:** It sits on a relevant page with a clear structure.
+- **Retrievable:** It appears on a relevant page with a clear structure.
 - **Quotable:** It can be extracted without changing the intended meaning.
 
-A passing mention usually won’t be enough. The copy needs to show why the entity matters to the buyer and how the brand connects to it.
+A passing mention is rarely enough. The copy needs to explain why the entity matters to the buyer and how it relates to the brand.
 
 ::figure ec01-layers
 
-### A five-step investigation workflow
+Searchscope’s [AI & Brand Intelligence](/platform/ai-brand-intelligence/) can support repeated monitoring of answers, named brands, recommendations and citations across important buyer questions. This record helps your team separate one-off results from patterns that deserve further investigation.
 
-1. **Choose the buyer question.** Prioritise a question tied to a real need, comparison or decision. Agree why it matters commercially before the analysis begins.
-2. **Capture repeated answers.** Record entities, brands, recommendations, citations and cited pages across AI assistants and over time. Use a consistent collection method so you can make useful comparisons later.
-3. **Map entities to brands and sources.** Show which brands have the strongest associations and which sources support them.
-4. **Audit the website evidence.** Give the analyst a defined set of relevant pages, then review the exact passages with the content owner. Check whether they’re specific, supported, retrievable and quotable.
-5. **Assign an action and owner.** Decide whether to update a page, strengthen proof, reposition content, seek third-party support or create focused supporting content. Include that decision in the handover, not just the data behind it.
+## Stage 2: Identify entity coverage gaps
 
-Searchscope’s [AI Brand Intelligence](/platform/ai-brand-intelligence/) can support the monitoring part of this workflow by retaining answers and tracking named brands, recommendations and cited pages across repeated buyer questions. This helps your team separate a one-off result from a pattern worth acting on.
+Once you’ve captured the answers, compare the entities that appear with the evidence available on your website. The aim isn’t to create a long list of terms to add to pages. It’s to find commercially relevant gaps and understand how much work they justify.
 
-The aim isn’t to promise inclusion after an edit. It’s to identify the evidence or association gap clearly enough for your team to make a sensible, proportionate decision.
+### Entity coverage heatmap
 
-## 3. Which important entities are you under-covering? AI-answer entity heatmap
-
-A long list of entities gives your content team more work, but it doesn’t necessarily give them better priorities. The entity coverage heatmap focuses the review on two signals:
+An entity coverage heatmap compares two useful signals:
 
 - **AI-answer prevalence:** How strongly or consistently an entity appears in the answers you’ve observed.
-- **Website coverage:** How clearly and fully the client or competitor site explains that entity.
+- **Website coverage:** How clearly and fully the client or competitor website explains that entity.
 
-Together, these signals show where an entity matters to the answer but lacks useful support on the client’s site.
+Together, they show where a topic matters to the answer but lacks useful support on the client’s site.
 
 ### Illustrative AI-answer entity heatmap
 
@@ -112,149 +117,54 @@ Together, these signals show where an entity matters to the answer but lacks use
 
 ::figure ec01-heatmap
 
-### High AI-answer prevalence, weak client coverage
+As a marketing manager, look first for entities with high AI-answer prevalence and weak client coverage. These are topics that appear regularly in the buyer conversation but aren’t clearly supported by your website.
 
-If an entity appears often in answers but receives little useful coverage on the client’s site, you may have an evidence gap. The answer isn’t simply to repeat the term more often. Decide:
+That doesn’t automatically mean you need a new page. Ask:
 
-- Which existing page should own the topic
-- Which buyer question the passage needs to answer
-- What evidence supports the explanation
-- How the entity connects to the brand’s offer or position
-- Whether the topic genuinely needs a supporting page
+- Which existing page should own the topic?
+- Which buyer question should the passage answer?
+- What evidence can support the explanation?
+- Is the connection to the brand clear and credible?
+- Does the topic need a separate supporting page, or would a focused update be enough?
 
-This keeps the work in proportion to the problem. A focused paragraph on an existing page may be enough. A new page only makes sense when the topic has its own clear purpose and enough depth to support it.
+If competitors provide stronger coverage, compare the relevant passages rather than their overall word counts. Look at how directly each page answers the buyer’s need, how it supports its claims and how clearly it connects the entity to the brand.
 
-### Strong competitor coverage, weak client coverage
+### Weighted coverage comparison
 
-A competitor lead is a reason to compare the relevant passages, not copy them. Ask an analyst to review how each page explains the entity, supports its claims, addresses the buyer’s need and connects to other evidence.
+Raw mentions can be misleading. A page may use the right term several times without explaining it, supporting it or connecting it to the buyer’s decision. A weighted coverage comparison gives more importance to the evidence that is most useful.
 
-That comparison gives the content team a much clearer handover. The writer gets a page decision and an evidence requirement, rather than a vague instruction to ‘cover the topic more thoroughly’.
+Assess coverage using these factors:
 
-### Reasonable client coverage, weak brand association
+- **Buyer importance:** Does the entity influence the customer’s decision?
+- **Depth:** Does the page explain it properly or mention it in passing?
+- **Evidence:** Are the relevant claims supported?
+- **Page placement:** Does the coverage appear on a page that matches the buyer’s intent?
+- **Internal links:** Do primary and supporting pages connect clearly?
+- **Clarity of the brand relationship:** Does the passage explain how the entity relates to the brand and the buyer’s need?
 
-The client may explain citation tracking clearly without being associated with it in the answers you’ve observed. In that case, adding more copy may create work without solving the problem.
+Two patterns deserve particular attention.
 
-Check whether the passage makes sense on its own, whether it sits on the right page and whether the connection to the brand is clear. Then look at third-party sources. Competitors may be benefiting from external evidence that the client can’t create on its own website.
+### Strong AI prevalence with weak website coverage
 
-### Don’t treat every appearance as the same result
+The entity appears repeatedly in answers, but your website provides limited useful evidence. The right response could be a clearer passage, stronger proof, a better page owner or focused supporting content.
 
-Classify each outcome before reporting it:
+Choose the smallest credible change that meets the buyer’s need. This keeps every gap from turning into a request for a new page.
 
-- **Mentioned:** The brand is named without a strong commercial connection.
-- **Presented as relevant:** The brand is connected to the question or an important entity.
-- **Recommended:** The brand is positioned as an option the buyer should consider.
-- **Cited:** The brand’s site provides supporting evidence.
+### Strong website coverage with weak AI presence
 
-A brand can be recommended using a third-party citation. Its website can also be cited without the brand being recommended. Keeping these outcomes separate gives the client a more accurate view of performance, rather than an inflated visibility count.
+Your website already explains the entity well, but the brand or entity rarely appears in the answers you’ve reviewed. More of the same content may not help.
 
-## 4. Which coverage matters most? Weighted coverage comparison
+Check whether the strongest passage is easy to quote, sits on the right page and has appropriate evidence behind it. Then review internal links, third-party support and the sources reinforcing competitors. The issue may involve retrieval, authority, page positioning or a weak brand association rather than content volume.
 
-A simple mention count can make a weak page look complete. A weighted coverage comparison gives more value to the entities that matter to the buyer and to passages that explain them properly.
+## Stage 3: Investigate competitor associations and supporting evidence
 
-Base the weighting on:
+A coverage gap tells you where to look. It doesn’t yet tell you why a competitor owns the association or what your team should change. This stage adds the brand, recommendation and source context needed to make that decision.
 
-- **Importance to the buyer question:** A factor that affects the decision should count more than a supporting term.
-- **Depth of explanation:** A complete explanation should carry more weight than a passing mention.
-- **Supporting evidence:** A claim backed by relevant proof should count more than an unsupported statement.
-- **Page placement:** Coverage on a page that matches the buyer’s intent should carry more weight than copy buried on a loosely related page.
-- **Internal links:** Relevant links between primary and supporting pages should strengthen the assessment.
-- **Clarity of the brand relationship:** The passage should show how the entity connects to the brand and the buyer’s need.
+### Entity importance versus coverage
 
-This model helps you separate two situations that need different responses.
+Use entity importance versus coverage as a decision tool, not simply a reporting graphic. It helps you compare how well your website covers an entity with how strongly that entity appears in the AI answers you’ve observed.
 
-### Strong AI prevalence, weak website coverage
-
-When an entity appears repeatedly in answers but has weak coverage on the client’s site, the website may lack evidence the AI system can use. The right response might be a clearer passage, stronger proof, a better page owner or focused supporting content.
-
-Choose the smallest change that can meet the buyer’s need. This prevents every gap from becoming a new-content request and helps the content team estimate the work more accurately.
-
-### Strong website coverage, weak AI presence
-
-If the website already explains the entity well, publishing more of the same is unlikely to be the best first step. Check whether the strongest passage is easy to quote, sits on the right page and has enough evidence behind it. Review internal links, external support and the way competing sources explain the same entity.
-
-This is where the weighted comparison becomes useful in client reporting. It shows that the website may not have a content volume problem. The issue could instead be retrieval, authority, page positioning or the strength of the brand association.
-
-**Methodological caveat:** Scores are directional rather than proof of causation. Any measured implementation must document how answers were collected, how entities were identified, how website coverage was scored and how weighting was applied. Strong coverage can improve the evidence available to AI systems, but it doesn’t prove causation or guarantee inclusion, recommendation or citation.
-
-## 5. Which brands own the association? Brand-to-entity association graph
-
-Covering an entity on your website doesn’t mean your brand will be associated with it in an AI answer. The brand-to-entity association graph, which serves as the entity relationship graph, shows where that difference has commercial importance.
-
-Place the buyer question at the centre. Connect it to entities such as citation tracking, competitor monitoring, answer volatility and recommended versus mentioned. Then connect those entities to the client, Competitor A and Competitor B based on the relationships found in the answer set.
-
-::figure ec01-graph
-
-### Competitor-owned associations
-
-These are important entities that answers repeatedly connect with a competitor. Inspect the supporting evidence before deciding how to respond. The association might come from the competitor’s website, repeated mentions in answers, reviews, comparison pages, industry sources or cited passages that make the relationship clear.
-
-Your job isn’t to copy the competitor’s position. Work out why the association exists, then decide whether the client has credible evidence and a distinct position worth building.
-
-### Client-covered but unassociated entities
-
-This can be a frustrating result for a content team. The copy exists, but the brand still isn’t connected to the entity in the answers you’ve reviewed.
-
-Look at the exact passage with the page owner. It may be vague, divided across several sections, unsupported or placed somewhere a buyer wouldn’t expect to find it. Record the issue clearly in the handover so the writer knows whether to rewrite, combine or move the evidence.
-
-### Unowned entities
-
-Some entities matter to the buyer question without being strongly associated with any of the brands you’ve observed. That may offer an opening, but only if the entity supports qualified demand and the client can discuss it credibly.
-
-Don’t create more work just because the space appears empty. Confirm its commercial relevance, choose the right page and agree what evidence the client can provide.
-
-### Negative or ambiguous associations
-
-A frequent association isn’t always a positive result. The answer may be critical, qualified or unclear. It may also connect the brand with a context the client doesn’t want to pursue.
-
-Read the surrounding wording before reporting frequency as a success measure. Include sentiment and claim context in the analyst’s notes so account teams can explain the finding accurately.
-
-### Decisions supported by the graph
-
-Use the graph to decide whether to protect an existing association, build a missing one, challenge a competitor’s position with better evidence or ignore an association that isn’t commercially relevant. This turns the visual into a practical way to prioritise work.
-
-## 6. Is the brand merely present, or actually recommended? Mention, recommendation and citation funnel
-
-A single visibility total can hide the outcome that actually matters. A brand included in a list isn’t the same as a brand recommended for the buyer’s need. A cited website also isn’t necessarily the brand receiving the recommendation.
-
-Use these exact funnel stages:
-
-1. **Appeared in an answer**
-2. **Brand was mentioned**
-3. **Brand was presented as relevant**
-4. **Brand was recommended**
-5. **Brand website was cited**
-
-::figure ec01-funnel
-
-### Appeared in an answer
-
-The brand name may appear in a list, quotation, comparison or cited page. This confirms that it was present, but says little about its commercial value.
-
-### Brand was mentioned
-
-Read the wording around the brand name. A mention can be incidental, neutral, comparative, positive or negative. Your analyst should keep enough context for someone else to check the classification.
-
-### Brand was presented as relevant
-
-Relevance means the answer connects the brand with the buyer question or one of its important entities. This matters more than a simple mention because it can help the brand enter the buyer’s consideration set.
-
-### Brand was recommended
-
-A recommendation presents the brand as an option worth considering. Track the strength and context of the recommendation separately, particularly for questions close to a buying decision.
-
-### Brand website was cited
-
-A citation shows that a page on the brand’s website supplied evidence. It doesn’t mean the answer recommended that brand. The reverse can also happen, with a publisher, review site, industry platform or primary source supporting the recommendation.
-
-Report these stages separately. You’ll then know whether your team needs to improve basic inclusion, clarify the brand’s relevance, strengthen the case for recommendation or make the website a better source of evidence.
-
-[AI Brand Intelligence](/platform/ai-brand-intelligence/) can help you monitor these distinctions across repeated buyer questions by retaining answers, named brands and cited pages. Use that record to support the analysis rather than treating a single answer as a stable result.
-
-## 7. Do website coverage and AI presence agree? Entity importance versus coverage quadrant
-
-Two entities can have the same coverage score but require very different actions. The coverage-versus-AI-presence quadrant adds what happens in the answer to your assessment of the website.
-
-Its axes are:
+The axes are:
 
 - **Horizontal axis:** Website entity coverage, from weak to strong
 - **Vertical axis:** Presence in AI answers, from weak to strong
@@ -263,117 +173,190 @@ Its axes are:
 
 ### Strong coverage, strong AI presence
 
-The website provides substantial evidence and the entity appears strongly in the answers you’ve observed. Protect the useful passages when updating the page, then check which brand benefits from the association. The entity may be visible while a competitor receives the recommendation.
-
-Monitor changes in cited pages, third-party sources and relevant internal links. This is maintenance work, not an automatic reason to add more copy.
+The website provides substantial evidence and the entity appears strongly in the answers. Protect useful passages when updating the page, then check which brand benefits from the association. The entity may be visible while a competitor receives the recommendation.
 
 ### Strong coverage, weak AI presence
 
-This is often the most useful quadrant because it challenges the assumption that more content will solve the problem.
-
-The gap may come from passages that are difficult to quote, poor page positioning, limited authority, weak third-party support or a mismatch between the page and the buyer question. The evidence may also be spread across several sections that don’t make sense when read separately.
-
-Start by finding the cause. If necessary, rewrite the main explanation as a self-contained passage, strengthen the evidence, confirm which page should own the topic and inspect the external sources supporting competitors. This can save the content team from producing another page when content volume isn’t the real issue.
+The website appears to cover the entity well, but that evidence isn’t reflected in the answers. Investigate page positioning, quotability, authority, third-party support and the match between the page and the buyer question before commissioning more content.
 
 ### Weak coverage, strong AI presence
 
-The entity matters in the answers you’ve observed, but the client provides little evidence. Add it to the most appropriate existing page, explain its role in the buyer’s decision and connect it to the brand where that relationship is genuine.
-
-Only create supporting content when the subject needs more depth than the main page can provide without losing focus.
+The entity matters in the answers, but your site provides little useful evidence. Add it to the most appropriate existing page and explain its relevance to the buyer. Create supporting content only when the topic needs more depth than the primary page can provide.
 
 ### Weak coverage, weak AI presence
 
-Low website coverage and low presence in answers don’t automatically signal an opportunity. Confirm that the entity matters to the buyer and supports the client’s commercial priorities before assigning work.
+Don’t assume this is an opportunity. Confirm that the entity matters to the buyer and supports a commercial priority before assigning work. Monitoring may be more sensible than adding another item to the roadmap.
 
-Monitoring may be the right response. Avoid filling the roadmap with pages about concepts that appear occasionally but contribute little to qualified demand.
+### Entity relationship graph
 
-## 8. Whose evidence supports the answer? Citation-source network
+Website coverage doesn’t guarantee that an AI answer will connect the entity with your brand. An entity relationship graph shows which brands currently benefit from the relationships found in the answer set.
 
-Improving the client’s website won’t fix every AI visibility gap. If publishers, review sites or industry sources repeatedly support competitors, the answer may rely on a wider evidence network beyond the client’s own domain.
+Place the buyer question at the center. Connect it to entities such as citation tracking, competitor monitoring, answer volatility and recommended versus mentioned. Then connect those entities to the client, Competitor A and Competitor B.
 
-Map the network in this order:
+::figure ec01-graph
 
-**Buyer question → AI engine → cited page → quoted entity → associated brand**
+Read the graph in four ways:
+
+- **Competitor-owned:** Answers repeatedly connect an important entity with a competitor. Inspect the evidence supporting that relationship before deciding how to respond.
+- **Client-covered but unassociated:** Your website discusses the entity, but the observed answers don’t connect it clearly with your brand. The passage may be vague, unsupported, fragmented or on the wrong page.
+- **Unowned:** The entity matters to the buyer question but isn’t strongly associated with any observed brand. This may be an opportunity if it supports qualified demand and your brand has credible evidence.
+- **Negative or ambiguous:** The brand appears in a critical, qualified or unclear context. Read the surrounding wording before treating frequency as success.
+
+Use the graph to decide whether to protect an existing association, build a credible missing one, challenge a competitor’s position with better evidence or ignore an association that doesn’t support your commercial priorities.
+
+### Recommendation and citation context
+
+A single visibility total can hide the outcome that matters. Use these funnel stages to show how the brand appears:
+
+1. Appeared in an answer
+2. Brand was mentioned
+3. Brand was presented as relevant
+4. Brand was recommended
+5. Brand website was cited
+
+::figure ec01-funnel
+
+The distinction changes the action you assign. If the brand is mentioned but not presented as relevant, the issue may involve a weak connection to the buyer’s need. If it’s relevant but not recommended, inspect the comparison criteria, differentiation and supporting proof. If the website is cited but another brand is recommended, find out which claim your page supports and which evidence supports the competitor.
+
+AI & Brand Intelligence can help your team monitor these distinctions across repeated buyer questions by retaining answers, named brands and cited pages. Use the record as evidence for investigation rather than treating one answer as a stable result.
+
+### Citation-source evidence
+
+Website changes won’t solve every association gap. Publishers, review sites, industry platforms and primary sources may provide the evidence that repeatedly supports a competitor.
+
+Map the evidence in this order:
+
+Buyer question → AI engine → cited page → quoted entity → associated brand
 
 ::figure ec01-sources
 
-### Client website
+Review the main source groups:
 
-A client page may provide a useful explanation without creating a strong association between the entity and the brand. Check what the answer takes from the page and which brand ultimately receives the recommendation.
+- **Client website:** Check what the answer takes from the page and which brand ultimately benefits.
+- **Competitor websites:** Compare the cited passage with your equivalent, focusing on buyer intent, evidence and clarity rather than word count.
+- **Publishers and review sites:** These sources may shape the category and connect competitors with the criteria buyers use.
+- **Industry platforms:** Their terminology and category relationships can reinforce particular brand associations.
+- **Institutions or primary sources:** These sources may establish facts without recommending a brand, but they can still strengthen the wider evidence chain.
 
-If the wrong client page is cited, review the page’s purpose, internal links and competing content before requesting a rewrite.
+Inspect the passage, not only the domain. For each important citation, capture the supporting passage, the claim extracted or summarized, the entity within that claim, the brand receiving the association and whether the source supports the answer accurately.
 
-### Competitor websites
+Assign the finding to the right owner. A weak on-site explanation belongs with content. Repeated support from review sites may belong with the reviews or partnerships owner. Gaps involving industry commentary, research or external corroboration may need digital PR or another authority-building activity.
 
-Competitor pages can strengthen an association directly when they provide clear explanations or specific, well-supported claims. Compare the cited passage with the client’s equivalent. Focus on the buyer’s intent, where the evidence appears and how well it supports the claim, rather than comparing word counts.
+For wider keyword, competitor and cluster-gap work, use the [Competitive Landscape guide](/knowledge-base/intelligence/competitive-landscape/). It helps you understand the broader search landscape, while citation-source analysis shows what evidence appears inside AI answers and which brands benefit from it.
 
-### Publishers and review sites
+## Stage 4: Determine the right intervention
 
-These sources can shape how a category is described and connect brands with the criteria buyers use. If they repeatedly support competitors, pass the finding to the team responsible for reviews, partnerships, research or PR. Don’t leave it as a general content recommendation that nobody owns.
+By this point, you should know which entities matter, which brands are associated with them and what evidence supports the observed answers. The next step is to decide whether the issue belongs with content, authority building, page positioning or technical website work.
 
-### Industry platforms
+### Page-level distribution
 
-Industry platforms may reinforce terminology, category relationships and brand associations. Review how their wording influences the answer and whether the client has a credible way to contribute evidence.
+Useful evidence can lose its impact when it’s spread across several pages, repeated without a clear owner or buried on a URL that serves another purpose.
 
-### Institutions or primary sources
+Review whether the evidence is:
 
-Primary sources can establish a fact or explain why an entity matters without recommending a brand. They still strengthen the evidence chain, so record the claim they support and the brand that benefits from it.
-
-### Inspect the passage, not just the domain
-
-For every important citation, capture:
-
-- The passage supporting the answer
-- The claim extracted or summarised
-- The entity within that claim
-- The brand receiving the association
-- Whether the source supports the answer accurately
-- Whether it remains aligned with the question
-
-This gives your content, authority and account teams a shared evidence record. It also shows whether competitors rely on their own websites, third parties or a combination of both.
-
-For wider keyword, competitor and cluster-gap discovery, use the [Competitive Landscape guide](/knowledge-base/intelligence/competitive-landscape/). That work maps the broader search landscape, while citation analysis explains what appears inside AI answers and which sources support it.
-
-## 9. Is the evidence on the right page? Page-level distribution
-
-Useful evidence can lose its impact when it’s divided across several pages or buried on a page that serves a different purpose. Give each important entity a clear page owner.
-
-A primary page can establish the brand’s position, while a supporting page provides more detail where needed. Connect them with relevant internal links instead of repeating the same explanation on both pages.
-
-Check whether the evidence is:
-
-- On the wrong page
-- Fragmented across weak passages
-- Repeated without a clear owner
+- Concentrated on a clear primary page
+- Fragmented across several weak passages
+- Duplicated without a clear page owner
 - Missing from the primary page
+- Sitting on the wrong URL
 - Isolated from useful supporting content
-- Cited from an outdated or poorly aligned page
+- Being cited from an outdated or poorly aligned page
 
-If the wrong page is cited, improve its positioning, structure and internal links before adding another URL. Record the chosen page owner in the content handover so future updates don’t create the same conflict again.
+Choose a primary page to own the main explanation and the brand’s position. Supporting pages can add detail where the buyer needs it, but they should connect to the primary page through relevant internal links rather than repeating the same explanation.
 
-## 10. What should you do next? Diagnosis-led recommended action table
+If the wrong page is cited, review its purpose, structure, positioning and internal links before creating another URL. A new page should only be added when the topic has a distinct purpose and needs more depth than the primary page can provide.
 
-The analysis only becomes useful when each finding leads to a proportionate action. Don’t send every entity gap to the content team. Match the response to the available evidence, the buyer question and the likely commercial value.
+Record the chosen page owner in the handover. This gives the content and website teams a clear decision and reduces the risk of future updates recreating the same overlap.
+
+### Recommended action table
+
+The analysis becomes useful when each diagnosis leads to a proportionate response. Don’t send every gap to the content team. Match the action to the evidence, buyer question and likely commercial value.
+
+**Illustrative data, not measured client performance.**
 
 | Diagnosis | Evidence to inspect | Response | Intended outcome | Priority |
 |---|---|---|---|---|
-| Entity absent from website | AI-answer prevalence, buyer-question relevance, competitor coverage, cited passages | Add it to the appropriate existing page | Establish relevant website evidence without creating unnecessary content | Prioritise by entity importance and buyer relevance |
-| Entity covered but not clearly explained | Existing copy, headings, surrounding context, supporting claims, cited-page suitability | Create a self-contained answer passage | Make the entity relationship specific, supported, retrievable and quotable | Prioritise when the entity is important but the current explanation is ambiguous |
-| Brand mentioned but not recommended | Answer wording, comparison criteria, proof, differentiation, third-party evidence | Strengthen proof, differentiation and evidence | Move from incidental visibility towards clear relevance and recommendation | Prioritise for commercially important buyer questions |
-| Competitors reinforced by third parties | Publishers and review sites, industry platforms, institutions or primary sources, competitor citation patterns | Pursue reviews, comparisons, research and PR | Build independent corroboration for the client’s brand-to-entity association | Prioritise when third-party evidence repeatedly supports competitors |
-| Wrong page cited | Cited-page intent, page structure, internal links, competing pages, content overlap | Improve internal linking and page positioning | Help the most appropriate page become the clearest source for the entity and question | Prioritise when the cited page is weak, outdated or poorly aligned |
-| No suitable page exists | Search intent, existing page roles, content overlap, depth required, internal-link opportunities | Create focused supporting content | Provide sufficient depth without weakening or overloading the primary page | Prioritise only when the subject has a distinct purpose and can’t be covered effectively elsewhere |
+| Entity absent from website | AI-answer prevalence, buyer-question relevance, competitor coverage, cited passages | Add it to the appropriate existing page | Establish relevant website evidence without creating unnecessary content | Prioritize by entity importance and buyer relevance |
+| Entity covered but not clearly explained | Existing copy, headings, surrounding context, supporting claims, cited-page suitability | Create a self-contained answer passage | Make the entity relationship specific, supported, retrievable and quotable | Prioritize when the entity is important but the current explanation is ambiguous |
+| Brand mentioned but not recommended | Answer wording, comparison criteria, proof, differentiation, third-party evidence | Strengthen proof, differentiation and evidence | Move from incidental visibility toward clear relevance and recommendation | Prioritize for commercially important buyer questions |
+| Competitors reinforced by third parties | Publishers and review sites, industry platforms, institutions or primary sources, competitor citation patterns | Pursue reviews, comparisons, research and PR | Build independent corroboration for the client’s brand-to-entity association | Prioritize when third-party evidence repeatedly supports competitors |
+| Wrong page cited | Cited-page intent, page structure, internal links, competing pages, content overlap | Improve internal linking and page positioning | Help the most appropriate page become the clearest source for the entity and question | Prioritize when the cited page is weak, outdated or poorly aligned |
+| No suitable page exists | Search intent, existing page roles, content overlap, depth required, internal-link opportunities | Create focused supporting content | Provide sufficient depth without weakening or overloading the primary page | Prioritize only when the subject has a distinct purpose and can’t be covered effectively elsewhere |
 
-### How to prioritise the recommendations
+The table gives your team a starting point, not an automatic answer. Review the evidence behind each diagnosis and choose the smallest credible intervention that addresses the actual gap.
 
-Start with buyer questions connected to qualified demand. Within those questions, prioritise entities that appear repeatedly, influence the decision and reveal a clear gap in the client’s evidence or brand associations.
+## Stage 5: Prioritize and assign the work
 
-Next, consider the work involved. Rewriting a passage, adding stronger proof or improving an internal link may create a clearer evidence path without the cost of a new page. When third-party sources consistently support competitors, assign the action to the relevant reviews, research or PR owner instead of adding another item to the content queue.
+Not every finding deserves immediate action. Prioritize the work using:
 
-Your final handover should name the buyer question, entity, affected page, supporting evidence, recommended change and owner. It should also state what you’ll monitor afterwards: appearance, relevance, recommendation, citation or source selection. This gives the client a clear reason for the work and a practical way to review the result.
+- The commercial importance of the buyer question
+- The importance of the entity to the buyer’s decision
+- The strength and consistency of the evidence
+- The likely effect of addressing the gap
+- The implementation effort involved
+- Your team’s available capacity
 
-Entity coverage isn’t an instruction to force every concept onto every page. It helps you decide which evidence is missing, which associations matter and where changes to the website won’t be enough.
+Start with buyer questions connected to qualified demand. Within those questions, prioritize entities that appear repeatedly, influence the decision and reveal a clear gap in website evidence, brand association or third-party support.
 
-Choose one commercially important buyer question and run the five-step workflow before expanding the analysis. Track the entities, brands and sources that appear, inspect the passages behind them, then assign the smallest credible action to the right team.
+Then assign the work to the team that can address the diagnosis:
 
-**Track which brands, entities and sources appear across important buyer questions, then identify the website, content and authority gaps behind the result.**
+- Content work goes to the relevant content owner.
+- External corroboration goes to the appropriate PR, reviews, research or partnerships owner.
+- Technical, internal-linking or page-positioning work goes to the appropriate search or website owner.
+
+A focused rewrite, a stronger proof point or a better internal link may create a clearer evidence path without the cost of producing a new page. If third-party sources repeatedly support competitors, don’t leave the finding as a vague content recommendation. Assign it to the person responsible for building that external support.
+
+Your analyst’s handover should include:
+
+- The buyer question
+- The relevant entity
+- The affected page
+- The supporting evidence
+- The recommended change
+- The named owner
+- The measure to review afterwards
+
+This gives the marketing manager enough information to review the recommendation, judge the effort and approve the work.
+
+## Stage 6: Create the work and monitor what changes
+
+Once the action is approved, turn it into a clear piece of work with an owner, scope and follow-up measure. Monitor the outcome that matches the diagnosis rather than relying on one overall visibility number.
+
+Depending on the action, track changes in:
+
+- Appearance in relevant answers
+- Presentation as relevant to the buyer question
+- Recommendation context
+- Website citation
+- Source selection
+
+Searchscope can support different parts of this workflow:
+
+- AI & Brand Intelligence supports repeated buyer-question analysis and the tracking of brands, recommendations and citations.
+- Analyzers can support investigation of relevant website and content gaps where applicable.
+- Strategic Advisor can help your team interpret findings and develop recommendations.
+- Searchscope Agent runs the analysis as a plan of steps, then writes the brief, the draft and the worksheet once you approve them.
+- Content Studio holds the brief and the draft for your team to review and edit, and the worksheet lists the recommended changes.
+
+Your team still needs to decide whether an entity matters, assess the quality of the evidence and choose an intervention that fits the buyer question and commercial priority. The purpose of the workflow is to make the decision more informed and the response more proportionate.
+
+## What an entity coverage analysis should produce
+
+A completed analysis should give your team:
+
+- Identified entity gaps
+- Competitor association analysis
+- Citation-source findings
+- Affected website pages
+- Prioritized recommendations
+- Assigned owners and follow-up measurements
+
+This is what turns monitoring into work a marketing team can review, approve and deliver. Instead of receiving a report that simply says a competitor is more visible, you get a defined gap, supporting evidence, an affected page or source, and a practical next step.
+
+## Start with one buyer question
+
+Choose one commercially important buyer question and complete the full workflow before expanding the analysis. Identify the entities and associations, inspect the supporting passages, agree the smallest credible action and assign it to the right owner.
+
+Then monitor the outcome that action was intended to influence. That may be appearance, relevance, recommendation, citation or a change in the sources selected. The result will help you decide whether to refine the intervention, broaden the work or focus elsewhere.
+
+**Want to see how your brand appears across important buyer questions? Explore Searchscope’s [AI & Brand Intelligence](/platform/ai-brand-intelligence/) capabilities and [join the beta program](/beta/).**

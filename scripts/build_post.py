@@ -166,6 +166,9 @@ def render(body):
         elif block.startswith("::screenshot "):
             flush()
             out.append(screenshot(block, figs))
+        elif block.startswith("::video "):
+            flush()
+            out.append(video(block))
         elif all(line.strip().startswith("|") for line in block.split("\n")):
             flush()
             out.append(table(block, headings[-1][1] if headings else "Table"))
@@ -329,13 +332,63 @@ def screenshot(block, counter):
          counter[0], text(fields["caption"]), text(fields["label"]))
 
 
+VIDEO_FIELDS = {"poster", "captions", "caption", "label", "length"}
+
+
+def video(block):
+    """A narrated video with its own controls (the demonstration in a how-to
+    post):
+
+        ::video /blog/<slug>/demo.mp4 1920x1080
+        poster: /blog/<slug>/demo.jpg
+        captions: /blog/<slug>/demo.vtt     (optional)
+        caption: What the video shows.
+        label: Real data
+        length: 5 min 22                     (optional)
+
+    Unlike a motion figure it has sound, so it never plays by itself: the
+    reader presses play. It isn't numbered as a figure. The video is styled
+    inline (the same rule .pshot img has), because the shared CSS block has to
+    stay identical across post pages."""
+    lines = block.split("\n")
+    head = lines[0][len("::video "):].split()
+    if len(head) != 2 or not re.fullmatch(r"\d+x\d+", head[1]):
+        raise SystemExit("::video needs a file path and WIDTHxHEIGHT: %s" % lines[0])
+    src, (width, height) = head[0], head[1].split("x")
+    fields = {}
+    for line in lines[1:]:
+        key, sep, value = line.partition(":")
+        key = key.strip()
+        if not sep or key not in VIDEO_FIELDS:
+            raise SystemExit("::video %s: can't read %r (fields: %s)" % (src, line, ", ".join(sorted(VIDEO_FIELDS))))
+        fields[key] = value.strip()
+    missing = {"poster", "caption", "label"} - set(fields)
+    if missing:
+        raise SystemExit("::video %s is missing %s" % (src, ", ".join(sorted(missing))))
+    for path in [src, fields["poster"]] + ([fields["captions"]] if "captions" in fields else []):
+        if not os.path.exists(os.path.join(ROOT, "holding", path.lstrip("/"))):
+            raise SystemExit("::video: no file at holding%s" % path)
+    attr = lambda t: html.escape(t, quote=True)
+    track = ('<track kind="captions" src="%s" srclang="en" label="English">' % attr(fields["captions"])) if "captions" in fields else ""
+    tag = "Video" + ((" · " + html.escape(fields["length"])) if "length" in fields else "")
+    return (
+        '<figure class="pshot pshot--visual">'
+        '<video controls playsinline preload="metadata" width="%s" height="%s" poster="%s" aria-label="%s" '
+        'style="display:block;width:100%%;height:auto;background:#121110">'
+        '<source src="%s" type="video/mp4">%s</video>'
+        '<figcaption class="pshot__cap"><span class="pshot__fig">%s</span><p>%s</p>'
+        '<span class="pshot__demo">%s</span></figcaption></figure>'
+    ) % (width, height, attr(fields["poster"]), attr(fields["caption"]), attr(src), track, tag,
+         inline(fields["caption"]), html.escape(fields["label"]))
+
+
 def word_count(body):
     """Whitespace-split the markdown body, which is what the original
     generator did. Verified against the wordCount in all eight existing
     product-update pages, so a rebuild never silently reprices a read time.
     A ::screenshot block isn't counted: it was never in the body the pages
     were counted from."""
-    blocks = [b for b in re.split(r"\n\s*\n", body) if not b.strip().startswith("::screenshot ")]
+    blocks = [b for b in re.split(r"\n\s*\n", body) if not b.strip().startswith(("::screenshot ", "::video "))]
     # A table's pipes and |---| row aren't words (no post had a table when
     # the counts above were checked, so this moves none of them).
     text = "\n\n".join(blocks)
