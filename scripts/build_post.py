@@ -532,11 +532,14 @@ def build(slug):
         '"author":{"@type":"Person","name":"%s","url":"%s/blog/author/%s/"},'
         '"publisher":{"@type":"Organization","name":"Searchscope","url":"%s/"},'
         '"keywords":"%s","articleSection":"%s","wordCount":%d,"timeRequired":"PT%dM",'
-        '"inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"%s"},"url":"%s"}'
+        '"inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"%s"},"url":"%s"%s}'
     ) % (j(title), j(desc), date, date, j(meta["author"]), SITE,
          author_slug(meta["author"]), SITE,
          j(", ".join([meta["category"]] + tag_list(meta))), j(meta["category"]),
-         words, minutes, url, url)
+         words, minutes, url, url,
+         # the share card is the article's image (build_og.py makes it)
+         ',"image":"%s/brand/og/og-blog-%s-1200x627.png"' % (SITE, slug)
+         if os.path.exists(os.path.join(ROOT, "holding", "brand", "og", "og-blog-%s-1200x627.png" % slug)) else "")
 
     share_title = esc_title  # the live pages leave the spaces alone
     share = (
@@ -661,6 +664,9 @@ def build(slug):
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(page)
+    # the page's structured data is read off the page, so it follows every build
+    import build_schema
+    build_schema.main([os.path.join(out_dir, "index.html")])
 
     return {"slug": slug, "title": title, "description": desc, "date": date,
             "author": meta["author"], "category": meta["category"],
