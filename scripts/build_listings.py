@@ -82,10 +82,21 @@ def pills(post):
             'position:relative;z-index:1">%s%s</div>') % (category, tags)
 
 
-def card(post, li):
+def card_image(post, eager=False):
+    """The post's share image (the og:image build_post.py points at), for the
+    top of a blog index card. Empty if the image hasn't been made yet. The
+    title sits right under it, so the image is decorative: empty alt."""
+    name = "og-blog-%s-1200x627.png" % post["slug"]
+    if not os.path.exists(os.path.join(ROOT, "holding", "brand", "og", name)):
+        return ""
+    return ('\n          <img class="mcard__img" src="/brand/og/%s" alt="" width="1200" height="627"'
+            ' loading="%s" decoding="async">') % (name, "eager" if eager else "lazy")
+
+
+def card(post, li, image=""):
     e = lambda s: html.escape(s, quote=True)
     return (
-        '        %s\n'
+        '        %s%s\n'
         '          %s\n'
         '          <h2 class="mcard__t"><a href="/blog/%s/">%s</a></h2>\n'
         '          <p class="mcard__d">%s</p>\n'
@@ -96,7 +107,7 @@ def card(post, li):
         '            <time datetime="%s">%s</time>\n'
         '          </p>\n'
         '        </li>'
-    ) % (li, pills(post), post["slug"], e(post["title"]),
+    ) % (li, image, pills(post), post["slug"], e(post["title"]),
          e(post["description"]), e(post["author"]), post["minutes"],
          post["date"], pretty_date(post["date"]))
 
@@ -126,9 +137,11 @@ def replace_grid(path, grid_html, grid="postgrid", closer="</ul>"):
 
 def blog_index(posts):
     field_notes = [p for p in posts if p["category"] != UPDATES]
+    # The first row is above the fold, so its images load straight away.
     cards = [card(p, '<li class="mcard" data-cats="%s">'
-                  % "|".join([p["cat_slug"]] + [cat_slug(t) for t in p["tags"]]))
-             for p in field_notes]
+                  % "|".join([p["cat_slug"]] + [cat_slug(t) for t in p["tags"]]),
+                  card_image(p, eager=i < 2))
+             for i, p in enumerate(field_notes)]
     path, page = replace_grid(os.path.join(ROOT, "holding", "blog", "index.html"),
                               "\n".join(cards))
     # Every tag in use gets a filter pill on the rail, after the category pills.

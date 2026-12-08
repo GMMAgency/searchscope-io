@@ -457,6 +457,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
     color:var(--ink); }
   .posthead--dark .container { --accent:var(--accent-ink); }
+  /* In the dark band --accent is white, so the global ::selection (accent
+     background, accent-ink text) would be white on white. Invert it here. */
+  .posthead--dark ::selection { background:var(--accent-ink); color:var(--accent-deep); }
+  /* The blog index card leads with the post's share image (build_og.py),
+     bled to the card's edges. Only the blog index renders it (build_listings.py). */
+  .mcard__img { display:block; width:calc(100% + 2 * var(--space-l)); max-width:none;
+    height:auto; aspect-ratio:1200 / 627; object-fit:cover; background:var(--accent);
+    margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-m);
+    border-bottom:1px solid var(--hairline);
+    border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; }
   /* A table in an essay (a markdown table in posts/<slug>.md). Hairlines,
      mono column heads, row heads in ink. On a phone it scrolls inside its
      own box, so the page never scrolls sideways. */
