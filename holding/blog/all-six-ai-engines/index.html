@@ -480,6 +480,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .pshot--motion .pshot__play { display:none; }
     .pshot--motion .pshot__still { display:block; }
   }
+  /* A card's art: the post's share image across the top, out to the card's
+     edges. The card has no overflow clip (its pills and overlay link need
+     none), so the image rounds its own top corners, one pixel inside the
+     card's border. */
+  .mcard__art { display:block; width:calc(100% + 2 * var(--space-l)); max-width:none; height:auto; aspect-ratio:1200 / 627; margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-l); border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; border-bottom:1px solid var(--hairline); background:var(--accent); object-fit:cover; }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1239,6 +1244,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="more__h reveal">More posts</h2>
       <ul class="moregrid">
 <li class="mcard reveal" style="--reveal-delay:60ms">
+          <img class="mcard__art" src="/brand/og/og-blog-page-experience-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/page-experience/">Page Experience</a></h2>
           <p class="mcard__d">See which technical issues matter, whether Google has indexed the page, and how it performs. Page Experience brings the checks together without making you join the dots across three tools.</p>
@@ -1249,6 +1255,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <time datetime="2026-09-02">September 2, 2026</time>
           </p>
         </li>        <li class="mcard reveal" style="--reveal-delay:130ms">
+          <img class="mcard__art" src="/brand/og/og-blog-brand-name-variants-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/brand-name-variants/">Names you weren&#x27;t getting credit for</a></h2>
           <p class="mcard__d">AI engines rarely use a brand name in exactly the same way every time. Searchscope finds missed name variants and lets you approve them before they affect your reporting.</p>
@@ -1259,6 +1266,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <time datetime="2026-08-22">August 22, 2026</time>
           </p>
         </li>        <li class="mcard reveal" style="--reveal-delay:200ms">
+          <img class="mcard__art" src="/brand/og/og-blog-content-planner-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/content-planner/">The Content Planner</a></h2>
           <p class="mcard__d">The Content Planner builds an SEO and PR plan from the data already in Searchscope, then sends approved pieces into Content Studio with the context intact.</p>

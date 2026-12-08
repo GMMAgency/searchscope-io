@@ -463,6 +463,11 @@ ART_CSS = ART_CSS_START + """
     .pshot--motion .pshot__play { display:none; }
     .pshot--motion .pshot__still { display:block; }
   }
+  /* A card's art: the post's share image across the top, out to the card's
+     edges. The card has no overflow clip (its pills and overlay link need
+     none), so the image rounds its own top corners, one pixel inside the
+     card's border. */
+  .mcard__art { display:block; width:calc(100% + 2 * var(--space-l)); max-width:none; height:auto; aspect-ratio:1200 / 627; margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-l); border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; border-bottom:1px solid var(--hairline); background:var(--accent); object-fit:cover; }
   """ + ART_CSS_END
 
 

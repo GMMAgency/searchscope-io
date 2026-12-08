@@ -82,10 +82,23 @@ def pills(post):
             'position:relative;z-index:1">%s%s</div>') % (category, tags)
 
 
+def card_art(post):
+    """The post's share image (build_og.py makes one per post) across the top of
+    its card (Ray, 8 Dec 2026). It says the title already, and the card's own
+    heading is the link, so it is decoration: empty alt, no link of its own.
+    The card's overlay link covers it. A post with no image yet gets no art."""
+    name = "og-blog-%s-1200x627.png" % post["slug"]
+    if not os.path.exists(os.path.join(ROOT, "holding", "brand", "og", name)):
+        return ""
+    return ('          <img class="mcard__art" src="/brand/og/%s" width="1200" height="627" '
+            'alt="" loading="lazy" decoding="async">\n') % name
+
+
 def card(post, li):
     e = lambda s: html.escape(s, quote=True)
     return (
         '        %s\n'
+        '%s'
         '          %s\n'
         '          <h2 class="mcard__t"><a href="/blog/%s/">%s</a></h2>\n'
         '          <p class="mcard__d">%s</p>\n'
@@ -96,7 +109,7 @@ def card(post, li):
         '            <time datetime="%s">%s</time>\n'
         '          </p>\n'
         '        </li>'
-    ) % (li, pills(post), post["slug"], e(post["title"]),
+    ) % (li, card_art(post), pills(post), post["slug"], e(post["title"]),
          e(post["description"]), e(post["author"]), post["minutes"],
          post["date"], pretty_date(post["date"]))
 
