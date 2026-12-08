@@ -761,12 +761,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
      category rail centered above the grid. */
   .bloghead { font-size:calc(var(--step-3) * 1.2); line-height:1.08;
     letter-spacing:-0.025em; margin:0 0 var(--space-m); }
-  /* The index opens on the posts' dark band (Ray, 8 Dec 2026), so the blog's own page and a post start the same way.
-     The head sits in the band without the strip's bottom margin, and the filter rail starts the section below it. */
-  .posthead .strip__head { margin-bottom:0; }
-  .posthead .bloghead { margin-bottom:var(--space-s); }
-  .posthead + .section { padding-top:var(--space-xl); }
-  .posthead + .section .catrail { margin-top:0; }
   .catrail { display:flex; flex-wrap:wrap; gap:.45rem; justify-content:center;
     margin:var(--space-xl) 0 0; align-items:center; }
   /* The divider and the one pill that leaves the page rather than filtering
@@ -1107,17 +1101,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </header>
 
 <main>
-  <section class="posthead bg-grid posthead--dark">
+  <section class="section">
     <div class="container">
       <div class="strip__head">
         <span class="eyebrow">Blog</span>
         <h1 class="bloghead">Notes from the team that builds Searchscope.</h1>
         <p class="strip__sub">Writing on search systems, algorithm updates, AI search and search data, from the team that builds Searchscope.</p>
       </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container">
       <div class="catrail" data-filter="true"
            role="group" aria-label="Filter posts by category"><button class="tagpill tagpill--on" data-cat="all" type="button">All</button><a class="tagpill" data-cat="search-systems" href="/blog/category/search-systems/">Search Systems</a><a class="tagpill" data-cat="workflow" href="/blog/?category=workflow">Workflow</a><span class="catrail__s" aria-hidden="true"></span><a class="tagpill tagpill--out" href="/blog/category/product-updates/">Product Updates <span aria-hidden="true">&#8594;</span></a></div>
       <ul class="postgrid" data-postgrid>
