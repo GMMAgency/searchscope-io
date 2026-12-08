@@ -2,7 +2,6 @@
 title: Structural clarity is the new ranking factor.
 description: First we optimized for the algorithm. Then we learned to write for users. The third wave is structural, because search engines and AI systems now read your whole site as a system.
 pubDate: 2026-11-27
-pinned: true
 author: Ray Olaibi
 category: Search Systems
 draft: false

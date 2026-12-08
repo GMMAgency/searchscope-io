@@ -480,6 +480,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .pshot--motion .pshot__play { display:none; }
     .pshot--motion .pshot__still { display:block; }
   }
+  /* A card's art: the post's share image across the top, out to the card's
+     edges. The card has no overflow clip (its pills and overlay link need
+     none), so the image rounds its own top corners, one pixel inside the
+     card's border. */
+  .mcard__art { display:block; width:calc(100% + 2 * var(--space-l)); max-width:none; height:auto; aspect-ratio:1200 / 627; margin:calc(-1 * var(--space-l)) calc(-1 * var(--space-l)) var(--space-l); border-radius:calc(var(--radius-m) - 1px) calc(var(--radius-m) - 1px) 0 0; border-bottom:1px solid var(--hairline); background:var(--accent); object-fit:cover; }
   /* post artwork: end */
 </style><style>
   .snip .snipline { display:block; opacity:0; transform:translateY(6px);
@@ -1123,17 +1128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2 class="more__h">12 posts</h2>
       <ul class="postgrid">
         <li class="mcard">
-          <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
-          <h2 class="mcard__t"><a href="/blog/three-waves-of-seo/">Structural clarity is the new ranking factor.</a></h2>
-          <p class="mcard__d">First we optimized for the algorithm. Then we learned to write for users. The third wave is structural, because search engines and AI systems now read your whole site as a system.</p>
-          <p class="mcard__m">
-            <span>Ray Olaibi</span>
-            <span aria-hidden="true">&#183;</span><span>7 min read</span>
-            <span aria-hidden="true">&#183;</span>
-            <time datetime="2026-11-27">November 27, 2026</time>
-          </p>
-        </li>
-        <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-entity-coverage-ai-answers-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:var(--space-s);position:relative;z-index:1"><a class="tagpill" href="/blog/category/search-systems/">Search Systems</a><a class="tagpill" href="/blog/?category=workflow">Workflow</a></div>
           <h2 class="mcard__t"><a href="/blog/entity-coverage-ai-answers/">Entity Coverage in AI Search: Find the Gaps and Decide What to Fix</a></h2>
           <p class="mcard__d">See which topics AI associates with your competitors, how your website compares, and what to improve first.</p>
@@ -1145,6 +1140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-search-operating-model-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
           <h2 class="mcard__t"><a href="/blog/search-operating-model/">Search has changed. Its operating model should too.</a></h2>
           <p class="mcard__d">Search teams have more evidence than ever. The challenge is turning it into decisions that can be explained and delivered, then understanding what happened afterward.</p>
@@ -1156,6 +1152,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-three-waves-of-seo-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
+          <a class="tagpill" href="/blog/category/search-systems/">Search Systems</a>
+          <h2 class="mcard__t"><a href="/blog/three-waves-of-seo/">Structural clarity is the new ranking factor.</a></h2>
+          <p class="mcard__d">First we optimized for the algorithm. Then we learned to write for users. The third wave is structural, because search engines and AI systems now read your whole site as a system.</p>
+          <p class="mcard__m">
+            <span>Ray Olaibi</span>
+            <span aria-hidden="true">&#183;</span><span>7 min read</span>
+            <span aria-hidden="true">&#183;</span>
+            <time datetime="2026-11-27">November 27, 2026</time>
+          </p>
+        </li>
+        <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-page-experience-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/page-experience/">Page Experience</a></h2>
           <p class="mcard__d">See which technical issues matter, whether Google has indexed the page, and how it performs. Page Experience brings the checks together without making you join the dots across three tools.</p>
@@ -1167,6 +1176,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-brand-name-variants-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/brand-name-variants/">Names you weren&#x27;t getting credit for</a></h2>
           <p class="mcard__d">AI engines rarely use a brand name in exactly the same way every time. Searchscope finds missed name variants and lets you approve them before they affect your reporting.</p>
@@ -1178,6 +1188,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-all-six-ai-engines-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/all-six-ai-engines/">All six AI engines, live</a></h2>
           <p class="mcard__d">ChatGPT, Perplexity, Google AI Overviews, Google AI Mode, Claude and Gemini now run side by side. The differences between them are often more useful than the combined score.</p>
@@ -1189,6 +1200,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-content-planner-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/content-planner/">The Content Planner</a></h2>
           <p class="mcard__d">The Content Planner builds an SEO and PR plan from the data already in Searchscope, then sends approved pieces into Content Studio with the context intact.</p>
@@ -1200,6 +1212,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-send-to-studio-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/send-to-studio/">Send any strategist reply to Content Studio</a></h2>
           <p class="mcard__d">Send a Strategic Advisor reply into Content Studio without losing the conversation that produced it. The useful context comes with the task.</p>
@@ -1211,6 +1224,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-ai-visibility-overview-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/ai-visibility-overview/">A rebuilt AI visibility overview</a></h2>
           <p class="mcard__d">See how often your brand is named and cited, how much share of voice it holds, and where it appears inside the answer. Every metric shows the numbers behind it.</p>
@@ -1222,6 +1236,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-worksheets-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/worksheets/">Worksheets</a></h2>
           <p class="mcard__d">Turn any analyzer workspace into a working sheet with status, priority, notes and batch recommendations. Preview the output before you run it across the full set.</p>
@@ -1233,6 +1248,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-prompt-suggestions-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/prompt-suggestions/">Prompt suggestions from your own search data</a></h2>
           <p class="mcard__d">Build AI tracking prompts from the searches already bringing people to your site, then keep the ones that reflect real demand rather than a guessed prompt list.</p>
@@ -1244,6 +1260,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
         </li>
         <li class="mcard">
+          <img class="mcard__art" src="/brand/og/og-blog-demo-on-every-page-1200x627.png" width="1200" height="627" alt="" loading="lazy" decoding="async">
           <a class="tagpill" href="/blog/category/product-updates/">Product Updates</a>
           <h2 class="mcard__t"><a href="/blog/demo-on-every-page/">A demo on every page</a></h2>
           <p class="mcard__d">Seventeen narrated walkthroughs now sit on the screens they explain. When a page has a demo, you can watch it without leaving the work you&#x27;re doing.</p>
