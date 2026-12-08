@@ -440,6 +440,9 @@ ART_CSS = ART_CSS_START + """
     --hairline:color-mix(in oklab, var(--accent-ink) 18%, transparent);
     color:var(--ink); }
   .posthead--dark .container { --accent:var(--accent-ink); }
+  /* In the dark band --accent is white, so the global ::selection (accent
+     background, accent-ink text) would be white on white. Invert it here. */
+  .posthead--dark ::selection { background:var(--accent-ink); color:var(--accent-deep); }
   /* A table in an essay (a markdown table in posts/<slug>.md). Hairlines,
      mono column heads, row heads in ink. On a phone it scrolls inside its
      own box, so the page never scrolls sideways. */
