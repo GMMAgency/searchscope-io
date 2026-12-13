@@ -1,5 +1,5 @@
 ---
-title: "From signal to action: A search operating system in practice"
+title: "From signal to action: Connecting SEO insight to execution"
 description: How we investigate a page that's losing clicks and take the findings into a content brief, without switching between tools.
 pubDate: 2026-12-13
 author: Ray Olaibi

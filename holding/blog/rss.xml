@@ -6,9 +6,9 @@
     <atom:link href="https://searchscope.io/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Writing on search systems, algorithm updates, AI search and search data.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 21:53:29 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 21:57:28 +0000</lastBuildDate>
     <item>
-      <title>From signal to action: A search operating system in practice</title>
+      <title>From signal to action: Connecting SEO insight to execution</title>
       <link>https://searchscope.io/blog/signal-to-action/</link>
       <guid isPermaLink="true">https://searchscope.io/blog/signal-to-action/</guid>
       <description>How we investigate a page that&#x27;s losing clicks and take the findings into a content brief, without switching between tools.</description>
