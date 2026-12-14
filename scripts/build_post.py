@@ -197,6 +197,8 @@ def render(body):
     flush()
     if any("pshot--motion" in o for o in out):
         out.append(MOTION_SCRIPT)
+    if any("data-vplay" in o for o in out):
+        out.append(VIDEO_SCRIPT)
     return "\n".join(out), headings
 
 
@@ -265,6 +267,29 @@ def motion_figure(v, n, label):
         '</figure>'
     ) % (n, vid["width"], vid["height"], v["src"], alt, vid["webm"], vid["mp4"],
          v["srcMobile"], v["widthMobile"], v["heightMobile"], alt, n, inline(v["caption"]), label)
+
+
+# A big play button over the middle of a narrated video. Phones show only a small play control in the corner,
+# and on some a tap on the picture only shows the controls, so the video seemed not to work (Ray, 14 Dec 2026:
+# "video on this blog post and the prior don't work on mobile view"). One tap on the button plays it; the button
+# goes once the video plays and comes back if it is stopped at the start. Styled inline: the shared CSS block has
+# to stay identical across post pages.
+PLAY_BUTTON = (
+    '<button type="button" data-vplay aria-label="Play the video" style="position:absolute;left:50%;top:50%;'
+    'transform:translate(-50%,-50%);width:60px;height:60px;padding:0;border:0;border-radius:50%;'
+    'background:rgba(255,255,255,0.94);color:#121110;display:flex;align-items:center;justify-content:center;'
+    'cursor:pointer;-webkit-tap-highlight-color:transparent">'
+    '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>'
+)
+VIDEO_SCRIPT = (
+    "<script>(function(){Array.prototype.forEach.call(document.querySelectorAll('button[data-vplay]'),function(b){"
+    "var v=b.parentNode.querySelector('video');if(!v)return;"
+    "function hide(){b.style.display='none';}"
+    "function back(){if(v.paused&&v.currentTime<0.1)b.style.display='flex';}"
+    "b.addEventListener('click',function(){var p=v.play();if(p&&p.catch)p.catch(function(){b.style.display='flex';});hide();});"
+    "v.addEventListener('play',hide);v.addEventListener('playing',hide);v.addEventListener('emptied',back);});})();</script>"
+)
 
 
 # Plays a motion figure only while it is on screen, never on a phone or with
@@ -372,10 +397,10 @@ def video(block):
     track = ('<track kind="captions" src="%s" srclang="en" label="English">' % attr(fields["captions"])) if "captions" in fields else ""
     tag = "Video" + ((" · " + html.escape(fields["length"])) if "length" in fields else "")
     return (
-        '<figure class="pshot pshot--visual">'
+        '<figure class="pshot pshot--visual"><div style="position:relative">'
         '<video controls playsinline preload="metadata" width="%s" height="%s" poster="%s" aria-label="%s" '
         'style="display:block;width:100%%;height:auto;background:#121110">'
-        '<source src="%s" type="video/mp4">%s</video>'
+        '<source src="%s" type="video/mp4">%s</video>' + PLAY_BUTTON.replace("%", "%%") + '</div>'
         '<figcaption class="pshot__cap"><span class="pshot__fig">%s</span><p>%s</p>'
         '<span class="pshot__demo">%s</span></figcaption></figure>'
     ) % (width, height, attr(fields["poster"]), attr(fields["caption"]), attr(src), track, tag,
