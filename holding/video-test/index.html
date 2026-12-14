@@ -12,48 +12,60 @@
   h2 { font-size: 16px; margin: 28px 0 8px; }
   p { margin: 0 0 8px; }
   .sum { background: #16150f; color: #f5f5f3; border-radius: 10px; padding: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; }
-  .log { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin-top: 8px; font: 11px/1.45 ui-monospace, Menlo, monospace; max-height: 160px; overflow: auto; white-space: pre-wrap; }
+  .log { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin-top: 8px; font: 11px/1.45 ui-monospace, Menlo, monospace; max-height: 140px; overflow: auto; white-space: pre-wrap; }
   video { display: block; width: 100%; height: auto; background: #121110; }
 </style>
 </head>
 <body>
-<h1>Video test</h1>
-<p>Tap play on each of the three videos below and let each run for a few seconds. Then come back up here and take one screenshot of this dark box.</p>
+<h1>Video test, round 2</h1>
+<p>Tap play on each of the five videos below (C to G) and let each run for a few seconds. For C, tap the white button. Then come back up here and take one screenshot of this dark box.</p>
 <div class="sum" id="sum">Waiting for taps...</div>
-
-<h2>A. The blog video, plain player</h2>
-<video id="a" controls playsinline preload="metadata" src="/blog/signal-to-action/signal-to-action.mp4"></video>
-<div class="log" id="a-log"></div>
-
-<h2>B. A small 20 second copy</h2>
-<video id="b" controls playsinline src="/video-test/small.mp4"></video>
-<div class="log" id="b-log"></div>
 
 <h2>C. Exactly as on the blog post</h2>
 <figure style="margin:0"><div style="position:relative"><video id="c" controls playsinline preload="metadata" width="1920" height="1080" poster="/blog/signal-to-action/signal-to-action.jpg" style="display:block;width:100%;height:auto;background:#121110"><source src="/blog/signal-to-action/signal-to-action.mp4" type="video/mp4"><track kind="captions" src="/blog/signal-to-action/signal-to-action.vtt" srclang="en" label="English"></video><button type="button" data-vplay aria-label="Play the video" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,0.94);color:#121110;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div></figure>
 <div class="log" id="c-log"></div>
 
+<h2>D. Blog setup without the white button</h2>
+<video id="d" controls playsinline preload="metadata" width="1920" height="1080" poster="/blog/signal-to-action/signal-to-action.jpg" style="display:block;width:100%;height:auto;background:#121110"><source src="/blog/signal-to-action/signal-to-action.mp4" type="video/mp4"><track kind="captions" src="/blog/signal-to-action/signal-to-action.vtt" srclang="en" label="English"></video>
+<div class="log" id="d-log"></div>
+
+<h2>E. Like D, without captions</h2>
+<video id="e" controls playsinline preload="metadata" width="1920" height="1080" poster="/blog/signal-to-action/signal-to-action.jpg" style="display:block;width:100%;height:auto;background:#121110"><source src="/blog/signal-to-action/signal-to-action.mp4" type="video/mp4"></video>
+<div class="log" id="e-log"></div>
+
+<h2>F. Like D, without the cover picture</h2>
+<video id="f" controls playsinline preload="metadata" width="1920" height="1080" style="display:block;width:100%;height:auto;background:#121110"><source src="/blog/signal-to-action/signal-to-action.mp4" type="video/mp4"><track kind="captions" src="/blog/signal-to-action/signal-to-action.vtt" srclang="en" label="English"></video>
+<div class="log" id="f-log"></div>
+
+<h2>G. Like D, with the file named on the player itself</h2>
+<video id="g" controls playsinline preload="metadata" width="1920" height="1080" poster="/blog/signal-to-action/signal-to-action.jpg" src="/blog/signal-to-action/signal-to-action.mp4" style="display:block;width:100%;height:auto;background:#121110"><track kind="captions" src="/blog/signal-to-action/signal-to-action.vtt" srclang="en" label="English"></video>
+<div class="log" id="g-log"></div>
+
 <script>
 (function () {
+  var ids = ['c', 'd', 'e', 'f', 'g'];
   var sum = document.getElementById('sum');
-  var state = { a: 'not tapped', b: 'not tapped', c: 'not tapped' };
+  var state = {};
+  ids.forEach(function (id) { state[id] = 'not tapped'; });
   var head = 'Browser: ' + navigator.userAgent + '\nScreen: ' + screen.width + 'x' + screen.height + ' @' + (window.devicePixelRatio || 1) + 'x\n';
   var codes = { 1: 'ABORTED', 2: 'NETWORK', 3: 'DECODE', 4: 'SRC_NOT_SUPPORTED' };
-  function draw() { sum.textContent = head + '\nA: ' + state.a + '\nB: ' + state.b + '\nC: ' + state.c; }
-  function t() { var d = new Date(); return d.toTimeString().slice(0, 8); }
-  ['a', 'b', 'c'].forEach(function (id) {
+  function draw() { sum.textContent = head + ids.map(function (id) { return '\n' + id.toUpperCase() + ': ' + state[id]; }).join(''); }
+  function t() { return new Date().toTimeString().slice(0, 8); }
+  ids.forEach(function (id) {
     var v = document.getElementById(id);
     var log = document.getElementById(id + '-log');
     var lastSec = -1;
     function line(s) { log.textContent += t() + ' ' + s + '\n'; log.scrollTop = log.scrollHeight; }
     function detail() { return ' (ready ' + v.readyState + ', network ' + v.networkState + ', time ' + v.currentTime.toFixed(1) + ')'; }
-    ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough', 'play', 'playing', 'pause', 'waiting', 'stalled', 'suspend', 'abort', 'emptied', 'ended', 'webkitbeginfullscreen', 'webkitendfullscreen'].forEach(function (ev) {
+    ['touchstart', 'click'].forEach(function (ev) {
+      v.addEventListener(ev, function () { line('video got ' + ev); if (state[id] === 'not tapped') { state[id] = 'touched, no play yet'; draw(); } }, { passive: true });
+    });
+    ['loadstart', 'loadedmetadata', 'loadeddata', 'canplay', 'play', 'playing', 'pause', 'waiting', 'stalled', 'suspend', 'abort', 'emptied', 'ended', 'webkitbeginfullscreen', 'webkitendfullscreen'].forEach(function (ev) {
       v.addEventListener(ev, function () {
         line(ev + detail());
-        if (ev === 'play' && state[id] === 'not tapped') state[id] = 'tapped, waiting';
-        if (ev === 'playing') state[id] = 'playing';
-        if (ev === 'waiting' || ev === 'stalled') state[id] = ev + ' at ' + v.currentTime.toFixed(1) + 's';
-        if (ev === 'webkitbeginfullscreen') line('went full screen');
+        if (ev === 'play' && /^(not tapped|touched)/.test(state[id])) state[id] = 'play started, waiting';
+        if (ev === 'playing' && !/^PLAYED/.test(state[id])) state[id] = 'playing';
+        if ((ev === 'waiting' || ev === 'stalled') && !/^PLAYED/.test(state[id])) state[id] = ev + ' at ' + v.currentTime.toFixed(1) + 's';
         draw();
       });
     });
@@ -69,14 +81,21 @@
     [].slice.call(v.querySelectorAll('source')).forEach(function (src) {
       src.addEventListener('error', function () { line('source failed to load' + detail()); state[id] = 'source failed to load'; draw(); });
     });
+    [].slice.call(v.querySelectorAll('track')).forEach(function (tr) {
+      tr.addEventListener('error', function () { line('captions failed to load'); });
+      tr.addEventListener('load', function () { line('captions loaded'); });
+    });
     line('ready to test' + detail());
   });
   [].forEach.call(document.querySelectorAll('button[data-vplay]'), function (b) {
     var v = b.parentNode.querySelector('video');
+    var log = document.getElementById('c-log');
     b.addEventListener('click', function () {
-      document.getElementById('c-log').textContent += t() + ' white button tapped\n';
-      var p = v.play();
-      if (p && p.then) p.then(function () { document.getElementById('c-log').textContent += t() + ' play() accepted\n'; }, function (err) { document.getElementById('c-log').textContent += t() + ' play() refused: ' + (err && (err.name + ' ' + err.message)) + '\n'; state.c = 'play() refused: ' + (err && err.name); draw(); b.style.display = 'flex'; });
+      log.textContent += t() + ' white button tapped\n';
+      if (state.c === 'not tapped') { state.c = 'white button tapped, no play yet'; draw(); }
+      var p;
+      try { p = v.play(); } catch (err) { log.textContent += t() + ' play() threw: ' + err.name + '\n'; state.c = 'play() threw: ' + err.name; draw(); }
+      if (p && p.then) p.then(function () { log.textContent += t() + ' play() accepted\n'; }, function (err) { log.textContent += t() + ' play() refused: ' + (err && (err.name + ' ' + err.message)) + '\n'; state.c = 'play() refused: ' + (err && err.name); draw(); b.style.display = 'flex'; });
       b.style.display = 'none';
     });
     v.addEventListener('play', function () { b.style.display = 'none'; });
