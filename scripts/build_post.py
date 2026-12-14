@@ -197,8 +197,6 @@ def render(body):
     flush()
     if any("pshot--motion" in o for o in out):
         out.append(MOTION_SCRIPT)
-    if any("data-vplay" in o for o in out):
-        out.append(VIDEO_SCRIPT)
     return "\n".join(out), headings
 
 
@@ -269,27 +267,6 @@ def motion_figure(v, n, label):
          v["srcMobile"], v["widthMobile"], v["heightMobile"], alt, n, inline(v["caption"]), label)
 
 
-# A big play button over the middle of a narrated video. Phones show only a small play control in the corner,
-# and on some a tap on the picture only shows the controls, so the video seemed not to work (Ray, 14 Dec 2026:
-# "video on this blog post and the prior don't work on mobile view"). One tap on the button plays it; the button
-# goes once the video plays and comes back if it is stopped at the start. Styled inline: the shared CSS block has
-# to stay identical across post pages.
-PLAY_BUTTON = (
-    '<button type="button" data-vplay aria-label="Play the video" style="position:absolute;left:50%;top:50%;'
-    'transform:translate(-50%,-50%);width:60px;height:60px;padding:0;border:0;border-radius:50%;'
-    'background:rgba(255,255,255,0.94);color:#121110;display:flex;align-items:center;justify-content:center;'
-    'cursor:pointer;-webkit-tap-highlight-color:transparent">'
-    '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-    '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>'
-)
-VIDEO_SCRIPT = (
-    "<script>(function(){Array.prototype.forEach.call(document.querySelectorAll('button[data-vplay]'),function(b){"
-    "var v=b.parentNode.querySelector('video');if(!v)return;"
-    "function hide(){b.style.display='none';}"
-    "function back(){if(v.paused&&v.currentTime<0.1)b.style.display='flex';}"
-    "b.addEventListener('click',function(){var p=v.play();if(p&&p.catch)p.catch(function(){b.style.display='flex';});hide();});"
-    "v.addEventListener('play',hide);v.addEventListener('playing',hide);v.addEventListener('emptied',back);});})();</script>"
-)
 
 
 # Plays a motion figure only while it is on screen, never on a phone or with
@@ -374,7 +351,16 @@ def video(block):
     Unlike a motion figure it has sound, so it never plays by itself: the
     reader presses play. It isn't numbered as a figure. The video is styled
     inline (the same rule .pshot img has), because the shared CSS block has to
-    stay identical across post pages."""
+    stay identical across post pages.
+
+    The player is the plain form on purpose: the file named on the <video>
+    itself, no poster, no <source>, no <track>, no width or height. On Ray's
+    iPhone 16 in Chrome (14 Dec 2026) that plain player played the video while
+    the same video with a poster, a <source>, a captions <track> and an overlay
+    play button would not ("cant you use a and b instead"). The poster and
+    captions files still go on the tag as data- attributes, which the browser
+    ignores, so build_schema.py can give the page's VideoObject its thumbnail
+    and transcript. The aspect ratio holds the space until the video loads."""
     lines = block.split("\n")
     head = lines[0][len("::video "):].split()
     if len(head) != 2 or not re.fullmatch(r"\d+x\d+", head[1]):
@@ -394,16 +380,15 @@ def video(block):
         if not os.path.exists(os.path.join(ROOT, "holding", path.lstrip("/"))):
             raise SystemExit("::video: no file at holding%s" % path)
     attr = lambda t: html.escape(t, quote=True)
-    track = ('<track kind="captions" src="%s" srclang="en" label="English">' % attr(fields["captions"])) if "captions" in fields else ""
+    captions = (' data-captions="%s"' % attr(fields["captions"])) if "captions" in fields else ""
     tag = "Video" + ((" · " + html.escape(fields["length"])) if "length" in fields else "")
     return (
-        '<figure class="pshot pshot--visual"><div style="position:relative">'
-        '<video controls playsinline preload="metadata" width="%s" height="%s" poster="%s" aria-label="%s" '
-        'style="display:block;width:100%%;height:auto;background:#121110">'
-        '<source src="%s" type="video/mp4">%s</video>' + PLAY_BUTTON.replace("%", "%%") + '</div>'
+        '<figure class="pshot pshot--visual">'
+        '<video controls playsinline preload="metadata" src="%s" data-poster="%s"%s aria-label="%s" '
+        'style="display:block;width:100%%;height:auto;aspect-ratio:%s/%s;background:#121110"></video>'
         '<figcaption class="pshot__cap"><span class="pshot__fig">%s</span><p>%s</p>'
         '<span class="pshot__demo">%s</span></figcaption></figure>'
-    ) % (width, height, attr(fields["poster"]), attr(fields["caption"]), attr(src), track, tag,
+    ) % (attr(src), attr(fields["poster"]), captions, attr(fields["caption"]), width, height, tag,
          inline(fields["caption"]), html.escape(fields["label"]))
 
 

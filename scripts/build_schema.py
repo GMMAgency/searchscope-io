@@ -151,12 +151,16 @@ def video(info):
                   r'<figcaption class="pshot__cap"><span class="pshot__fig">([^<]*)</span><p>(.*?)</p>', info["html"], re.S)
     if not m:
         return None
+    # The player is the plain form (build_post.video): the file on the tag itself, and the poster and
+    # captions as data- attributes. An older page may still carry <source>, poster= and <track>.
     tag = attrs(re.search(r"<video controls[^>]*>", m.group(0)).group(0))
-    src = attrs(re.search(r"<source\b[^>]*>", m.group(0)).group(0)).get("src", "")
+    source = re.search(r"<source\b[^>]*>", m.group(0))
+    src = tag.get("src") or (attrs(source.group(0)).get("src", "") if source else "")
     track = re.search(r"<track\b[^>]*>", m.group(0))
+    captions_src = tag.get("data-captions") or (attrs(track.group(0)).get("src", "") if track else "")
     node = {
         "@type": "VideoObject", "@id": info["url"] + "#video", "name": info["h1"] or short_name(info),
-        "description": text(m.group(2)), "thumbnailUrl": SITE + tag.get("poster", ""),
+        "description": text(m.group(2)), "thumbnailUrl": SITE + (tag.get("data-poster") or tag.get("poster", "")),
         "contentUrl": SITE + src, "inLanguage": "en", "publisher": {"@id": ORG},
         "isPartOf": {"@id": info["url"]},
     }
@@ -166,8 +170,8 @@ def video(info):
     uploaded = first_commit_date(os.path.join("holding", src.lstrip("/")))
     if uploaded or info["article"]:
         node["uploadDate"] = uploaded or info["article"].get("datePublished")
-    if track:
-        captions = os.path.join(HOLDING, attrs(track.group(0)).get("src", "").lstrip("/"))
+    if captions_src:
+        captions = os.path.join(HOLDING, captions_src.lstrip("/"))
         if os.path.exists(captions):
             with open(captions, encoding="utf-8") as fh:
                 lines = [l.strip() for l in fh.read().split("\n")]
